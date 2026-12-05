@@ -27,7 +27,7 @@
 | `[[Note Name]]` | Basic link |
 | `[[Note Name\|Display Text]]` | Aliased link |
 | `[[Note Name#Heading]]` | Link to heading |
-| `[[Note Name^block-id]]` | Link to block |
+| `[[Note Name#^block-id]]` | Link to block |
 | `![[Note Name]]` | Embed file |
 | `![[image.png]]` | Embed image |
 

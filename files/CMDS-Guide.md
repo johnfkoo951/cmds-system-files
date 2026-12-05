@@ -7,7 +7,7 @@ description: "Operational standards guide for the CMDS vault. Defines the 7 requ
 author:
   - "[[구요한]]"
 date created: 2025-09-15T23:39
-date modified: 2026-10-31T11:30
+date modified: 2026-12-05
 tags:
   - CMDS
   - system
@@ -24,9 +24,10 @@ optional-for:
 token-estimate: 8700
 links: []
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.14"
+version: "2.15"
 status: completed
 changelog:
+  - "2.15 (2026-12-05): 공통 스키마 묶음 1.1.0 반영 (macro v4.17.0) — `schemaVersion` 현재값과 Directory 트리의 묶음 버전 표기를 1.1.0 으로 고침. 에이전트 레인 트리와 Sync 안내에 03-9 (Grok Bot, MBP 전용) 를 더함. 묶음 1.1.0 은 규칙에만 있던 선택 필드(published 계열·session-link·model/effort 형태·dailyStatus·timezone)를 프로필 선언으로 옮겼고, 필수 7필드와 프로필 선택 결과는 그대로다."
   - "2.14 (2026-10-31): 감사 후속 정리 반영 (macro v4.16.1) — 사용자 승인으로 빈 중복 번호 폴더 `20. Literature Notes/21. Web Articles`·`80. References/86. Omnivore`(89 의 부분집합)를 .trash 로 옮긴 뒤 Folder Structure 트리에서 두 줄 제거."
   - "2.13 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — token-estimate 실측화, author·organization 예시 큰따옴표 wikilink, Optional Properties(published*·model/effort·wikiVaultRelated·artifactStatus·session-link) 절 추가, 헤딩 뒤 빈 줄 정리, Collections Index 목록 19종, Folder Structure 실측 정합(_Gobi_Captures 추가·01. Articles 삭제(생성된 적 없음)·23. Sermon 삭제(2026-08-02 폐기)·48. Finance·56. Design References·57. Visual Assets·94 schema/cmux/hooks/scripts·rules 9), 템플릿 예시 4종 tags 하이픈 배열, Sync Settings MBP 14인치, Version History 에 2.12·2.13 반영."
   - "2.12 (2026-10-29): tags 노이즈 세 번째 정리 — 2026-09-29 Linter `move-tags-to-yaml`(저장·파일 전환 때 실행)이 본문 예시 태그 7개(태그는자유로워야지·index·NoteClass·maps·example·operation·service)를 한 줄 배열로 frontmatter 에 올리고 date modified 를 바꾼 기록 없는 변경을 되돌림. 재발 방지로 본문 예시 태그를 백틱으로 감싸 Linter·Obsidian 이 태그로 읽지 않게 함 (Tags·Index·Wis' Rule 절). 배포본·공유본 보류 해제. Last Updated 배너를 다른 시스템 파일처럼 frontmatter 바로 아래(제목 위)로 옮기고 본문 Version 표기를 2.12로 (macro v4.15.1)."
@@ -45,7 +46,7 @@ share: true
 share_link: https://canny-buffalo-436.convex.site/note/bq2eal9k.html
 share_expires: 2026-01-29T11:02:12.926Z
 ---
-> **🔄 Last Updated: 2026-10-31** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS-Guide_backup.md`
+> **🔄 Last Updated: 2026-12-05** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS-Guide_backup.md`
 
 # CMDS Guide
 
@@ -111,7 +112,7 @@ tags: []        # 태그 (배열 형식)
 - `published` / `publishedUrl` / `publishedChannels` - 외부 발행 추적 (2026-08-26). 발행 시 `published: true` + 정본 URL + 채널 배열 (blog/threads/x/linkedin/kakao/newsletter)
 - `model` / `effort` - 에이전트 작성 노트 표기 (2026-08-17). 예: `model: "claude-fable-5[1m]"` · `effort: "xhigh"`. 데일리 노트는 `timezone:`·`dailyStatus:` 추가
 - `artifactStatus` / `artifactArchivePath` - 완료 JSON/PY 외부 보관 기록 (`planned` / `partial` / `archived`; 경로 값은 Hookmark `hook://file/…` URI)
-- `schemaVersion` - I01 프로필 묶음에 맞춰 작성·검토한 노트만 opt-in (현재 `1.0.1`)
+- `schemaVersion` - I01 프로필 묶음에 맞춰 작성·검토한 노트만 opt-in (현재 `1.1.0`)
 - `tags` 값은 숫자만으로 쓰지 않는다 (예: `2`, `22` — Properties 패널 깨짐). 본문의 `#22` 류 번호 참조는 백틱으로 감싼다
 
 #### CMDS Process Command Fields (v2.2, 2026-04-14+)
@@ -315,7 +316,8 @@ mainVaultRelated:
 │   ├── 03-5. Codex (MBP)/          # Codex — MacBook Pro
 │   ├── 03-6. Codex (Studio)/       # Codex — Mac Studio
 │   ├── 03-7. Antigravity (MBP)/    # Antigravity (Google) — MacBook Pro
-│   └── 03-8. Antigravity (Studio)/ # Antigravity (Google) — Mac Studio
+│   ├── 03-8. Antigravity (Studio)/ # Antigravity (Google) — Mac Studio
+│   └── 03-9. Grok Bot (MBP)/       # Grok Bot — MacBook Pro 전용
 ├── 04. Excalidraw/             # 다이어그램
 ├── 05. Canvas/                 # Canvas 노트
 ├── 06. Automation/             # 자동화 (06-1. Make.com, 06-2. n8n Lecture)
@@ -399,7 +401,7 @@ mainVaultRelated:
 ├── 92. Templates (archived)/   # 아카이브 템플릿
 ├── 93. Generated Text/         # AI 생성 텍스트
 ├── 94. Agent Settings/         # AI agent 원본 (.claude/ symlink target)
-│   ├── schema/                 # 공통 필드·볼트 프로필 번들 I01 v1.0.1 (README·common-fields.json·main/wiki-profile.json·resolve-profile.rb)
+│   ├── schema/                 # 공통 필드·볼트 프로필 번들 I01 v1.1.0 (README·common-fields.json·main/wiki-profile.json·resolve-profile.rb)
 │   ├── cmux/                   # cmux 세션 분배 원장
 │   └── claude/
 │       ├── agents/             # Claude subagent 정의
@@ -609,12 +611,13 @@ date modified: 2026-03-30
 | Secondary | Mac Studio | `/Users/yohankoo/Obsidian_Local/CMDSPACE_Studio_Local_Org` |
 
 - 모든 하위 경로와 파일이 동일하게 유지됩니다
-- AI 코드 출력은 환경별 하위 폴더(`03-1` ~ `03-8`)로 구분하여 출처를 추적합니다 (Claude Code · OpenClaw · Codex · Antigravity × MBP/Studio)
+- AI 코드 출력은 환경별 하위 폴더(`03-1` ~ `03-9`)로 구분하여 출처를 추적합니다 (Claude Code · OpenClaw · Codex · Antigravity × MBP/Studio, `03-9` 는 Grok Bot 의 MBP 전용 레인)
 
 ### Sync Config 경로
 - `.obsidian` - macOS, Windows, Android
 - `.obsidian_mobile` - iOS, iPadOS
 ## Version History
+- **v2.15** (2026-12-05): 공통 스키마 묶음 1.1.0 반영 — `schemaVersion` 현재값과 Directory 트리의 묶음 버전 표기, 에이전트 레인 03-9 (macro v4.17.0)
 - **v2.14** (2026-10-31): 감사 후속 정리 — 21. Web Articles·86. Omnivore 폴더 제거 반영
 - **v2.13** (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — Optional Properties 절 추가, 예시 frontmatter 인용·배열 형식 정정, Folder Structure 실측 정합(01. Articles·23. Sermon 제거, _Gobi_Captures·48. Finance·56/57 Assets·94 schema/cmux/hooks/scripts, rules 9), Index 목록 19종, Sync Settings 14인치, token-estimate 재산정
 - **v2.12** (2026-10-29): tags 노이즈 세 번째 정리 (Linter `move-tags-to-yaml` 원인) — 본문 예시 태그를 백틱 처리해 재발 방지, Last Updated 배너를 frontmatter 바로 아래로 이동, Version 표기 2.12 (macro v4.15.1)

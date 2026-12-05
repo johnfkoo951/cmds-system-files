@@ -10,26 +10,16 @@
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
 
-## What's New in v4.16.3 (2026-10-30 ~ 11-26)
+## What's New in v4.17.0 (2026-12-05)
 
-- **v4.16.3 patch (2026-11-26): diagram rules follow the new Obsidian** — every device now runs Obsidian 1.15.1, whose built-in Pele (1.13.0) matches the published renderer. `mermaid-rules.md` drops the vault-only limits (ASCII-only sankey node names, `#lt;` for angle brackets) and keeps them only for sources that may still open in Obsidian 1.15.0 or older; `DESIGN.md` 1.6 says the same.
-
-- **v4.16.2 patch (2026-11-26): rule sync** — the shared `wikilink-rules.md` now ships the November revision of the `%%...%%` comment rule: comments are first sorted into prompts (the default), note comments and functional comments; only prompts are carried out and replaced, the other two are kept, and an unclear comment is never deleted.
-- **CMDS.md 2.17** — the command sentence now names `/insight` next to `/daily` and `/weekly`; the full inventory of 13 commands stays in the agent-system ledger.
-
-- **Site: diagrams and guides (2026-10-31, files unchanged)** — the landing page and the docs now explain the system with 9 pre-rendered Pele diagrams (load order, CMDS Process, 8-way sync, note metadata, who-reads-what, rule loading, command parity, vault layout, release flow), a "Start here" reading order, and four static guide sections (Who reads what · Commands · Where things live · Versions & releases). Diagram sources live in `diagrams/src/` and are inlined by `scripts/build-diagrams.py`; theme follows the page via `assets/pele/cmds-pele.css`.
-
-- **v4.16.1 patch (2026-10-31)** — user-approved cleanup after the audit: five empty duplicate-numbered folders and five stray hub-prefixed Inbox notes were quarantined or renamed, and the Guide tree, directory-structure rule and inbox command were updated to match.
-
-- **Full audit of the instruction layer** — 9 system files, 9 shared rules, 13 slash commands, the schema bundle, the sync surfaces and the satellite vaults were audited by a multi-agent workflow (finders → adversarial verification) and the confirmed defects were fixed in one release. Details in the audit note linked from the CHANGELOG.
-- **One canonical sync script** — the three diverging copies of the ①~⑤ sync procedure were replaced by `scripts/sync-system-files.sh` in the vault (gates: tags regression, date consistency, version/count drift, web version labels; steps: backup incl. CHANGELOG copy, sanitized share with leak gate, DEV files + rules + ZIP, GitHub push + tag + Release, Vercel deploy + live check; satellite report).
-- **Context diet round 2** — the deployment procedure moved out of CLAUDE.md (loaded into every session) into a vault note; CLAUDE.md keeps a summary and pointers.
-- **Command inventory** — 13 commands (10 CMDS Process + `/daily`, `/weekly`, `/insight`) are now listed once in the agent-system ledger; the system files point there instead of hardcoding counts.
-- **ANTIGRAVITY.md 2.9** — catch-up release for the Gemini-only file (9 rules incl. file-move-rules, command inventory pointer, contracts added since September).
-- **Counts corrected everywhere** — 87 subcategories (was "91" on the landing page and here), 9 shared rules (was "8" in docs and here), 14,000+ notes, plugin facts measured at runtime.
+- **The instruction layer says what each agent harness really loads** — checked on 2026-12-04: Codex was measured reading `AGENTS.md` only up to 32 KiB unless a trusted project raises the limit, and Antigravity's documentation gives 24,000 bytes per file. `AGENTS.md` 2.19 opens with a truncation self-check, states skill discovery as it works today (Codex, Antigravity and Gemini CLI all find `.agents/skills/<op>/SKILL.md`; in Codex an operation is called with `$op` or plain language) and corrects the hook wording.
+- **Shared field bundle 1.1.0** — optional fields the rules already used (`published`, `publishedUrl`, `publishedChannels`, `model`, `effort`, `session-link`, `schemaVersion`, `dailyStatus`, `timezone`) are now declared in the vault's profiles. `🏛 CMDS Guide.md` 2.15 and `frontmatter-standard.md` follow.
+- **Rule corrections** — block link syntax `[[Note Name#^block-id]]` in `wikilink-rules.md`; tag-safe backticks in `file-move-rules.md`; in `directory-structure.md` the manual link commands are one guarded block that can be re-run (`ln -sfn` from the vault root) and does nothing in the wrong folder.
+- **CMDS.md 2.18** — the agent lane range reads 03-1 to 03-9.
 
 ## Previous Highlights
 
+- **v4.16.0 ~ v4.16.3** (2026-10-30 ~ 11-26) — Full audit of the instruction layer (one canonical sync script, command inventory of 13, counts corrected); site diagrams and guides; revised `%%...%%` comment rule; diagram rules follow Obsidian 1.15.1
 - **v4.15.1** (2026-10-29) — 🏛 CMDS Guide 2.12: body example tags backticked so Obsidian Linter stops lifting them into frontmatter
 - **v4.15.0** (2026-10-29) — Academic citation rule (`[@citekey]` via CMDS Zotero) + export outputs kept outside the vault
 - **v4.14.0** (2026-10-21 ~ 23) — Diagram system: Pele renderer + `@key/@interp/@aux` color directives shared by vault and publications
@@ -182,4 +172,4 @@ All intellectual property rights belong to CMDSPACE.
 
 ---
 
-Last Updated: 2026-11-26 · v4.16.3
+Last Updated: 2026-12-05 · v4.17.0

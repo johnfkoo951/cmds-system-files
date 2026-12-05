@@ -6,7 +6,7 @@ date modified: 2026-10-08
 
 Every content note in this vault MUST include these 7 required properties. Template sources and runtime definitions use their own contracts; existing guard exemptions are preserved.
 
-공통 필드·볼트별 적용 계약의 운영 진입점은 [[90. Settings/94. Agent Settings/schema/README|공통 필드와 볼트 프로필]]의 v1.0.1 묶음이다. 메인 루트에서 `ruby "90. Settings/94. Agent Settings/schema/resolve-profile.rb" --vault main --root "$PWD" --path "대상.md"`로 명시 파일의 역할을 선택한다. `resolved`는 분류 성공이며 아래 필드 값 검증 PASS가 아니다. `needs_review`/`error`를 조용히 제외하지 말고 기존 description helper·전용 검사에서 해당 계약을 별도로 확인한다. Main의 author·status와 Wiki의 기여자·질문/논문 상태를 혼합하지 않는다.
+공통 필드·볼트별 적용 계약의 운영 진입점은 [[90. Settings/94. Agent Settings/schema/README|공통 필드와 볼트 프로필]]의 v1.1.0 묶음이다. 메인 루트에서 `ruby "90. Settings/94. Agent Settings/schema/resolve-profile.rb" --vault main --root "$PWD" --path "대상.md"`로 명시 파일의 역할을 선택한다. `resolved`는 분류 성공이며 아래 필드 값 검증 PASS가 아니다. `needs_review`/`error`를 조용히 제외하지 말고 기존 description helper·전용 검사에서 해당 계약을 별도로 확인한다. Main의 author·status와 Wiki의 기여자·질문/논문 상태를 혼합하지 않는다.
 
 ```yaml
 ---
@@ -61,7 +61,7 @@ tags: []        # Relevant tags (array format)
 
 ## Optional Properties
 
-- `schemaVersion:` — I01 프로필 묶음에 명시적으로 맞추어 작성·검토한 콘텐츠에서만 사용하는 opt-in 버전 문자열 (현재 `1.0.1`). 문서 자체 `version` 및 플러그인 버전과 별개이며, 필드가 있다는 사실이나 resolver 성공은 전체 검증 인증이 아니다. 기존 노트에 자동 backfill하지 않는다.
+- `schemaVersion:` — I01 프로필 묶음에 명시적으로 맞추어 작성·검토한 콘텐츠에서만 사용하는 opt-in 버전 문자열 (현재 `1.1.0`, 이전 값 `1.0.1` 로 적힌 노트는 그대로 둔다). 문서 자체 `version` 및 플러그인 버전과 별개이며, 필드가 있다는 사실이나 resolver 성공은 전체 검증 인증이 아니다. 기존 노트에 자동 backfill하지 않는다.
 - `CMDS:` — CMDS category reference (quoted wikilink)
 - `index:` — Index reference (quoted wikilink)
 - `status:` — One of 5 standard values above

@@ -107,20 +107,21 @@ user-scope (홈) — 볼트 밖에서도 쓰는 자산만:
 ### 새 머신에서 수동 설정
 
 ```bash
-cd <vault-path>/.claude
-for d in agents commands hooks rules skills; do
-  [ -e "$d" ] && ! [ -L "$d" ] && mv "$d" "${d}_backup"
-  ln -s "../90. Settings/94. Agent Settings/claude/$d" "$d"
-done
-
-# Obsidian Sync 는 실행 권한을 떨어뜨린다 — 훅은 머신마다 다시 켠다
-chmod +x "../90. Settings/94. Agent Settings/claude/hooks/"*.sh
-
-# 확인 후 백업 삭제
-ls -l  # l로 시작하면 symlink
-rm -rf *_backup
+cd "<vault-path>" && [ -d "90. Settings/94. Agent Settings/claude" ] && {
+  mkdir -p .claude
+  for d in agents commands hooks rules skills; do
+    [ -e ".claude/$d" ] && ! [ -L ".claude/$d" ] && mv ".claude/$d" ".claude/${d}_backup"
+    ln -sfn "../90. Settings/94. Agent Settings/claude/$d" ".claude/$d"
+  done
+  chmod +x "90. Settings/94. Agent Settings/claude/hooks/"*.sh
+  ls -l .claude
+}
 ```
 
+- `<vault-path>` 자리에 볼트 경로를 큰따옴표 안에 넣는다. 경로가 틀렸거나 볼트 루트가 아니면 블록 전체가 아무 일도 하지 않는다. `cd` 가 실패한 채 뒤 줄이 돌면 지금 있는 폴더의 `.claude` 를 건드리므로 `&&` 와 `{ }` 로 묶었다 (2026-12-05).
+- `ls -l .claude` 에서 줄이 `l` 로 시작하면 symlink 다. `*_backup` 이 생겼으면 내용을 정본과 대조한 뒤 정리한다.
+- `chmod +x` 는 Obsidian Sync 가 실행 권한을 떨어뜨리기 때문에 넣었다. 훅은 머신마다 다시 켠다.
+- `ln -sfn` 이라 링크가 이미 걸려 있어도 다시 돌릴 수 있다. `ln -s` 는 기존 링크를 따라가 정본 폴더 안에 끊어진 링크(`agents/agents` 등)를 만든다 (2026-12-04 스타터킷 검토에서 재현).
 - 상대경로 symlink 라 볼트 경로가 머신마다 달라도 고칠 것이 없다 (2026-10-10 이전 문서의 절대경로 예시는 대체됨).
 - 훅 같은 `.sh` 파일은 Obsidian Sync 설정에서 **"기타 파일 유형(other file types)"** 동기화를 켜야 넘어온다. 꺼져 있으면 정본 폴더에 `.sh` 가 오지 않는다.
 
@@ -129,7 +130,7 @@ rm -rf *_backup
 ```bash
 # 홈은 볼트 밖이므로 절대경로 symlink 를 쓴다
 [ -d ~/.claude/agents ] && ! [ -L ~/.claude/agents ] && mv ~/.claude/agents ~/.claude/agents_local_backup
-ln -s "<vault-path>/90. Settings/94. Agent Settings/claude/agents" ~/.claude/agents
+ln -sfn "<vault-path>/90. Settings/94. Agent Settings/claude/agents" ~/.claude/agents
 ls -l ~/.claude/ | grep agents   # l 로 시작하면 성공
 ```
 
@@ -144,7 +145,7 @@ ls -l ~/.claude/ | grep agents   # l 로 시작하면 성공
 | `.codex/{commands,hooks}` | `codex/{commands,hooks}` |
 | `.agents/skills` | `agents/skills` |
 
-머신 전용 실제 파일: `.claude/settings.json`, `.claude/settings.local.json`, `.codex/config.toml`, `.codex/hooks.json`, `.codex/README.md`. 위키의 parity 검사(`90. Settings/Scripts/check-harness-parity.sh`)는 symlink 를 따라가도록 `find -H` 를 쓴다. 절차 정본은 위키의 `CLAUDE.md`·`AGENTS.md` § Agent Settings 정본과 점폴더 링크.
+점폴더 안의 실제 파일(symlink 아님): `.claude/settings.json`, `.claude/settings.local.json`, `.codex/config.toml`, `.codex/hooks.json`, `.codex/README.md`. Obsidian Sync 로는 오지 않고 git 으로 온다. gitignore 는 `settings.local.json` 뿐이라 이 파일만 머신 전용이다. 위키의 parity 검사(`90. Settings/Scripts/check-harness-parity.sh`)는 symlink 를 따라가도록 `find -H` 를 쓴다. 절차 정본은 위키의 `CLAUDE.md`·`AGENTS.md` § Agent Settings 정본과 점폴더 링크.
 
 ## CMDS Categories (100-900)
 

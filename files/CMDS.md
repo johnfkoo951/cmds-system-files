@@ -7,7 +7,7 @@ description: "Context and philosophy guide for all LLM assistants working with t
 author:
   - "[[구요한]]"
 date created: 2025-10-22T21:52
-date modified: 2026-11-26
+date modified: 2026-12-04
 tags:
   - CMDS
   - system
@@ -24,9 +24,10 @@ optional-for:
 token-estimate: 10800
 CMDS: "[[📚 601 Knowledge Management]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.17"
+version: "2.18"
 status: completed
 changelog:
+  - "2.18 (2026-12-04): Key Directories 의 에이전트 레인 범위를 03-1~03-8 → 03-1~03-9 로 정정 — 03-9 Grok Bot (MBP 전용) 누락 보완, file-creation-rules 레인 표(9행)와 일치 (macro v4.17.0)."
   - "2.17 (2026-11-26): CMDS Process as Operational Verbs 절에 /insight 추가 — 10개는 CMDS Process 커맨드, /daily·/weekly·/insight 는 별도이고 총 13개의 정본은 CMDS 에이전트 시스템 원장. CLAUDE.md § Command Map 과 일치시킴 (macro v4.16.2)."
   - "2.16 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — Essential 의 400 Methods→400 Methodologies, DESIGN.md 표·주석을 on-demand Read 로 정정, 마더십 노트 수 ~8,000→~14,000(14,134 md 실측) 3곳, LLM Wiki 3-layer 를 Raw Sources·Wiki·Schema 로, 903↔909 경계 규칙 중복 통합, Key Hub Notes 의 HQ 중복 제거, Obsidian 플러그인 서술 실측화(Copilot·Smart Connections 비활성), symlink 폴더 5개(hooks), 커맨드 8→10(시간축 3 은 CLAUDE.md), Vault Statistics 2026-10-30 재측정(Note Types 11종), token-estimate 재산정."
   - "2.15 (2026-10-29): cmds-llm-wiki 스타터킷 버전 주장 v1.12.0 → v1.13.0 갱신 (GitHub Release 기준, system-version-audit 정본 드리프트 해소) (macro v4.15.0)."
@@ -46,7 +47,7 @@ changelog:
   - "2.1 (2026-04-01): precedence/memory-type/required-for/token-estimate 추가"
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, AI Tools 업데이트"
 ---
-> **🔄 Last Updated: 2026-11-26** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
+> **🔄 Last Updated: 2026-12-04** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
 
 # CMDS.md
 
@@ -520,7 +521,7 @@ Index notes aggregate related content across categories:
 
 **전체 디렉토리 구조와 카테고리 매핑은 `.claude/rules/directory-structure.md` 가 정본.** 10개 최상위 폴더 (`00. Inbox` ~ `90. Settings`) 와 CMDS 100-900 카테고리는 1:1 매핑이 아니라 *역할 분리* 다:
 
-- `00. Inbox/` — 미분류·초기 작업. AI 코드 초안은 `03. AI Agent/03-1~03-8`의 정해진 lane. 완료 JSON/PY는 외부 보관 절차를 거치고 기획·위치·재개 MD는 메인 볼트에 보존.
+- `00. Inbox/` — 미분류·초기 작업. AI 코드 초안은 `03. AI Agent/03-1~03-9`의 정해진 lane. 완료 JSON/PY는 외부 보관 절차를 거치고 기획·위치·재개 MD는 메인 볼트에 보존.
 - `10. CMDS Process/` — Connect/Merge/Develop/Share 자체에 대한 문서
 - `20. Literature Notes/` · `30. Permanent Notes/` — 외부 지식 → 영구 노트
 - `40. Docs/` — 실무·기술 문서 (`47. CMDS Docs/` 에 system file backup/share 사본)

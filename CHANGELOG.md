@@ -7,7 +7,7 @@ description: Central version history for the 6 publicly deployed CMDS system fil
 author:
   - "[[구요한]]"
 date created: 2026-04-01T11:30
-date modified: 2026-11-26
+date modified: 2026-12-05
 tags: [CMDS, system, changelog]
 CMDS: "[[📚 501 Obsidian]]"
 ---
@@ -26,6 +26,47 @@ CMDS: "[[📚 501 Obsidian]]"
 | 🔬 **마이크로 (파일별)** | 각 파일의 evolution | 각 파일 frontmatter `version:` | CLAUDE 3.8, CMDS 2.5, ... |
 
 각 매크로 entry 에는 **그 시점의 9 files version snapshot matrix** 를 포함해 마이크로 ↔ 매크로 매핑이 명시됩니다.
+
+---
+
+## v4.17.0 — 2026-12-05 (여러 하네스에서 읽히는 지침 층 + 공통 스키마 묶음 1.1.0)
+
+### File Version Snapshot
+
+| File | Version | Δ from v4.16.3 |
+|------|:-------:|:------------------:|
+| CLAUDE.md | 4.14 | — |
+| AGENTS.md | 2.19 | ⬆ 2.18 → 2.19 |
+| ANTIGRAVITY.md | 2.10 | ⬆ 2.9 → 2.10 |
+| CMDS.md | 2.18 | ⬆ 2.17 → 2.18 |
+| 🏛 CMDS Guide.md | 2.15 | ⬆ 2.14 → 2.15 |
+| 🏛 CMDS Head Quarter.md | 1.9 | — |
+| DESIGN.md | 1.6 | — |
+| BRAIN.md *(internal)* | 1.0.1 | — |
+| BRAIN_PROMPT.md *(internal)* | 1.0.1 | — |
+
+### Changes
+
+- **배경: 하네스가 지침 파일을 실제로 얼마나 읽는지 확인 (2026-12-04)** — Codex CLI 0.172 실측: `AGENTS.md` 를 기본 32 KiB 까지만 읽고, 한도를 올리는 프로젝트 `.codex/config.toml` 은 신뢰한 프로젝트에서만 적용한다. Antigravity 는 공식 문서 기준으로 파일당 24,000바이트까지만 읽는다(실측하지 않았다). 이 볼트의 `AGENTS.md`(2.18, 약 45 KB)는 설정 없는 Codex 에서 "Obsidian Wikilinks" 절부터 끝("CMDS Process Command Suite", "Important Notes" 포함)까지 보이지 않고 있었다.
+- **AGENTS.md 2.19**
+	- 제목 아래에 절단 자가 점검을 넣었다. 마지막 절 `## Important Notes` 가 컨텍스트에 없으면 노트를 만들거나 고치기 전에 파일을 디스크에서 끝까지 읽으라는 안내다.
+	- 스킬 발견 서술을 사실로 고쳤다. Codex CLI 가 `.agents/skills/*/SKILL.md` 를 직접 발견하고 `$op` 나 자연어로 부른다(사용자 정의 `/op` 슬래시 커맨드는 없다). Antigravity 와 Gemini CLI 도 같은 경로를 발견한다(Gemini CLI 는 폴더를 신뢰한 뒤).
+	- 훅 서술을 고쳤다. Codex 는 신뢰한 프로젝트의 `.codex/hooks.json` 을 실행할 수 있다. 이 볼트의 hooks.json 은 `/hooks` 에서 검토·신뢰한 적이 없어 지금은 실행되지 않고, 켜는 일은 사용자 결정 대기다. 그때까지 쓰기 세션 뒤 재색인은 수동이다.
+	- Runtime Entrypoints 표와 Runtime Compatibility Matrix 의 Codex 칸(진입점, 스킬 발견, sub-agents)을 실제와 맞췄다. sub-agents 는 `.codex/agents/*.toml` 2개다.
+	- `Skill(...)` 폴백 경로에 `~/.claude/skills/<name>/SKILL.md` 를 더했다(`/share` 가 위임하는 스킬 대부분이 볼트가 아니라 사용자 폴더에 있다).
+	- 에이전트 레인 표에 03-9(Grok Bot, MBP 전용)를 더했고, 공통 스키마 묶음 표기를 1.1.0 으로 올렸다. 블록 링크 예시를 `[[Note Name#^block-id]]` 로 고쳤다.
+- **ANTIGRAVITY.md 2.10** *(internal)* — "Antigravity 에는 스킬이 없다"는 서술을 고쳤다. `.agents/skills/<name>/SKILL.md` 를 자동 발견하고 `/name` 으로도 부른다(핵심 8개 작업에 래퍼가 있고 `/seeds`·`/harvest` 에는 없다). 워크플로(`.agents/workflows`)는 deprecated. `Skill(...)` 행의 폴백은 AGENTS.md 와 같은 3단(`.agents/skills` → 볼트 스킬 폴더 → `~/.claude/skills`)이다. Operating Notes 에 로딩 사실을 더했다: 루트 `AGENTS.md` 자동 로드, 규칙 파일당 24,000바이트 한도, Claude 식 `@path` import 미지원, `ANTIGRAVITY.md` 라는 파일명은 Antigravity 와 Gemini CLI 어느 쪽도 자동으로 읽지 않음(진입점 추가는 사용자 결정 대기). 레인 표 8 → 9.
+- **CMDS.md 2.18** — Key Directories 의 에이전트 레인 범위를 03-1~03-9 로 고쳤다.
+- **🏛 CMDS Guide.md 2.15** — `schemaVersion` 현재값과 폴더 트리의 묶음 버전 표기를 1.1.0 으로 고쳤다. 에이전트 레인 트리와 Sync 안내에 03-9 를 더했다.
+- **공통 스키마 묶음 1.0.1 → 1.1.0** (`90. Settings/94. Agent Settings/schema/`, 위키 사본 `90. Settings/Schema/` 는 byte 동일) — 규칙에는 있었지만 프로필에 없던 선택 필드를 선언으로 옮겼다: 공통 `sessionLink`·`provenance.shape`, Main 의 `published`·`publishedUrl`·`publishedChannels`·`model`·`effort`·`session-link`·`schemaVersion`·`dailyStatus`·`timezone`, Wiki 공통 기본값의 `session-link`. `dailyStatus` 만 닫힌 3값(pending·filled·final)이고 `publishedChannels`·`timezone`·`effort` 는 열린 어휘다(`publishedChannels`·`timezone` 은 규칙에 적힌 권장값과 2026-12-04 실측 관측값을 따로 기록). 필수 7필드와 프로필 선택 결과는 그대로이며 resolver 는 여전히 값을 검증하지 않는다.
+- **rules 4개**
+	- `frontmatter-standard.md` — 묶음 버전 표기 두 곳을 1.1.0 으로 고쳤다(이전 값 `1.0.1` 로 적힌 노트는 그대로 둔다).
+	- `wikilink-rules.md` — 블록 링크 문법 표를 `[[Note Name#^block-id]]` 로 고쳤다(`#` 이 빠져 있었다).
+	- `file-move-rules.md` — 본문의 `#heading`·`#^block-id` 를 백틱으로 감쌌다(Obsidian 이 `#heading` 을 태그로 읽지 않게). `@./`·`@../`·`@` import 표기도 백틱으로 감쌌다.
+	- `directory-structure.md` — 수동 링크 명령을 볼트 루트에서 `ln -sfn` 으로 실행하게 바꿨다. `ln -s` 는 이미 걸린 링크를 따라가 정본 폴더 안에 끊어진 링크를 만들었다(스타터킷 검토에서 재현). 블록 전체를 `cd "<vault-path>" && [ -d … ] && { … }` 로 묶어, 경로가 틀렸거나 볼트 루트가 아니면 아무 일도 하지 않는다(`cd` 가 실패한 채 뒤 줄이 돌면 지금 있는 폴더의 `.claude` 를 건드렸다). 백업 폴더를 바로 지우던 마지막 줄은 "정본과 대조한 뒤 정리"로 바꿨다. LLM Wiki 절의 '머신 전용 실제 파일' 문장도 위키 스키마 1.19 와 같게 고쳤다. 점폴더 안의 실제 파일은 git 으로 오고 `settings.local.json` 만 머신 전용이다.
+- **commands 1개 (볼트 안, 배포 대상 아님)** — Claude 정본 `claude/commands/inbox.md` 스캔 표의 `03. AI Agent/` 행을 Grok Bot 포함 03-1~03-9 로 고쳤다(Codex adapter `.codex/commands/inbox.md` 와 같은 정정).
+- **Codex 층 (볼트 안, 배포 대상 아님)** — `.codex/config.toml` 신설(`project_doc_max_bytes = 131072`), `.codex/README.md` 에 호출법(`$op`, `/status` 는 Codex 내장)과 크기·신뢰 설명 추가, `.codex/commands/status.md` 를 Claude 정본과 같은 집계로 맞춤, share·connect·merge·query adapter 에 빠진 행과 back-link 단계 보충, develop adapter 의 `Skill(...)` 폴백에 `~/.claude/skills` 추가, lint·inbox adapter 문구 정정, `.codex/hooks.json` 주석과 `.codex/hooks/qmd-reindex.sh` 머리 주석을 "이 볼트에서는 아직 실행되지 않음"으로 정정, `.agents/skills` 래퍼 8개에 다른 하네스용 안내 추가.
+- **위성 (같은 날)** — LLM Wiki 스키마 미러 1.19(Codex 버전 문구, 폴더 트리, `core-context` type, `session-link` 한 줄 등 사실 정정, 새 머신 설정 블록도 같은 방식으로 묶음), 위키 사본 스키마 묶음 1.1.0. 스타터킷은 cmds-vault v1.4.0 (PR #20), cmds-llm-wiki v1.14.0 (PR #18) 으로 각 저장소에 PR 을 열었다(병합·릴리스 전).
 
 ---
 
