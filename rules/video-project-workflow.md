@@ -50,7 +50,7 @@ npm run build
 
 ## 📝 History
 - YYYY-MM-DD: 무엇을 했는지
-```
+````
 
 ### Frontmatter 필수
 
@@ -71,6 +71,15 @@ CMDS: "[[📚 630 Development]]"
 status: inProgress | completed
 ---
 ```
+
+## 제작 볼트 연동 (CMDS_Production, 2026-12-11)
+
+영상·이미지 **작품의 제작 기록**(기획·대본 판·씬·샷·캐릭터와 상태·등장·레퍼런스·권리·납품)은 제작 볼트 `CMDS_Production`(`/Users/yohankoo/Local Obsidian_MBP/CMDS_Production`, 터미널 `prod`)이 맡는다. 위의 DEV 폴더·추적 MD·인덱스 규칙은 그대로 지킨다.
+1. **새 작품은 제작 볼트에서 시작한다** (2026-12-11 사용자 결정). 제작 볼트 `40. Works/<Work ID> <제목>/`에 Work 노트를 만든다. 작품 ID 발급·예약과 필드는 제작 볼트 `CLAUDE.md`를 따른다. 모선에는 지금처럼 추적 MD(빌드·렌더·재개 상태)와 인덱스 행만 두고, 추적 MD 상단에 Work 노트 링크를 적는다: `[제작 볼트: <Work ID> <제목>](obsidian://advanced-uri?vault=CMDS_Production&filepath=<URL 인코딩 경로>.md)`
+2. **영상·이미지 작업을 시작하기 전에** 제작 볼트에 그 작품이 있는지 본다(추적 MD·허브 상단의 「제작 볼트 이식본」 콜아웃, 제작 볼트 `40. Works/`). 있으면 Work·씬·샷·캐릭터 노트를 먼저 읽는다.
+3. **이식했지만 인계 전인 작품**은 모선 노트가 작업 정본이다(2026-12-11 기준: STEPI 「삼대의 하루」 STP-W01, 아이들을 위한 설교 풀이, CIF P1, 커맨디·스페이시 스티커, 지식의 지형학). 모선 노트를 고친 뒤에는 제작 볼트 스냅샷을 갱신한다: `python3 "/Users/yohankoo/Local Obsidian_MBP/CMDS_Production/90. Settings/93. Scripts/sync-snapshot.py" "<스냅샷 이름>"`(미리보기) → `--apply` → 제작 볼트에서 커밋·`git push`(NAS). 스크립트가 알려 주는 「영향받는 구조 노트」(씬·샷 등)는 보고에 적는다.
+4. 제작 볼트 git 원격은 사무실 NAS다. 대외유의 자료(STEPI)가 있어 GitHub에 push하지 않는다.
+5. 모선 → 제작 볼트 frontmatter 키는 아직 없다(`productionVaultRelated` 미정). 본문 advanced-uri 링크만 쓴다.
 
 ## Existing Projects
 

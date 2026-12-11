@@ -7,7 +7,7 @@ description: "Context and philosophy guide for all LLM assistants working with t
 author:
   - "[[구요한]]"
 date created: 2025-10-22T21:52
-date modified: 2026-12-04
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -24,9 +24,10 @@ optional-for:
 token-estimate: 10800
 CMDS: "[[📚 601 Knowledge Management]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.18"
+version: "2.19"
 status: completed
 changelog:
+  - "2.19 (2026-12-12): 스타터킷과 에이전트 설정 서술 갱신 (macro v4.18.0) — cmds-llm-wiki 버전 주장 v1.13.0 → v1.15.0, 배포 방식을 3곳 동기화에서 git 저장소 단일 정본 + CI 릴리스로 고침(2026-12-11 변경분 포함). Agent Settings 서술에 `.codex`·`.agents` 정본화(`94. Agent Settings/codex/`·`agents/`)를 반영. Multi-Vault Ecosystem 을 7 → 8 볼트로 고치고 `CMDS_Production` 행 추가(CLAUDE.md 4.15 와 일치)."
   - "2.18 (2026-12-04): Key Directories 의 에이전트 레인 범위를 03-1~03-8 → 03-1~03-9 로 정정 — 03-9 Grok Bot (MBP 전용) 누락 보완, file-creation-rules 레인 표(9행)와 일치 (macro v4.17.0)."
   - "2.17 (2026-11-26): CMDS Process as Operational Verbs 절에 /insight 추가 — 10개는 CMDS Process 커맨드, /daily·/weekly·/insight 는 별도이고 총 13개의 정본은 CMDS 에이전트 시스템 원장. CLAUDE.md § Command Map 과 일치시킴 (macro v4.16.2)."
   - "2.16 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — Essential 의 400 Methods→400 Methodologies, DESIGN.md 표·주석을 on-demand Read 로 정정, 마더십 노트 수 ~8,000→~14,000(14,134 md 실측) 3곳, LLM Wiki 3-layer 를 Raw Sources·Wiki·Schema 로, 903↔909 경계 규칙 중복 통합, Key Hub Notes 의 HQ 중복 제거, Obsidian 플러그인 서술 실측화(Copilot·Smart Connections 비활성), symlink 폴더 5개(hooks), 커맨드 8→10(시간축 3 은 CLAUDE.md), Vault Statistics 2026-10-30 재측정(Note Types 11종), token-estimate 재산정."
@@ -47,7 +48,7 @@ changelog:
   - "2.1 (2026-04-01): precedence/memory-type/required-for/token-estimate 추가"
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, AI Tools 업데이트"
 ---
-> **🔄 Last Updated: 2026-12-04** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
+> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
 
 # CMDS.md
 
@@ -148,19 +149,20 @@ This vault has **9 system files** organized by audience. You are currently readi
 
 1. **Obsidian-Based Personal Knowledge Management** — a 3+ year, 10,000+ note ecosystem (mothership ~14,000 notes) as the substrate of everything else.
 2. **System Files Infrastructure** — total 9 system files in vault: 6 publicly deployed (CLAUDE.md, AGENTS.md, CMDS.md, 🏛 CMDS Guide, 🏛 CMDS Head Quarter, DESIGN.md) + 3 internal-only (ANTIGRAVITY.md for Gemini, BRAIN.md / BRAIN_PROMPT.md for Gobi persona). Shared `.claude/rules/` accompanies the 6 public files at `system.cmdspace.work`.
-3. **LLM Wiki Satellite Vault** — implementing Karpathy's LLM Wiki pattern (Raw Sources · Wiki · Schema) in a separate `CMDS_LLM_Wiki` vault. Public template distribution `cmds-llm-wiki` (current v1.13.0 — 최신 버전은 [github.com/johnfkoo951/cmds-llm-wiki/releases](https://github.com/johnfkoo951/cmds-llm-wiki/releases) 참조) is sanitized from this satellite — canonical source at `/Users/yohankoo/Local Obsidian_MBP/_starter-kit/cmds-llm-wiki/`, 3-place sync (canonical · `/Users/yohankoo/DEV/cmds-llm-wiki/` git mirror · GitHub Release ZIP).
+3. **LLM Wiki Satellite Vault** — implementing Karpathy's LLM Wiki pattern (Raw Sources · Wiki · Schema) in a separate `CMDS_LLM_Wiki` vault. Public template distribution `cmds-llm-wiki` (current v1.15.0 — 최신 버전은 [github.com/johnfkoo951/cmds-llm-wiki/releases](https://github.com/johnfkoo951/cmds-llm-wiki/releases) 참조) is sanitized from this satellite — single source is the git repository `/Users/yohankoo/DEV/cmds-llm-wiki/` (GitHub, PR-only `main`); CI builds and tests the Release ZIP from each `vX.Y.Z` tag (since 2026-12-11, replacing the old 3-place sync).
 4. **9Yohan Multi-Agent System** — mapping 900 Divisions × historical "Yohan" figures × the 9 fruits of the Spirit into a 9-agent orchestration (kepler.map / goethe.sense / dewey.learn / bach.score / neumann.compute / baptist.prepare / mccarthy.reason / huizinga.play / calvin.advise).
 
 These four axes are simultaneously **productized** (consulting, education), **published** (더배러 newsletter, public web), and **validated on the toughest stage**: top-level corporate education including LG executive and chairman-group training.
 
 ### Multi-Vault Ecosystem (확장 컨텍스트)
 
-The mothership operates within a **7-vault ecosystem**, each governed by different authoring authority and purpose. All other 6 vaults branch from this mothership and reference its system files.
+The mothership operates within an **8-vault ecosystem**, each governed by different authoring authority and purpose. All other 7 vaults branch from this mothership and reference its system files.
 
 | Type | Vault | 멤버 | 역할 |
 |------|-------|------|------|
 | 🌍 Mothership | `CMDSPACE_Local_MBP` | 구요한 | 모든 vault 의 substrate |
 | 🛰 Compiled Satellite | `CMDS_LLM_Wiki` | 구요한 + LLM | 학습·연구·정리 (focus axis #3) |
+| 🎬 Production Satellite | `CMDS_Production` | 구요한 + LLM | 영상·이미지 작품의 제작 기록 |
 | 🤖 Personal Product | `CMDS_Gobi` | 구요한 | 고비 스페이스/데스크탑 사용 |
 | 🤝 Pair | `CMDS_JoonLab` | 구요한 + 박준 | 교육·강의·컨설팅·코칭 |
 | 🤝 Pair | `CMDSPACE_Admin` | 구요한 + 이태극 | 운영 총괄 |
@@ -513,7 +515,7 @@ Index notes aggregate related content across categories:
 ### AI-Generated Content
 - **Prompts Library**: [[📚 492 Prompts]] — Reusable prompt templates
 - **Code Snippets**: [[📚 491 Codes]] — AI-generated and human-curated code
-- **Agent Settings**: `90. Settings/94. Agent Settings/claude/` — Claude Code 원본 (Obsidian Sync 대상). 각 Mac 의 `.claude/{agents,commands,hooks,rules,skills}` 는 이 원본으로 향하는 symlink 로 연결되어 동기화됨. Codex-native skills live in `.agents/skills/`.
+- **Agent Settings**: `90. Settings/94. Agent Settings/claude/` — Claude Code 원본 (Obsidian Sync 대상). 각 Mac 의 `.claude/{agents,commands,hooks,rules,skills}` 는 이 원본으로 향하는 symlink 로 연결되어 동기화됨. Codex 층(`.codex/{commands,hooks,agents}`)과 여러 에이전트가 함께 읽는 스킬(`.agents/skills`)도 2026-12-12 부터 같은 방식이며 원본은 `90. Settings/94. Agent Settings/codex/`·`agents/` 다.
 
 ---
 
@@ -529,7 +531,7 @@ Index notes aggregate related content across categories:
 - `60. Collections/` — People·Organization·Meetings·Bases
 - `70. Outputs/` — 최종 산출물 (강의·컨설팅·프로젝트)
 - `80. References/` — 외부 참조 (Zotero·Omnivore·도서)
-- `90. Settings/` — 템플릿·인덱스·에이전트 설정 (`94. Agent Settings/claude/` 가 `.claude/{agents,commands,hooks,rules,skills}` symlink 의 원본)
+- `90. Settings/` — 템플릿·인덱스·에이전트 설정 (`94. Agent Settings/{claude,codex,agents}/` 가 `.claude`·`.codex`·`.agents` 점폴더 symlink 의 원본)
 
 ---
 
@@ -638,7 +640,7 @@ Look for relevant notes in:
 
 ## Vault Statistics (as of 2026-10-30)
 
-- **Total Notes**: ~14,000 (mothership — 14,134 md as of 2026-10-30, excl. .trash/_starter-kit) · 7-vault ecosystem 합계는 별도 미측정 (공개 표기는 "10,000+")
+- **Total Notes**: ~14,000 (mothership — 14,134 md as of 2026-10-30, excl. .trash/_starter-kit) · 8-vault ecosystem 합계는 별도 미측정 (공개 표기는 "10,000+")
 - **CMDS Categories**: 9 main (100-900) + 87 sub-categories
 - **Templates**: 100+ note templates
 - **Obsidian Plugins**: 156 installed · 70 loaded at runtime (Lazy Plugin Loader; 2026-10-30)

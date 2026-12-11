@@ -7,7 +7,7 @@ description: "Technical guide for non-Claude AI coding agents (Codex, Cursor, Wi
 author:
   - "[[구요한]]"
 date created: 2026-01-02T16:30
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -25,9 +25,12 @@ optional-for:
 token-estimate: 11300
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.19"
+version: "2.22"
 status: completed
 changelog:
+  - "2.22 (2026-12-12): Codex·agents 층 정본화와 훅 (macro v4.18.0) — `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `90. Settings/94. Agent Settings/{codex,agents}/` 로 옮기고 링크로 이음(설정 스크립트 `setup-agent-links.sh`, 머신 로컬 파일 원본 `local-files/`). Codex 훅을 다시 씀: `.codex/hooks.json`(matcher `apply_patch|Edit|Write`, 볼트 루트 자동 탐지, timeout 15) → `.codex/hooks/post-write.sh` 가 Claude 훅과 같은 재색인 큐에 표 하나를 넣는다. 머신마다 `/hooks` 에서 신뢰해야 돈다. Gemini CLI 진입점 `.gemini/settings.json` 추가. Codex 의 사용자 정의 슬래시 커맨드가 없다는 단정을 이 볼트가 Codex 용 슬래시 커맨드를 두지 않는다는 서술로 고침(0.172 에 preset 기능이 있다)."
+  - "2.21 (2026-12-11): 새 작품은 제작 볼트에서 시작 (macro 미배포) — Companion Vaults 문단에 사용자 결정과 video-project-workflow § 제작 볼트 연동 포인터 추가."
+  - "2.20 (2026-12-10): 제작 위성 등록 (macro 미배포) — Companion Vaults 6 → 7, `CMDS_Production` 행 추가. 세 볼트 역할 분담(mothership = 왜, 위키 = 출처 있는 일반 지식, 제작 = 작품별 제작 기록)과 링크 방향은 CLAUDE.md § Companion Vaults 가 정본."
   - "2.19 (2026-12-05): Codex 층 사실 정정 (macro v4.17.0) — 제목 아래 절단 자가 점검 추가(Codex 기본 32 KiB, Antigravity 24,000바이트), `.codex/config.toml` 신설(project_doc_max_bytes 131072, 신뢰한 프로젝트에서만 적용), 훅 서술을 자동 실행 안 함에서 신뢰한 프로젝트의 hooks.json 은 실행 가능하나 이 볼트 파일은 /hooks 미신뢰라 실행되지 않음으로 정정, 스킬 발견을 Codex CLI 직접 발견(`$op`·자연어)으로 정정하고 Antigravity·Gemini CLI 도 같은 경로를 발견함을 명시, sub-agents 칸을 `.codex/agents/*.toml` 2개와 일치, `Skill(...)` 폴백에 `~/.claude/skills/<name>/SKILL.md` 추가, 레인 표에 03-9 Grok Bot (MBP) 추가, 공통 프로필 묶음 표기 1.1.0, 블록 링크 예시를 `[[Note Name#^block-id]]` 로 정정(`#` 가 빠져 있었다)."
   - "2.18 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — Related System Files 블록의 BRAIN·BRAIN_PROMPT·DESIGN always-loaded/@ 표기를 on-demand 로 정정, 두 Mac 동일 서술을 점폴더 정책(2026-10-10)에 맞게 수정, Codex Rule Loading 에 file-move-rules(9 rules), 커맨드 10 + /daily·/weekly·/insight(Claude 전용) 와 /lint files·storage 범위, /seeds·/harvest 미러 없음 명시, 결정 트리 /insight, Companion Vaults 교차 참조를 advanced-uri 표준으로, Cross-Vault Query(qmd 기본 트리거)·Obsidian CLI 절 신설, token-estimate 재산정."
   - "2.17 (2026-10-29): Academic Citations (CMDS Zotero) 절 추가 — CLAUDE.md 4.13 과 같은 인용 규칙(`[@citekey]` 쪽수 가능, `[[@citekey]]` 문헌 노트 링크·쪽수 불가, 관리 블록, Word kit, 내보내기 산출물 볼트 밖) (macro v4.15.0)."
@@ -50,11 +53,11 @@ changelog:
   - "2.0 (2026-04-01): @include 기반 공통 규칙 분리, 중복 60% 제거"
   - "1.0 (2026-03-30): 초기 버전, frontmatter 표준 추가"
 ---
-> **🔄 Last Updated: 2026-12-05** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/AGENTS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`, deployed from `/Users/yohankoo/DEV/cmds-system-files/`)
+> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/AGENTS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`, deployed from `/Users/yohankoo/DEV/cmds-system-files/`)
 
 # AGENTS.md
 
-> **Truncation self-check**: this file is about 48 KB. Codex reads only the first 32 KiB unless `.codex/config.toml` is applied (trusted project only), and Antigravity reads only the first 24,000 bytes. If the last section `## Important Notes` is not visible in your context, read `AGENTS.md` from disk to the end before creating or editing notes.
+> **Truncation self-check**: this file is about 52 KB. Codex reads only the first 32 KiB unless `.codex/config.toml` is applied (trusted project only), and Antigravity reads only the first 24,000 bytes. If the last section `## Important Notes` is not visible in your context, read `AGENTS.md` from disk to the end before creating or editing notes.
 
 This file provides guidance to AI coding agents (Codex, Cursor, Windsurf, etc.) when working with this Obsidian vault. **Google Gemini / Antigravity 사용 시에는 [[ANTIGRAVITY.md]] 가 우선** 참조됨.
 
@@ -92,7 +95,7 @@ The vault implements the CMDS framework — a comprehensive Personal Knowledge M
 **Vault Scale**: 10,000+ notes, 120+ plugins, 100+ templates
 
 ### Working Environments & Sync
-Two Macs are synced via **Obsidian Sync** (official Obsidian cloud server). All regular folders and files are kept identical. **Dotfolders are not synced** (`.claude`, `.codex`, `.agents`, `.git`): `.claude/{agents,commands,hooks,rules,skills}` are per-machine symlinks to the synced source `90. Settings/94. Agent Settings/claude/`, while `.codex/` and `.agents/` are real folders that move only through git (policy: `.claude/rules/directory-structure.md` § 점폴더 동기화 정책).
+Two Macs are synced via **Obsidian Sync** (official Obsidian cloud server). All regular folders and files are kept identical. **Dotfolders are not synced** (`.claude`, `.codex`, `.agents`, `.git`): `.claude/{agents,commands,hooks,rules,skills}` are per-machine symlinks to the synced source `90. Settings/94. Agent Settings/claude/`, and since 2026-12-12 `.codex/{commands,hooks,agents}`, `.codex/README.md` and `.agents/skills` are per-machine symlinks to `90. Settings/94. Agent Settings/{codex,agents}/` in the same way. `.codex/config.toml`, `.codex/hooks.json` and `.gemini/settings.json` stay real files; their sources are in `90. Settings/94. Agent Settings/local-files/`. On a new machine run `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"` once (policy: `.claude/rules/directory-structure.md` § 점폴더 동기화 정책).
 
 | Environment | Machine | Base Path |
 |-------------|---------|-----------|
@@ -214,10 +217,10 @@ Codex can work in this vault natively. As of 2026-07-02 there is a dedicated **`
 | Harness | Operation entrypoint | Skill discovery | Notes |
 |---------|----------------------|-----------------|-------|
 | Claude Code | `.claude/commands/{op}.md` (`/op`) | manual (command references) | PostToolUse hooks auto-run (`.claude/settings.json`) |
-| Codex (single) | `.agents/skills/{op}/SKILL.md` (auto-discovered; call with `$op` or natural language) → `.codex/commands/{op}.md` | **automatic** — Codex CLI discovers `.agents/skills/*/SKILL.md` itself | no user-defined `/op` slash commands; `.codex/hooks.json` is not trusted here, so reindex manually; ask user in plain text only when blocked |
-| Codex-Fugu (multi-agent) | `.agents/skills/{op}/SKILL.md` (auto-discovered) + `.codex/commands/{op}.md` | **automatic** — `.agents/skills/*/SKILL.md` exposed as skills | workers never prompt the user; orchestrator reindexes once |
+| Codex (single) | `.agents/skills/{op}/SKILL.md` (auto-discovered; call with `$op` or natural language) → `.codex/commands/{op}.md` | **automatic** — Codex CLI discovers `.agents/skills/*/SKILL.md` itself | this vault ships no Codex slash commands (`/op` is the Claude Code form); after a write, `.codex/hooks.json` queues a qmd reindex once the hook is trusted in `/hooks` (otherwise reindex manually); ask user in plain text only when blocked |
+| Codex-Fugu (multi-agent) | `.agents/skills/{op}/SKILL.md` (auto-discovered) + `.codex/commands/{op}.md` | **automatic** — `.agents/skills/*/SKILL.md` exposed as skills | workers never prompt the user; the orchestrator reindexes once unless the write hook queued it (hook not checked with Fugu workers) |
 
-The 8 CMDS Process operations (`connect, merge, develop, share, inbox, lint, query, status`) exist in all three places. See `.codex/README.md` for the layer overview and the **Cross-Agent Operation Map** below for the parity table. Antigravity and Gemini CLI discover the same `.agents/skills/` path (Gemini CLI after the folder is trusted); the wrappers tell those harnesses to follow the canonical `.claude/commands/{op}.md` spec and to use their own output lane.
+The 8 CMDS Process operations (`connect, merge, develop, share, inbox, lint, query, status`) exist in all three places. See `.codex/README.md` for the layer overview and the **Cross-Agent Operation Map** below for the parity table. Antigravity and Gemini CLI discover the same `.agents/skills/` path (Gemini CLI after the folder is trusted), and Gemini CLI reads this file through `.gemini/settings.json` (`context.fileName`, added 2026-12-12; per its documentation, not run here); the wrappers tell those harnesses to follow the canonical `.claude/commands/{op}.md` spec and to use their own output lane.
 
 ### Rule Loading
 
@@ -262,13 +265,13 @@ The files in `90. Settings/94. Agent Settings/claude/commands/` are still the ca
 
 ### qmd Refresh
 
-Claude Code runs a PostToolUse hook after `Write`/`Edit` to refresh qmd. **In Codex and Codex-Fugu the hook does not run in this vault yet.** Codex can run a trusted project's `.codex/hooks.json` and the hooks feature is on by default, but this vault's `hooks.json` has never been reviewed and trusted in `/hooks`. Enabling it means reworking it the way the LLM Wiki satellite does (vault-root auto-detection, queue-based reindex, timeout 15) and then trusting it; that is pending the user's decision. So after meaningful Markdown changes run:
+Claude Code runs a PostToolUse hook after `Write`/`Edit` to refresh qmd. **Codex has the same hook since 2026-12-12**: `.codex/hooks.json` (matcher `apply_patch|Edit|Write`, vault root found from the current folder, timeout 15) runs `.codex/hooks/post-write.sh`, which drops one ticket into the queue the Claude hook uses, so both harnesses share one reindex worker. Codex runs it only in a trusted project and only after the hook was reviewed and trusted in `/hooks` on that machine (again after `hooks.json` changes). If the hook is not trusted, you did not see it run (status line `Queuing qmd reindex`), or you are not on the MBP (see the hook warning below), run this once after meaningful Markdown changes:
 
 ```bash
 qmd update && qmd embed
 ```
 
-Or run the ready-made script: `.codex/hooks/qmd-reindex.sh`. In **Fugu, only the orchestrator** runs the reindex once per batch — parallel workers must not each reindex (duplicate/competing embeds). If this is too slow for the current task, at minimum report that qmd refresh was skipped. Mothership qmd collections: `mothership_inbox`, `mothership_cmds_process`, `mothership_literature`, `mothership_permanent`, `mothership_docs`, `mothership_assets`, `mothership_collections`, `mothership_outputs`, `mothership_references`, `mothership_settings`; the LLM Wiki satellite is collection `wiki`.
+Or run the ready-made manual script: `.codex/hooks/qmd-reindex.sh`. In **Fugu**, when the hook is not active, **only the orchestrator** runs the manual reindex once per batch — parallel workers must not each run it (duplicate/competing embeds). With the hook active each write only adds a ticket and one worker drains the queue. If this is too slow for the current task, at minimum report that qmd refresh was skipped. Mothership qmd collections: `mothership_inbox`, `mothership_cmds_process`, `mothership_literature`, `mothership_permanent`, `mothership_docs`, `mothership_assets`, `mothership_collections`, `mothership_outputs`, `mothership_references`, `mothership_settings`; the LLM Wiki satellite is collection `wiki`.
 
 ### qmd Default Trigger (search before answering)
 
@@ -284,7 +287,7 @@ Tool choice: exact title known → `rg` with an explicit path; abstract/semantic
 
 ### Skill Registry
 
-- Codex-native skills live in `.agents/skills/`. Codex CLI discovers every `.agents/skills/*/SKILL.md` directly (call with `$op` or natural language) and Fugu exposes the same files; Antigravity and Gemini CLI also discover this path. Each CMDS Process operation has a thin wrapper skill there that points to its `.codex/commands/{op}.md` runtime spec.
+- Codex-native skills live in `.agents/skills/` (since 2026-12-12 a symlink to the synced source `90. Settings/94. Agent Settings/agents/skills/`). Codex CLI discovers every `.agents/skills/*/SKILL.md` directly (call with `$op` or natural language) and Fugu exposes the same files; Antigravity and Gemini CLI also discover this path (not re-checked through the symlink). Each CMDS Process operation has a thin wrapper skill there that points to its `.codex/commands/{op}.md` runtime spec.
 - Claude Code skills live in `90. Settings/94. Agent Settings/claude/skills/` and are exposed through `.claude/skills`.
 - If the same skill exists in both places and contents differ, Codex should use `.agents/skills/` for execution and consult the Claude version only for historical context.
 - Do not silently synchronize skill files across registries unless the user asks for a sync.
@@ -295,7 +298,7 @@ When you add or change one of the eight operations below, edit its **three entry
 
 - **Git state is independent of Obsidian's graph.** This MBP vault was confirmed as a Git working tree on 2026-09-08. At the start of each task, run `GIT_OPTIONAL_LOCKS=0 git rev-parse --show-toplevel` from the vault and confirm the returned root belongs to the intended repository. Other machines/checkouts must be checked separately.
 - **Inspect only affected paths.** Use `GIT_OPTIONAL_LOCKS=0 git status --short -- <affected-paths>`, `git diff -- <affected-paths>`, `git diff --cached -- <affected-paths>`, and `git ls-files -- <affected-paths>`. Set `GIT_OPTIONAL_LOCKS=0` for these read-only inspections. Include existing staged and unstaged changes in the baseline.
-- **Use physical Claude paths for content diffs.** Git tracks `.claude/commands` as a symlink; its target files are under `90. Settings/94. Agent Settings/claude/commands/`. Inspect the resolved canonical file as well as the link itself when relevant. A diff of `.claude/commands/{op}.md` alone can miss target content changes.
+- **Use physical Claude paths for content diffs.** Git tracks `.claude/commands` as a symlink; its target files are under `90. Settings/94. Agent Settings/claude/commands/`. Inspect the resolved canonical file as well as the link itself when relevant. A diff of `.claude/commands/{op}.md` alone can miss target content changes. Since 2026-12-12 the same holds for `.codex/commands` (target `90. Settings/94. Agent Settings/codex/commands/`) and `.agents/skills` (target `90. Settings/94. Agent Settings/agents/skills/`).
 - **Also inspect the filesystem.** Confirm the canonical command, Codex adapter, and Fugu wrapper exist and agree on operation name, references, and shared behavior. Untracked/ignored files still require inspection. A clean diff or tracked-file list alone does not establish parity, and the three files need not have identical bytes.
 
 | Operation | Fan | Codex command | Fugu skill | Claude mirror |
@@ -320,8 +323,8 @@ The three harnesses share the same operation names and schema, but runtime featu
 | Operation entrypoint | `.claude/commands/{op}.md` (`/op`) | `.agents/skills/{op}/SKILL.md` (auto; `$op` or natural language) + `.codex/commands/{op}.md` | `.agents/skills/{op}/SKILL.md` (auto) + `.codex/commands/{op}.md` |
 | Skill discovery | manual (command refs) | **automatic** — Codex CLI discovers `.agents/skills/*/SKILL.md` | **automatic** — `.agents/skills/*/SKILL.md` exposed |
 | `[[wikilink]]` resolution | Obsidian graph | **no** → read as path | **no** → read as path |
-| PostToolUse hook auto-run | ✅ `.claude/settings.json` | ❌ not running here — Codex can run a trusted project's `.codex/hooks.json`, but this vault's file is not yet trusted in `/hooks` | ❌ not auto-run |
-| qmd reindex | hook auto (debounced) | manual: `qmd update && qmd embed` or `.codex/hooks/qmd-reindex.sh` | manual: **orchestrator once** (no per-worker reindex) |
+| PostToolUse hook auto-run | ✅ `.claude/settings.json` | ✅ `.codex/hooks.json` → `.codex/hooks/post-write.sh`, once the hook is trusted in `/hooks` on that machine (queues nothing off the MBP yet, see the warning below) | same `.codex/hooks.json` (not checked with Fugu workers) |
+| qmd reindex | hook auto (debounced) | hook auto through the same queue; manual fallback `qmd update && qmd embed` or `.codex/hooks/qmd-reindex.sh` | when the hook did not run, manual: **orchestrator once** (no per-worker reindex) |
 | User prompts | `AskUserQuestion` | plain-text, only when blocked | **workers never prompt** — orchestrator only |
 | Parallel sub-agents | `Task` sub-agent | `.codex/agents/*.toml` sub-agents (2 profiles: essay-reviewer-korean, social-media-content-adapter) | `spawn_agent` / `wait_agent` workers |
 | Output lane | `03-1`/`03-2` | `03-5`/`03-6` | `03-5`/`03-6` |
@@ -329,8 +332,8 @@ The three harnesses share the same operation names and schema, but runtime featu
 > [!warning] Wikilinks do not resolve in Codex/Fugu
 > `[[CMDS.md]]`, `[[DESIGN.md]]`, `[[AGENTS.md]]` etc. in any spec are Obsidian conveniences. Shell-based agents must read the **path**: root-level notes resolve to `./<name>.md`; vault notes are found with `rg --files` / `rg` / `qmd query`. Wikilinks written into YAML must still be quoted `"[[...]]"` per the frontmatter standard.
 
-> [!warning] Hooks do not run in Codex/Fugu here yet
-> Codex can run a trusted project's `.codex/hooks.json`, and the hooks feature is on by default. This vault's `hooks.json` mirrors the Claude `settings.json` schema but has not been reviewed and trusted in `/hooks`, so it does not run now. Enabling it requires the LLM Wiki-style rework (vault-root auto-detection, queue-based reindex, timeout 15) and then trust; that is pending the user's decision. Until then, after a write session, run `qmd update && qmd embed` (or `.codex/hooks/qmd-reindex.sh`) yourself. In Fugu, only the orchestrator runs it once.
+> [!warning] Codex hooks run only after they are trusted in `/hooks`
+> Codex runs a project's `.codex/hooks.json` only in a trusted project and only after the hook was reviewed and trusted in `/hooks`. Trust is per machine and has to be given again when `hooks.json` changes. The Codex hook only queues the qmd reindex; it does not run the frontmatter guard or the transcript lane check that Claude Code runs. When the hook is not trusted, run `qmd update && qmd embed` (or `.codex/hooks/qmd-reindex.sh`) yourself after a write session. In Fugu, only the orchestrator runs that manual reindex. On a machine other than the MBP the hook queues nothing even when its status line shows, because the queue script `.claude/hooks/qmd-reindex-mothership.sh` still has the MBP vault path hard-coded; reindex manually there until that script is changed.
 
 ### Multi-Agent Orchestration (Codex-Fugu)
 
@@ -518,16 +521,19 @@ The commands are self-contained markdown — each `.md` file is both the spec an
 
 ## Companion Vaults (간이)
 
-이 mothership 외에 **6 companion vault** 가 존재. 다른 governance 모델로 운영. 자세한 내용은 [[CLAUDE.md]] § Companion Vaults 또는 satellite 의 [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) 참조.
+이 mothership 외에 **7 companion vault** 가 존재. 다른 governance 모델로 운영. 자세한 내용은 [[CLAUDE.md]] § Companion Vaults 또는 satellite 의 [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) 참조.
 
 | Type | Vault | 멤버 | Purpose |
 |------|-------|------|---------|
 | Solo (LLM compile) | `CMDS_LLM_Wiki` | 구요한 + LLM | 학습·연구·정리 지식 |
+| Solo (LLM 제작) | `CMDS_Production` | 구요한 + LLM | 영상·이미지 작품의 제작 기록 (비공개) |
 | Solo (제품) | `CMDS_Gobi` | 구요한 | 고비 스페이스/데스크탑 개인 사용 |
 | Pair | `CMDS_JoonLab` | 구요한 + 박준 | 교육·강의·컨설팅·코칭 |
 | Pair | `CMDSPACE_Admin` | 구요한 + 이태극 | 운영 총괄 |
 | Team (5인) | `GOBI` | 구요한·이태극·김진영·강민석·Greg Moon | 커맨드스페이스 × 고비 팀 |
 | Distribution | `cmds-vault` | 구요한 → 외부 | CMDS 스타터킷 |
+
+`CMDS_LLM_Wiki` 와 `CMDS_Production` 은 둘 다 Solo + LLM 위성이다. 위키는 출처가 있는 일반 지식, 제작 위성은 작품별 제작 기록을 맡고 mothership 이 기획·결정을 맡는다. 제작 → 위키·mothership 은 `wikiVaultRelated:`·`mainVaultRelated:`, mothership → 제작 frontmatter 키는 아직 없다(본문 advanced-uri 링크만). 새 영상·이미지 작품은 제작 볼트에서 Work 로 시작하고(2026-12-11 사용자 결정) 모선에는 추적 노트만 둔다. 절차는 `.claude/rules/video-project-workflow.md` § 제작 볼트 연동. 상세는 [[CLAUDE.md]] § Companion Vaults.
 
 **Cross-vault wikilink 불가** — 다른 vault 참조는 advanced-uri 마크다운 링크가 표준 (`obsidian://advanced-uri?vault=...&filepath=<URL-encoded>.md`, frontmatter 는 `wikiVaultRelated:`/`mainVaultRelated:`). Advanced URI 플러그인이 없는 볼트만 `obsidian://open?vault=...&file=...` 폴백. 정본: `.claude/rules/wikilink-rules.md` §6.
 

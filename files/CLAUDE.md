@@ -7,7 +7,7 @@ description: "Claude Code specific technical implementation guide. Defines file 
 author:
   - "[[구요한]]"
 date created: 2025-09-27T17:53
-date modified: 2026-10-30T16:55
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -26,9 +26,12 @@ optional-for:
 token-estimate: 15000
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "4.14"
+version: "4.17"
 status: completed
 changelog:
+  - "4.17 (2026-12-12): Codex·agents 층 정본화 (macro v4.18.0) — § Claude Settings Sync 에 2026-12-12 결정 추가: `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `94. Agent Settings/{codex,agents}/` 로 옮기고 링크로 이음, 머신 로컬 파일(`.codex/config.toml`·`.codex/hooks.json`·`.gemini/settings.json`) 원본은 `local-files/`, 새 Mac 은 `setup-agent-links.sh` 한 번. Codex 훅은 Claude 훅과 같은 재색인 큐를 쓴다. On-Demand 표의 세 진입점 행과 Key Integration Points 를 같은 사실로 맞춤. 누락 방지 룰 #1 의 ⑧ 을 3-place 에서 버전 일치 점검으로 고침(2026-12-11 변경)."
+  - "4.16 (2026-12-11): 새 작품은 제작 볼트에서 시작 (macro 미배포) — 사용자 결정으로 새 영상·이미지 작품은 CMDS_Production 에서 Work 로 시작하고 모선에는 추적 노트·인덱스 행만 둔다는 줄을 § Companion Vaults 세 볼트 역할 분담에 추가. 절차는 `.claude/rules/video-project-workflow.md` § 제작 볼트 연동(같은 날 신설: 작업 전 제작 볼트 확인, 인계 전 작품의 스냅샷 갱신 `sync-snapshot.py`, NAS 원격). 제작 볼트 git 원격이 NAS 로 바뀌어 Registered Satellites 의 '비공개 git' 을 'NAS git' 으로 정정."
+  - "4.15 (2026-12-10): 제작 위성 등록 (macro 미배포) — § Companion Vaults 6 → 7 에 `CMDS_Production`(영상·이미지 제작 기록, 구요한 + LLM, 비공개 git) 행 추가, Registered Satellites 에 진입점(🎬 CMDS Production Home) 과 세 볼트 역할 분담(왜 / 무엇이 알려져 있는가 / 무엇을 어떻게 만들었는가)·설계 정본(Creative Harness 07)·링크 방향(productionVaultRelated 미정)·위키 인계 규칙 명시, 결정 트리·source-vault 예시·멤버 매핑(8 vault) 갱신. 위키 Multi-Vault Architecture 가이드와 위키·제작 볼트 스키마도 같은 날 맞춤."
   - "4.14 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — (a) § System Files Deployment 본문(2-Layer·배포 스택·배포 명령 bash 블록·위성 ⑥~⑧·새 Mac)을 [[CMDS 시스템 파일 배포 절차]] 로 이관하고 요약·누락 방지 룰 3개·스크립트 포인터만 남김(컨텍스트 다이어트 2차). 실행 정본은 `scripts/sync-system-files.sh`(세 곳에 갈라져 있던 ①~⑤ 블록 통합 — 백업 CHANGELOG 사본, 확장 SANITIZE 15+룰, 누출·웹 버전 게이트, 태그·Release, ⑤ 는 같은 시퀀스). (b) § Obsidian CLI 를 포인터로 축소(Quick Reference 는 전역 CLAUDE.md·사용 가이드) + core Templates 폴더 미설정 주석. (c) 커맨드 13종 = 10 CMDS Process + /daily·/weekly + /insight — /insight 를 Command Map·결정 트리·Periodic 표에 추가, 8종→10종, /lint 범위 files·storage, 정본은 [[CMDS 에이전트 시스템 원장]] § 마더십 슬래시 커맨드 13. (d) § Key Obsidian Plugins 실측화(설치 156 / 런타임 활성 약 70 / 즉시 시작 19, Lazy Plugin Loader; Copilot·Smart Connections·Chronology·Excalibrain 비활성). (e) Note Types 11종 2026-10-30 실측(moc 85+→37), symlink 폴더 4→5(hooks), 레인 03-1~03-9(Grok Bot), Note-taking (Live) 는 데일리 노트 인라인 base, 본문 stray @import 백틱화, 템플릿 목록 wikilink. On-Demand 표에 배포 절차·Obsidian CLI·정례 점검 행 추가."
   - "4.13 (2026-10-29): Obsidian-Specific Guidelines 에 Academic Citations (CMDS Zotero) 소절 추가 — 원고 인용은 `[@citekey]`(쪽수 가능), `[[@citekey]]`는 문헌 노트 링크(쪽수 불가), 참고문헌은 플러그인 관리 블록, Word 는 Word kit, 정본 허브 [[Zotero 연동 사용법]]. file-creation-rules 의 내보내기 산출물 볼트 밖 원칙과 한 세트. 동기화 문단의 rules 개수 8 → 9 (file-move-rules 포함, 지시 계층 감사 3회차) (macro v4.15.0)."
   - "4.12 (2026-10-06): 컨텍스트 다이어트 수정안 B — Related System Files 인용블록에서 AGENTS·ANTIGRAVITY·BRAIN·BRAIN_PROMPT·DESIGN 의 `@` import 를 제거하고 CMDS.md 만 자동 로드로 남김 (인용블록 안의 `@` 도 실제 import 된다는 09-27 실측 근거). 그 결과 BRAIN·BRAIN_PROMPT 가 코딩 에이전트 컨텍스트에 들어가던 실제 동작이 문서 서술(들어가지 않음)과 일치하게 됨. AGENTS.md 에만 있던 Claude 필요 규칙 3개(CMDS 커맨드 3곳 동시 수정·git 검사, 시스템 파일 날짜 검사기, 시각 산출물 전 DESIGN.md Read)를 신설 § On-Demand System Files 로 이전. 같은 날 `ENABLE_TOOL_SEARCH=true` 적용(수정안 A)과 함께 볼트 세션 시작 컨텍스트 감축."
@@ -57,7 +60,7 @@ changelog:
   - "2.1 (2026-03-30): frontmatter 표준 추가, 백업 경로 이동"
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, GitHub/Web 링크"
 ---
-> **🔄 Last Updated: 2026-10-30** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
+> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
 
 # CLAUDE.md
 
@@ -173,13 +176,15 @@ Obsidian Sync 는 dotfile (`.claude/`) 을 동기화하지 않는다. **결정**
 
 **user-scope 추가 (2026-09-21)**: `~/.claude/agents` 도 같은 볼트 폴더로 symlink 한다. project-scope(`<vault>/.claude/`)와 user-scope(`~/.claude/`)는 **별개 계층**이고 Claude Code 가 양쪽을 모두 읽는다 — 볼트 밖(`/DEV/` 등)에서도 써야 하는 9Yohan 에이전트가 user-scope 일반 폴더에 있어 Sync·git 어디에도 안 들어가던 문제를 이렇게 닫았다. 절차는 정본 참조.
 
-**주의**: Obsidian Sync 가 symlink 자체를 실체 폴더로 복제해버리는 경우가 있다. 새 Mac 에서 처음 볼트를 받으면 `.claude/` 가 일반 폴더일 수 있으니, **각 Mac 마다 symlink 를 수동으로 재설정** 해야 한다.
+**`.codex`·`.agents` 추가 (2026-12-12)**: 같은 방식으로 `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `90. Settings/94. Agent Settings/codex/`·`agents/` 로 옮기고 링크로 이었다. `.codex/config.toml`·`.codex/hooks.json`·`.gemini/settings.json` 은 머신에 실제 파일로 두고 원본을 `94. Agent Settings/local-files/` 에 둔다. Codex 훅(`.codex/hooks/post-write.sh`)은 Claude 훅과 같은 재색인 큐에 표를 넣으며, 머신마다 Codex `/hooks` 에서 신뢰해야 돌고, `hooks.json` 이 바뀌면 다시 신뢰해야 한다.
+
+**주의**: Obsidian Sync 가 symlink 자체를 실체 폴더로 복제해버리는 경우가 있다. 새 Mac 에서 처음 볼트를 받으면 `.claude/`·`.codex/`·`.agents/` 가 일반 폴더일 수 있으니, **각 Mac 마다** `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"` 로 링크를 다시 건다 (`--check` 는 점검만. 아무것도 지우지 않고 실제 폴더는 `*_backup-<시각>` 으로 옮긴다).
 
 ### 📦 System Files Deployment (system.cmdspace.work)
 
 **9 system files 중 공개 가능한 6개(CLAUDE, AGENTS, CMDS, HQ, Guide, DESIGN)** 만 `system.cmdspace.work` 에 배포한다. 나머지 3개(ANTIGRAVITY = Gemini 전용, BRAIN/BRAIN_PROMPT = Gobi 페르소나 전용)는 vendor·product 특화라 외부 배포 대상에서 제외한다. 배포 소스는 `/Users/yohankoo/DEV/cmds-system-files/`(Vercel `cmds-system-files-v2`, GitHub `johnfkoo951/cmds-system-files`, 단독 관리)이고 매크로 버전은 그 `CHANGELOG.md` 최상단, 파일별 마이크로 버전은 각 frontmatter `version:` 이다(2-layer).
 
-> **⚠️ 누락 방지 룰 #1 (8 destinations)**: 시스템 파일 수정 후 ① 백업 ② 공유(sanitized) ③ DEV + ZIP ④ GitHub push(+ 매크로 버전업이면 태그·Release) ⑤ Vercel deploy 와 위성 ⑥ cmds-vault frontmatter ⑦ CMDS_LLM_Wiki 의존성 ⑧ 스타터킷 3-place 를 모두 갱신하거나 no-op 를 확인한다. ② 를 빼먹으면 외부 공유본이 stale 해진다(2026-04-30 ~ 05-03 사고).
+> **⚠️ 누락 방지 룰 #1 (8 destinations)**: 시스템 파일 수정 후 ① 백업 ② 공유(sanitized) ③ DEV + ZIP ④ GitHub push(+ 매크로 버전업이면 태그·Release) ⑤ Vercel deploy 와 위성 ⑥ cmds-vault frontmatter ⑦ CMDS_LLM_Wiki 의존성 ⑧ cmds-llm-wiki 스타터킷 버전 일치(main·최신 태그·Latest Release) 를 모두 갱신하거나 no-op 를 확인한다. ② 를 빼먹으면 외부 공유본이 stale 해진다(2026-04-30 ~ 05-03 사고).
 > **⚠️ 누락 방지 룰 #2 (Sequencing)**: ⑤ `vercel deploy` 는 그 순간의 DEV 스냅샷을 배포한다. CHANGELOG·HTML·README 변경은 ⑤ 전에 끝내고, 뒤에 바꿨으면 재배포한다(2026-05-04 사고). GitHub 자동 배포는 없다.
 > **⚠️ 누락 방지 룰 #3 (웹·README 수치)**: `index.html`·`docs/index.html`·`README.md` 의 버전 라벨과 수치(rules·subcategories·commands)는 하드코딩이라 매크로 버전업마다 sweep 한다(2026-10-30 감사: README 가 v4.9.0·8 rules·91 subcategories 로 다섯 달 정체). <!-- version-audit: ignore -->
 
@@ -198,9 +203,9 @@ bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --pus
 - When switching between environments, Claude Code will automatically use the appropriate base path
 - AI coding outputs are separated by environment subfolder (`03-1` ~ `03-9`) to track which machine/agent created each file. Lanes: 03-1/03-2 = Claude Code, 03-3/03-4 = OpenClaw, 03-5/03-6 = Codex, 03-7/03-8 = Antigravity (Google), 03-9 = Grok Bot (MBP only) — odd = MBP, even = Studio.
 
-## 🛰 Companion Vaults — 6 Other Vaults Beyond Mothership
+## 🛰 Companion Vaults — 7 Other Vaults Beyond Mothership
 
-This mothership vault has **6 companion vaults** — separate Obsidian vaults with specialized purposes, classified by *governance* (who has authoring authority) and *purpose*. Not part of Obsidian Sync; each has its own git repo (or external sync).
+This mothership vault has **7 companion vaults** — separate Obsidian vaults with specialized purposes, classified by *governance* (who has authoring authority) and *purpose*. Not part of Obsidian Sync; each has its own git repo (or external sync).
 
 > **Canonical reference**: `CMDS_LLM_Wiki` 의 [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) 가이드가 모든 vault 의 멤버·합의 모델·workflow 의 single source of truth. 이 섹션은 mothership 측 요약.
 
@@ -210,19 +215,27 @@ This mothership vault has **6 companion vaults** — separate Obsidian vaults wi
 | -------------------------- | -------------------- | --------------------------------------------------- | ------------------------------ | ----------------------------------- |
 | 🌍 **Mothership**          | `CMDSPACE_Local_MBP` | (this vault)                                        | 구요한 (Solo)                     | 마더십 — 모든 작업의 substrate              |
 | 🛰 **Compiled Satellite**  | `CMDS_LLM_Wiki`      | `/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki`  | 구요한 + LLM                      | 학습·연구·정리된 지식 (Karpathy LLM Wiki 패턴) |
+| 🎬 **Production Satellite** | `CMDS_Production`   | `/Users/yohankoo/Local Obsidian_MBP/CMDS_Production` | 구요한 + LLM                     | 영상·이미지 작품의 제작 기록 (2026-12-10 생성) |
 | 🤖 **Personal Product**    | `CMDS_Gobi`          | `/Users/yohankoo/Local Obsidian_MBP/CMDS_Gobi`      | 구요한 (Solo)                     | 고비 스페이스 / 고비 데스크탑 개인 사용             |
 | 🤝 **Pair Collaboration**  | `CMDS_JoonLab`       | `/Users/yohankoo/Local Obsidian_MBP/CMDS_JoonLab`   | 구요한 + 박준                       | 교육·강의·컨설팅·코칭                        |
 | 🤝 **Pair Collaboration**  | `CMDSPACE_Admin`     | `/Users/yohankoo/Local Obsidian_MBP/CMDSPACE_Admin` | 구요한 + 이태극                      | 커맨드스페이스 운영 총괄                       |
 | 👥 **Team Collaboration**  | `GOBI`               | `/Users/yohankoo/Local Obsidian_MBP/GOBI`           | 5인 (구요한·이태극·김진영·강민석·Greg Moon) | 커맨드스페이스 × 고비 팀                      |
 | 📤 **Public Distribution** | `cmds-vault`         | `/Users/yohankoo/Local Obsidian_MBP/cmds-vault`     | 구요한 → 외부                       | CMDS 스타터킷 (외부 사용자 배포)               |
 
-→ 멤버 매핑은 위 표의 멤버 열이 정본: 구요한 = 7 vault 모두 · 박준 = *JoonLab 만* · 이태극 = *Admin + GOBI 2 vault* · 김진영/강민석/Greg = GOBI · 외부 사용자 = cmds-vault. 다른 사람의 콘텐츠가 *섞이지 않도록* governance 분리.
+→ 멤버 매핑은 위 표의 멤버 열이 정본: 구요한 = 8 vault 모두 · 박준 = *JoonLab 만* · 이태극 = *Admin + GOBI 2 vault* · 김진영/강민석/Greg = GOBI · 외부 사용자 = cmds-vault. 다른 사람의 콘텐츠가 *섞이지 않도록* governance 분리.
 
 ### Registered Satellites (Karpathy 의미의 satellite — LLM 협업)
 
 | Satellite | Purpose | Entry Point |
 |-----------|---------|-------------|
 | `CMDS_LLM_Wiki` | Karpathy LLM Wiki pattern (3-Layer: Raw Sources / Wiki / Schema). LLM ingests external sources and compiles persistent wiki. | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
+| `CMDS_Production` | 영상·이미지 제작 위성 (2026-12-10). 작품·시리즈·시나리오 판·씬·샷·캐릭터와 시점별 상태·등장 기록·연출 어휘·레퍼런스와 오마주·권리·납품을 관리. 미디어 원본은 볼트 밖(DEV·NAS·Eagle·Higgsfield). git 원격은 사무실 NAS(대외유의 자료 때문에 GitHub 미사용). | [🎬 CMDS Production Home](obsidian://advanced-uri?vault=CMDS_Production&filepath=%F0%9F%8E%AC%20CMDS%20Production%20Home.md) |
+
+**세 볼트의 역할 분담** (복사본이 아니라 분업): 🌍 mothership = **왜**(기획·결정·에세이·내재화한 이론), 🛰 `CMDS_LLM_Wiki` = **무엇이 알려져 있는가**(출처 있는 외부 지식의 컴파일), 🎬 `CMDS_Production` = **무엇을 어떻게 만들었는가**(작품별 제작 기록).
+- **새 영상·이미지 작품은 제작 볼트에서 Work 로 시작한다** (2026-12-11 사용자 결정). 모선에는 DEV 추적 노트와 영상 인덱스 행만 두고 추적 노트 상단에 Work 링크를 적는다. 이식했지만 인계 전인 작품(STEPI 등)은 모선이 작업 정본이고, 고친 뒤 제작 볼트 스냅샷을 갱신한다. 절차: `.claude/rules/video-project-workflow.md` § 제작 볼트 연동. 터미널 `prod`.
+- 제작 위성의 설계 정본은 mothership `70. Outputs/74. Projects/CMDS Creative Harness/07 CMDS_Production 스키마/` 다. 스키마를 바꾸려면 이 기획서를 먼저 고치고 제작 볼트에 반영한다. 운영 규칙은 제작 볼트의 CLAUDE.md = AGENTS.md.
+- 링크 방향: 제작 → mothership 은 `mainVaultRelated:`·`mainVaultCmds:`, 제작 → 위키는 `wikiVaultRelated:`. mothership → 제작 frontmatter 키(`productionVaultRelated`)는 wikilink-rules 개정 전까지 쓰지 않고 본문 advanced-uri 링크(`vault=CMDS_Production`)만 쓴다. 위키 → 제작 키는 두지 않는다.
+- 제작 교훈은 일반화한 형태로만 위키 `00. Inbox/04. Clippings/` 에 인계 후보로 넘어가 위키 `/ingest` 를 거친다. 미공개 작품의 대본·캐릭터 설정·실존 인물 정보는 위키나 공동 작성자가 있는 companion 볼트로 옮기지 않는다.
 
 ### Cross-Vault Reference Convention
 
@@ -235,7 +248,7 @@ Obsidian does not support direct wikilinks between vaults. Use the following:
 wikiVaultRelated:
   - "[LLM Wiki: Epistemic Infrastructure](obsidian://advanced-uri?vault=CMDS_LLM_Wiki&filepath=20.%20Wiki%2F21.%20Concepts%2FEpistemic%20Infrastructure.md)"
 # 그 외 companion vault 는 기존 관례 유지
-source-vault: CMDS_LLM_Wiki   # 또는 CMDS_JoonLab, CMDS_Gobi, GOBI, CMDSPACE_Admin, cmds-vault
+source-vault: CMDS_LLM_Wiki   # 또는 CMDS_Production, CMDS_JoonLab, CMDS_Gobi, GOBI, CMDSPACE_Admin, cmds-vault
 related:
   - "[[🛰 CMDS_LLM_Wiki Satellite Vault]]"  # always link the entry point
 ```
@@ -265,6 +278,7 @@ Companion 노트는 `source-vault: CMDSPACE_Local_MBP` + `mainVaultRelated:` (ad
 ├─ 나 혼자 → 무엇을 위함?
 │   ├─ 일상 PKM → 🌍 mothership (here)
 │   ├─ 학습·연구·정리 (LLM compile) → 🛰 CMDS_LLM_Wiki
+│   ├─ 영상·이미지 제작 기록 (작품·시리즈·캐릭터·연출) → 🎬 CMDS_Production
 │   ├─ 고비 제품 개인 사용 → 🤖 CMDS_Gobi
 │   └─ 임시·미분류 → mothership/00. Inbox
 ├─ 나 + 박준 → 🤝 CMDS_JoonLab
@@ -471,7 +485,7 @@ This vault has **9 system files** that work together to provide complete guidanc
 | 트리거 | 할 일 |
 |--------|-------|
 | 웹·PDF·슬라이드·이미지·영상·다이어그램 등 **시각 산출물** | 생성 전에 [[DESIGN.md]] 를 Read 하고 CI 토큰(`#134538`/`#E985A2`), SF Pro + Pretendard, Anti-AI-Slop 목록을 따른다 |
-| **CMDS Process 커맨드 8종**(connect·merge·develop·share·inbox·lint·query·status) 추가·수정 | 세 진입점을 함께 고친다 — `90. Settings/94. Agent Settings/claude/commands/{op}.md`(정본, `.claude/commands` 는 symlink) · `.codex/commands/{op}.md` · `.agents/skills/{op}/SKILL.md`. 시작 시 `GIT_OPTIONAL_LOCKS=0 git rev-parse --show-toplevel` 로 저장소를 확인하고, 영향 경로만 `git status --short -- <paths>` / `git diff -- <paths>` 로 본다. symlink 경로 diff 만으로는 정본 변경을 놓치므로 실제 파일을 본다. 미추적 파일도 확인한다. 상세는 [[AGENTS.md]] § Cross-Agent Operation Map |
+| **CMDS Process 커맨드 8종**(connect·merge·develop·share·inbox·lint·query·status) 추가·수정 | 세 진입점을 함께 고친다 — `90. Settings/94. Agent Settings/claude/commands/{op}.md`(정본, `.claude/commands` 는 symlink) · `.codex/commands/{op}.md` · `.agents/skills/{op}/SKILL.md`(이 둘도 2026-12-12 부터 `94. Agent Settings/codex/commands`·`agents/skills` 로 가는 symlink). 시작 시 `GIT_OPTIONAL_LOCKS=0 git rev-parse --show-toplevel` 로 저장소를 확인하고, 영향 경로만 `git status --short -- <paths>` / `git diff -- <paths>` 로 본다. symlink 경로 diff 만으로는 정본 변경을 놓치므로 실제 파일을 본다. 미추적 파일도 확인한다. 상세는 [[AGENTS.md]] § Cross-Agent Operation Map |
 | **버전 이력이 있는 시스템 파일** 수정 후 | `date modified`·`Last Updated` 배너 날짜가 최신 changelog 항목 날짜보다 이르면 안 된다. 볼트 루트에서 `ruby "90. Settings/94. Agent Settings/claude/scripts/check-system-dates.rb" --require-history -- <파일들>` (exit 0 = 이상 없음, 1 = 검토 필요, 2 = 입력 오류) |
 | **시스템 파일 수정·배포** (매크로 릴리스, 8-way 동기화) | [[CMDS 시스템 파일 배포 절차]] 를 Read 하고 `bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --check` 로 게이트·드리프트를 먼저 본다 |
 | **Obsidian CLI 명령 상세**(검색·eval·plugin:reload 등) | 전역 `~/.claude/CLAUDE.md` § Obsidian CLI · [[Obsidian CLI 사용 가이드 (CMDS)]] |
@@ -562,7 +576,7 @@ Key templates include:
 ### AI Integration
 - ChatGPT custom GPTs linked in CMDS Head Quarter
 - Claude integration via Claude Code directory
-- Agent settings: `90. Settings/94. Agent Settings/claude/` 원본 → `.claude/{agents,commands,hooks,rules,skills}` symlink (§ Claude Settings Sync 참조)
+- Agent settings: `90. Settings/94. Agent Settings/claude/` 원본 → `.claude/{agents,commands,hooks,rules,skills}` symlink · `codex/`·`agents/` 원본 → `.codex/{commands,hooks,agents}`·`.agents/skills` symlink (§ Claude Settings Sync 참조)
 
 ### Automation
 - n8n workflows for automation

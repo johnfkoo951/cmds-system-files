@@ -7,7 +7,7 @@ description: Central version history for the 6 publicly deployed CMDS system fil
 author:
   - "[[구요한]]"
 date created: 2026-04-01T11:30
-date modified: 2026-12-05
+date modified: 2026-12-12
 tags: [CMDS, system, changelog]
 CMDS: "[[📚 501 Obsidian]]"
 ---
@@ -26,6 +26,52 @@ CMDS: "[[📚 501 Obsidian]]"
 | 🔬 **마이크로 (파일별)** | 각 파일의 evolution | 각 파일 frontmatter `version:` | CLAUDE 3.8, CMDS 2.5, ... |
 
 각 매크로 entry 에는 **그 시점의 9 files version snapshot matrix** 를 포함해 마이크로 ↔ 매크로 매핑이 명시됩니다.
+
+---
+
+## v4.18.0 — 2026-12-12 (제작 위성 등록 + Codex·agents 층 정본화와 Codex 훅)
+
+### File Version Snapshot
+
+| File | Version | Δ from v4.17.0 |
+|------|:-------:|:------------------:|
+| CLAUDE.md | 4.17 | ⬆ 4.14 → 4.17 |
+| AGENTS.md | 2.22 | ⬆ 2.19 → 2.22 |
+| ANTIGRAVITY.md | 2.13 | ⬆ 2.10 → 2.13 |
+| CMDS.md | 2.19 | ⬆ 2.18 → 2.19 |
+| 🏛 CMDS Guide.md | 2.16 | ⬆ 2.15 → 2.16 |
+| 🏛 CMDS Head Quarter.md | 1.10 | ⬆ 1.9 → 1.10 |
+| DESIGN.md | 1.6 | — |
+| BRAIN.md *(internal)* | 1.0.1 | — |
+| BRAIN_PROMPT.md *(internal)* | 1.0.1 | — |
+
+### Changes
+
+- **제작 위성 `CMDS_Production` 등록 (2026-12-10 ~ 12-11 에 볼트에 들어갔고 이번에 배포)** — CLAUDE.md 4.15·4.16, AGENTS.md 2.20·2.21, ANTIGRAVITY.md 2.11·2.12.
+	- Companion Vaults 가 6 → 7 이 됐다. `CMDS_Production` 은 영상·이미지 작품의 제작 기록(작품·시리즈·시나리오 판·씬·샷·캐릭터·레퍼런스·권리·납품)을 맡는 Solo + LLM 위성이다.
+	- 세 볼트의 역할 분담을 적었다. mothership 은 왜(기획·결정·에세이), `CMDS_LLM_Wiki` 는 무엇이 알려져 있는가(출처 있는 외부 지식), `CMDS_Production` 은 무엇을 어떻게 만들었는가(작품별 제작 기록)다.
+	- 새 영상·이미지 작품은 제작 볼트에서 Work 로 시작하고 모선에는 추적 노트와 인덱스 행만 둔다(2026-12-11 사용자 결정). 링크 방향과 위키 인계 규칙도 CLAUDE.md § Companion Vaults 에 있다.
+	- `rules/video-project-workflow.md` 에 § 제작 볼트 연동을 새로 넣었다(작업 전 제작 볼트 확인, 인계 전 작품의 스냅샷 갱신, 제작 볼트 git 원격). 추적 MD 예시 블록의 닫는 펜스를 백틱 4개로 고쳐, 그 뒤 절들이 코드블록으로 렌더되던 것을 바로잡았다.
+- **Codex·agents 층 정본화 (2026-12-12)** — `.codex/{commands,hooks,agents}`, `.codex/README.md`, `.agents/skills` 의 내용을 Obsidian Sync 가 옮기는 일반 폴더 `90. Settings/94. Agent Settings/codex/`·`agents/` 로 옮기고, 점폴더에는 상대경로 링크를 걸었다. `.claude` 가 2026-04-14 부터 쓰던 방식과 같다.
+	- 머신에 실제 파일로 두는 설정 3개(`.codex/config.toml`, `.codex/hooks.json`, `.gemini/settings.json`)는 원본을 `94. Agent Settings/local-files/` 에 두고 없는 머신에만 복사한다.
+	- 설정 스크립트 `94. Agent Settings/setup-agent-links.sh` 를 새로 두었다. 폴더 링크 9개와 파일 링크 1개를 걸고 머신 로컬 파일 3개를 복사한다. `--check` 는 점검만 한다. 아무것도 지우지 않고, 링크 자리에 실제 폴더가 있으면 `*_backup-<시각>` 으로 옮긴다.
+	- 옮긴 파일 35개는 옮긴 직후 옮기기 전 사본과 내용이 같았다(sha256). 그 뒤 5개(connect·query adapter, connect 래퍼, `codex/README.md`, `codex/hooks/qmd-reindex.sh`)를 아래 'Codex 문서' 항목대로 고쳤다. 옮긴 뒤 Codex CLI 0.172 가 스킬 17개와 에이전트 프로필 2개를 그대로 읽는 것을 `codex debug prompt-input` 으로 확인했다.
+	- frontmatter 검사 훅(`claude/hooks/validate-frontmatter.sh`)에 3줄을 더해, 정본 경로(`94. Agent Settings/agents/skills/*/SKILL.md`, `codex/commands/*.md`)로 쓸 때도 스킬·커맨드 계약을 검사하게 했다. 이관 전에는 실제 파일이 점폴더에 있어 항상 검사됐다.
+- **Codex 훅 (2026-12-12)** — `.codex/hooks.json` 을 다시 썼다. matcher 는 `apply_patch|Edit|Write`, 볼트 루트는 현재 폴더에서 위로 올라가며 찾고, timeout 은 15초다. 새 조정자 `.codex/hooks/post-write.sh` 가 Codex 패치(또는 Claude 식 `file_path`)에서 바뀐 파일을 읽어, 볼트 안의 Markdown 이면 Claude Code 훅이 쓰는 재색인 큐에 표 하나를 넣는다. 두 하네스가 작업자 하나와 잠금 하나를 같이 쓴다.
+	- Codex 는 신뢰한 프로젝트에서, 그리고 훅을 `/hooks` 에서 검토·신뢰한 뒤에만 이 훅을 돌린다(머신마다, `hooks.json` 이 바뀔 때마다). 신뢰하지 않았으면 쓰기 세션 뒤 `qmd update && qmd embed` 를 직접 돌린다.
+	- Codex 훅은 재색인만 한다. Claude Code 가 함께 돌리는 frontmatter 검사와 전사 레인 검사는 돌리지 않는다.
+	- 샌드박스에서 조정자 단위 시험 18건, Codex 실행 시험 1건(패치 뒤 훅이 한 번 돌고 백그라운드 작업이 끝까지 살아 있음)을 통과했다. 실제 볼트에서는 조정자가 넣은 표를 재색인 작업자가 처리하는 것까지 확인했다.
+- **Gemini CLI 진입점 (2026-12-12)** — `.gemini/settings.json` 을 추가해 `context.fileName` 에 `AGENTS.md` 를 넣었다. Gemini CLI 문서 기준이고 실행해 보지는 않았다. `ANTIGRAVITY.md` 는 여전히 자동으로 읽히지 않으므로 `AGENTS.md` 첫머리의 안내를 따라 직접 읽는다.
+- **AGENTS.md 2.22** — 위 세 가지를 반영했다. Working Environments, Runtime Entrypoints 표, qmd Refresh, Skill Registry, Cross-Agent Operation Map, Runtime Compatibility Matrix, 훅 경고 콜아웃을 고쳤다. "Codex 에는 사용자 정의 슬래시 커맨드가 없다"는 단정은 "이 볼트는 Codex 용 슬래시 커맨드를 두지 않는다"로 바꿨다(Codex 0.172 에는 재사용 프롬프트를 저장하는 preset 기능이 있다). 절단 자가 점검의 파일 크기를 약 51 KB 로 고쳤다.
+- **ANTIGRAVITY.md 2.13** *(internal)* — Loading facts 에 Gemini CLI 진입점을 적고 "진입점 추가는 사용자 결정 대기"를 걷어 냈다. Working Environments 에 `.codex`·`.agents` 정본화를 적었다.
+- **CLAUDE.md 4.17** — § Claude Settings Sync 에 2026-12-12 결정(정본화, 머신 로컬 파일 원본, 설정 스크립트, Codex 훅)을 더했다. On-Demand 표의 세 진입점 행과 Key Integration Points 를 같은 사실로 맞췄다. 누락 방지 룰 #1 의 ⑧ 을 '스타터킷 3-place'에서 'cmds-llm-wiki 버전 일치'로 고쳤다.
+- **CMDS.md 2.19** — cmds-llm-wiki 스타터킷 버전 주장을 v1.13.0 → v1.15.0 으로 고쳤다. 배포 방식 서술을 "3곳 동기화"에서 "git 저장소 단일 정본 + CI 릴리스"로 바꿨다(2026-12-11 변경). Agent Settings 서술에 정본화를 반영했다. Multi-Vault Ecosystem 표에 `CMDS_Production` 을 더하고 7 → 8 볼트로 고쳤다.
+- **🏛 CMDS Guide.md 2.16** — Directory 트리의 `94. Agent Settings` 에 `codex/`, `agents/`, `local-files/`, `setup-agent-links.sh` 를 더했다. 본문 머리의 버전 표기(2.12 로 멈춰 있었다)를 2.16 으로 맞췄다.
+- **🏛 CMDS Head Quarter.md 1.10** — Companion Vaults 표에 `CMDS_Production` 을 더하고 6 → 7(8-vault ecosystem)로 고쳤다.
+- **rules/directory-structure.md** — 트리와 점폴더 동기화 정책 1·3번, 링크 구성 그림에 `.codex`·`.agents`·`.gemini` 를 더했다. "새 머신 설정"은 스크립트 실행을 먼저 안내하고 손으로 거는 방법은 `.claude` 용으로 남겼다.
+- **Codex 문서 (볼트 안, 배포 대상 아님)** — `codex/README.md` 를 새 구성과 훅에 맞게 고쳤다. `codex/hooks/qmd-reindex.sh` 는 수동 스크립트로 남기고 머리 주석을 고쳤다. connect·query adapter 와 connect 래퍼의 재색인 안내에 "훅이 이미 넣지 않았으면"을 붙였다. `.codex/config.toml` 주석의 절단 위치를 2.22 기준으로 고쳤다.
+- **남은 한계** — 재색인 큐 스크립트(`claude/hooks/qmd-reindex-mothership.sh`)에 MBP 볼트 경로가 고정돼 있어 Studio 에서는 Claude Code 훅과 Codex 훅 모두 재색인을 걸지 않는다(2026-10-30 감사의 대기 항목 그대로). Studio 에서는 설정 스크립트를 한 번 돌려야 링크가 걸린다(스크립트는 MBP 에서만 실행해 봤다). Antigravity 와 Gemini CLI 가 링크가 된 `.agents/skills` 를 따라가는지, Fugu 작업자의 쓰기에도 Codex 훅이 도는지는 확인하지 않았다(Codex CLI 만 확인). 공통 프로필 resolver(`94. Agent Settings/schema/resolve-profile.rb`, 묶음 1.1.0)는 새 구성을 아직 모른다. 링크가 된 `.codex/README.md` 와 `.agents/skills/*/references/*.md` 는 `needs_review` 로 나오고 정본 경로의 스킬·커맨드는 `runtime-config` 로 분류된다. 묶음을 다음 판으로 올릴 때 고친다.
+- **위성 (같은 날)** — 스타터킷 cmds-vault v1.4.0 을 릴리스했다(PR #20 병합, GitHub Release 와 ZIP). cmds-llm-wiki 는 v1.14.0 과 v1.15.0 이 2026-12-11 ~ 12-12 에 릴리스됐다.
 
 ---
 

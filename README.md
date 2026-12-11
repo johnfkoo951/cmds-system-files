@@ -10,15 +10,17 @@
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
 
-## What's New in v4.17.0 (2026-12-05)
+## What's New in v4.18.0 (2026-12-12)
 
-- **The instruction layer says what each agent harness really loads** — checked on 2026-12-04: Codex was measured reading `AGENTS.md` only up to 32 KiB unless a trusted project raises the limit, and Antigravity's documentation gives 24,000 bytes per file. `AGENTS.md` 2.19 opens with a truncation self-check, states skill discovery as it works today (Codex, Antigravity and Gemini CLI all find `.agents/skills/<op>/SKILL.md`; in Codex an operation is called with `$op` or plain language) and corrects the hook wording.
-- **Shared field bundle 1.1.0** — optional fields the rules already used (`published`, `publishedUrl`, `publishedChannels`, `model`, `effort`, `session-link`, `schemaVersion`, `dailyStatus`, `timezone`) are now declared in the vault's profiles. `🏛 CMDS Guide.md` 2.15 and `frontmatter-standard.md` follow.
-- **Rule corrections** — block link syntax `[[Note Name#^block-id]]` in `wikilink-rules.md`; tag-safe backticks in `file-move-rules.md`; in `directory-structure.md` the manual link commands are one guarded block that can be re-run (`ln -sfn` from the vault root) and does nothing in the wrong folder.
-- **CMDS.md 2.18** — the agent lane range reads 03-1 to 03-9.
+- **A production vault joins the vault family** — `CMDS_Production` keeps the production records of video and image works. `CLAUDE.md` states the division of labour between the mothership (why), the LLM Wiki (what is known) and the production vault (what was made and how); `rules/video-project-workflow.md` gains a section on working with it. Companion vaults go from 6 to 7.
+- **Codex and shared-skill layers move into the synced settings folder** — the contents of `.codex/{commands,hooks,agents}` and `.agents/skills` now live in `90. Settings/94. Agent Settings/codex/` and `agents/`; the dot-folders hold relative symlinks, as `.claude` has done since April. A setup script creates the links on each machine and never deletes anything.
+- **A Codex hook that shares the reindex queue** — `.codex/hooks.json` matches `apply_patch|Edit|Write` and runs a coordinator that drops one ticket into the queue the Claude Code hook already uses. Codex runs it only in a trusted project and after the hook is trusted in `/hooks`.
+- **Gemini CLI entry point** — `.gemini/settings.json` adds `AGENTS.md` to `context.fileName` (per the Gemini CLI documentation; not run).
+- **`AGENTS.md` 2.22, `CMDS.md` 2.19, Guide 2.16, Head Quarter 1.10** — sections follow the new layout; the LLM Wiki starter kit is at v1.15.0 and is released from its git repository by CI.
 
 ## Previous Highlights
 
+- **v4.17.0** (2026-12-05) — The instruction layer says what each agent harness really loads (Codex 32 KiB, Antigravity 24,000 bytes); truncation self-check in `AGENTS.md`; shared field bundle 1.1.0
 - **v4.16.0 ~ v4.16.3** (2026-10-30 ~ 11-26) — Full audit of the instruction layer (one canonical sync script, command inventory of 13, counts corrected); site diagrams and guides; revised `%%...%%` comment rule; diagram rules follow Obsidian 1.15.1
 - **v4.15.1** (2026-10-29) — 🏛 CMDS Guide 2.12: body example tags backticked so Obsidian Linter stops lifting them into frontmatter
 - **v4.15.0** (2026-10-29) — Academic citation rule (`[@citekey]` via CMDS Zotero) + export outputs kept outside the vault
@@ -172,4 +174,4 @@ All intellectual property rights belong to CMDSPACE.
 
 ---
 
-Last Updated: 2026-12-05 · v4.17.0
+Last Updated: 2026-12-12 · v4.18.0

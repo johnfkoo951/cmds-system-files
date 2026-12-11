@@ -7,7 +7,7 @@ description: "Central navigation hub for the CMDS vault. Provides links to 87 su
 author:
   - "[[구요한]]"
 date created: 2025-10-23T01:59
-date modified: 2026-10-30T17:10
+date modified: 2026-12-12
 tags:
   - CMDS
   - system
@@ -22,9 +22,10 @@ optional-for:
   - code-generation
 token-estimate: 3500
 index: "[[🏛 CMDS Guide]]"
-version: "1.9"
+version: "1.10"
 status: completed
 changelog:
+  - "1.10 (2026-12-12): Companion Vaults 6 → 7 (macro v4.18.0) — 제작 위성 `CMDS_Production` 행 추가, 헤딩과 안내문을 7개 companion·8-vault ecosystem 으로 고침(CLAUDE.md 4.15 와 일치). 배너·date modified 동기화."
   - "1.9 (2026-10-30): 전수 감사 4회차 픽스 세트 (macro v4.16.0) — audience User + AI, 배너에 Public 링크, CMDS Process Commands 10종(+시간축 3 포인터), Vault Folders 의 00. Inbox 데일리 서술→10. CMDS Process/15. Periodic, 20. Literature 의 설교 제거(단일 홈 64. Spirituality), 90. Settings 의 System Prompts→94. Agent Settings, 레인 03-9, 교차 참조 advanced-uri 표준. 2026-09-01 date modified 는 콘텐츠 변경 없는 Linter 범프였음."
   - "1.8 (2026-08-29): 깨진 wikilink 수정 — L133 `[[📚 903 clTeaching & Curriculum Division]]` → `[[📚 903 Teaching & Curriculum Division]]` (실파일명에 없는 `cl` 삽입 오염, 2026-08-19 편집분에서 유입. 클릭 시 Inbox 에 빈 placeholder 생성되는 상태였음). 배너·date modified 동기화. /lint all 에서 발견."
   - "1.7 (2026-07-02): 전수 감사 픽스 세트 (macro v4.9.3) — (a) description 의 '91 sub-categories' → 실측 87 정정, (b) 300 Data 하위 3항목 4-space → TAB 인덴트 정규화 + trailing space 제거, (c) Links:: 자기참조 제거, (d) Satellite Vaults 섹션을 Companion Vaults (6) 표로 확장 (7-vault ecosystem 반영), (e) 배너·date modified 동기화."
@@ -38,7 +39,7 @@ changelog:
 share_link: https://share.note.sx/fhfd1sg3#k4DqRdPCseLgf3fC7XlKzkIs/Hr5ZLdr/R6f5vlVJN0
 share_updated: 2025-08-25T11:43:35+09:00
 ---
-> **🔄 Last Updated: 2026-10-30** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS-Head-Quarter_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
+> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CMDS-Head-Quarter_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work)
 
 Links:: [[🏛 CMDS Guide]]
 ## CMDS
@@ -204,13 +205,14 @@ Links:: [[🏛 CMDS Guide]]
 | Primary | MacBook Pro | `03-1. Claude Code (MBP)` / `03-3. OpenClaw (MBP)` / `03-5. Codex (MBP)` / `03-7. Antigravity (MBP)` / `03-9. Grok Bot (MBP)` |
 | Secondary | Mac Studio | `03-2. Claude Code (Studio)` / `03-4. OpenClaw (Studio)` / `03-6. Codex (Studio)` / `03-8. Antigravity (Studio)` |
 
-## Companion Vaults (6)
+## Companion Vaults (7)
 > [!tip] 이 볼트의 companion 볼트
-> CMDSPACE_Local_MBP 옆에 governance 별로 분리된 **6개 companion 볼트** 가 있습니다 (7-vault ecosystem). Obsidian Sync 별개이며 각자 독립 git repo (또는 외부 sync) 로 관리됩니다. 정본: [[CLAUDE.md]] § Companion Vaults.
+> CMDSPACE_Local_MBP 옆에 governance 별로 분리된 **7개 companion 볼트** 가 있습니다 (8-vault ecosystem). Obsidian Sync 별개이며 각자 독립 git repo (또는 외부 sync) 로 관리됩니다. 정본: [[CLAUDE.md]] § Companion Vaults.
 
 | Type | Vault | 멤버 | 목적 | 진입점 |
 |------|-------|------|------|--------|
 | 🛰 Compiled Satellite | `CMDS_LLM_Wiki` | 구요한 + LLM | Karpathy LLM Wiki 패턴 — raw source 를 컴파일하여 영속 위키 유지 | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
+| 🎬 Production Satellite | `CMDS_Production` | 구요한 + LLM | 영상·이미지 작품의 제작 기록 (2026-12-10 생성) | [🎬 CMDS Production Home](obsidian://advanced-uri?vault=CMDS_Production&filepath=%F0%9F%8E%AC%20CMDS%20Production%20Home.md) |
 | 🤖 Personal Product | `CMDS_Gobi` | 구요한 | 고비 스페이스/데스크탑 개인 사용 | — |
 | 🤝 Pair | `CMDS_JoonLab` | 구요한 + 박준 | 교육·강의·컨설팅·코칭 | — |
 | 🤝 Pair | `CMDSPACE_Admin` | 구요한 + 이태극 | 커맨드스페이스 운영 총괄 | — |
