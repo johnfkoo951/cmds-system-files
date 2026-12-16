@@ -7,7 +7,7 @@ description: "Claude Code specific technical implementation guide. Defines file 
 author:
   - "[[구요한]]"
 date created: 2025-09-27T17:53
-date modified: 2026-12-12
+date modified: 2026-12-16
 tags:
   - CMDS
   - system
@@ -26,9 +26,10 @@ optional-for:
 token-estimate: 15000
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "4.17"
+version: "4.18"
 status: completed
 changelog:
+  - "4.18 (2026-12-16): 프론트매터 위키링크는 따옴표 안 전체가 링크 하나 (macro v4.18.1) — Pre-Flight Checklist 와 Essential #2 에 규칙 추가: `]]` 뒤에 글자가 붙은 값(`[[구요한]] (역할)`)은 Obsidian 이 링크로 읽지 않으므로 설명은 별칭 `[[구요한|구요한(역할)]]` 에 넣고, 링크가 여럿이면 배열 항목을 나눈다. 정본은 `.claude/rules/frontmatter-standard.md` Rule 1, `wikilink-rules.md` §1 에도 반영. 계기: 회의록 attendees 7개 10줄의 링크가 걸리지 않은 것을 사용자가 지적(같은 날 모두 고침)."
   - "4.17 (2026-12-12): Codex·agents 층 정본화 (macro v4.18.0) — § Claude Settings Sync 에 2026-12-12 결정 추가: `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `94. Agent Settings/{codex,agents}/` 로 옮기고 링크로 이음, 머신 로컬 파일(`.codex/config.toml`·`.codex/hooks.json`·`.gemini/settings.json`) 원본은 `local-files/`, 새 Mac 은 `setup-agent-links.sh` 한 번. Codex 훅은 Claude 훅과 같은 재색인 큐를 쓴다. On-Demand 표의 세 진입점 행과 Key Integration Points 를 같은 사실로 맞춤. 누락 방지 룰 #1 의 ⑧ 을 3-place 에서 버전 일치 점검으로 고침(2026-12-11 변경)."
   - "4.16 (2026-12-11): 새 작품은 제작 볼트에서 시작 (macro 미배포) — 사용자 결정으로 새 영상·이미지 작품은 CMDS_Production 에서 Work 로 시작하고 모선에는 추적 노트·인덱스 행만 둔다는 줄을 § Companion Vaults 세 볼트 역할 분담에 추가. 절차는 `.claude/rules/video-project-workflow.md` § 제작 볼트 연동(같은 날 신설: 작업 전 제작 볼트 확인, 인계 전 작품의 스냅샷 갱신 `sync-snapshot.py`, NAS 원격). 제작 볼트 git 원격이 NAS 로 바뀌어 Registered Satellites 의 '비공개 git' 을 'NAS git' 으로 정정."
   - "4.15 (2026-12-10): 제작 위성 등록 (macro 미배포) — § Companion Vaults 6 → 7 에 `CMDS_Production`(영상·이미지 제작 기록, 구요한 + LLM, 비공개 git) 행 추가, Registered Satellites 에 진입점(🎬 CMDS Production Home) 과 세 볼트 역할 분담(왜 / 무엇이 알려져 있는가 / 무엇을 어떻게 만들었는가)·설계 정본(Creative Harness 07)·링크 방향(productionVaultRelated 미정)·위키 인계 규칙 명시, 결정 트리·source-vault 예시·멤버 매핑(8 vault) 갱신. 위키 Multi-Vault Architecture 가이드와 위키·제작 볼트 스키마도 같은 날 맞춤."
@@ -60,7 +61,7 @@ changelog:
   - "2.1 (2026-03-30): frontmatter 표준 추가, 백업 경로 이동"
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, GitHub/Web 링크"
 ---
-> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
+> **🔄 Last Updated: 2026-12-16** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
 
 # CLAUDE.md
 
@@ -110,7 +111,7 @@ Every time you create or edit a .md file, verify:
 - [ ] **YAML frontmatter uses 2 SPACES** (not tabs)
 - [ ] **Markdown body uses TAB** (not spaces)
 - [ ] **No unnecessary blank lines** between heading→sub-heading, heading→content, list end→next heading (Obsidian-tight)
-- [ ] **Wikilinks in YAML are quoted**: `"[[link]]"` not `[[link]]`
+- [ ] **Wikilinks in YAML are quoted, and the link is the whole value**: `"[[link]]"` not `[[link]]`. 설명은 별칭 안에 `"[[구요한|구요한(역할)]]"` — `"[[구요한]] (역할)"` 처럼 `]]` 뒤에 글자가 붙으면 링크가 안 걸린다 (frontmatter-standard Rule 1)
 - [ ] **File reference form is correct**: vault 내부 → `[[wikilink]]` (default) · 에이전트 자동 로드 필요 → `@path/to/file.md` · vault 외부(`/DEV/`, `~/.claude/`) → 백틱 코드. 인라인 코드로 vault 내부 .md 파일명 쓰지 말 것 (decision tree: `.claude/rules/wikilink-rules.md`)
 - [ ] **Mermaid node/edge labels are quoted**: `A["label"]`, no `[/` start
 - [ ] **Table has a blank line before it**: a sentence/list immediately followed by a `| ... |` row breaks rendering — insert one blank line between the lead-in line and the table header (see `.claude/rules/blank-line-rules.md`)
@@ -127,7 +128,7 @@ Every time you create or edit a .md file, verify:
 
 > 컨텍스트 압축 후에도 반드시 기억해야 할 핵심 규칙:
 > 1. **YAML frontmatter: 2 SPACES** / **Markdown body: TAB**
-> 2. **Wikilinks in YAML: 반드시 큰따옴표** `"[[link]]"`
+> 2. **Wikilinks in YAML: 반드시 큰따옴표, 따옴표 안 전체가 링크 하나** `"[[link]]"` · 설명은 별칭 `"[[link|link(설명)]]"` (`]]` 뒤 글자 금지)
 > 3. **Mermaid 라벨: 큰따옴표** `A["label"]` / `[/` 로 시작 금지
 > 4. **코드 초기 출력 경로**: `00. Inbox/03. AI Agent/{환경 하위폴더}/` (기존 DEV 프로젝트는 해당 위치 유지). 완료 JSON/PY는 외부 보관, 기획·경로·재개는 메인 MD — file-creation-rules의 Completed Artifact Closeout 준수.
 > 5. **필수 프로퍼티 7개**: type, aliases, **description** (English, 1-2 sentences for LLMs), author, date created, date modified, tags

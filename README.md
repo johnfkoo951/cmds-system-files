@@ -10,16 +10,13 @@
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
 
-## What's New in v4.18.0 (2026-12-12)
+## What's New in v4.18.1 (2026-12-16)
 
-- **A production vault joins the vault family** — `CMDS_Production` keeps the production records of video and image works. `CLAUDE.md` states the division of labour between the mothership (why), the LLM Wiki (what is known) and the production vault (what was made and how); `rules/video-project-workflow.md` gains a section on working with it. Companion vaults go from 6 to 7.
-- **Codex and shared-skill layers move into the synced settings folder** — the contents of `.codex/{commands,hooks,agents}` and `.agents/skills` now live in `90. Settings/94. Agent Settings/codex/` and `agents/`; the dot-folders hold relative symlinks, as `.claude` has done since April. A setup script creates the links on each machine and never deletes anything.
-- **A Codex hook that shares the reindex queue** — `.codex/hooks.json` matches `apply_patch|Edit|Write` and runs a coordinator that drops one ticket into the queue the Claude Code hook already uses. Codex runs it only in a trusted project and after the hook is trusted in `/hooks`.
-- **Gemini CLI entry point** — `.gemini/settings.json` adds `AGENTS.md` to `context.fileName` (per the Gemini CLI documentation; not run).
-- **`AGENTS.md` 2.22, `CMDS.md` 2.19, Guide 2.16, Head Quarter 1.10** — sections follow the new layout; the LLM Wiki starter kit is at v1.15.0 and is released from its git repository by CI.
+- **A frontmatter wikilink must be the whole quoted value** — `rules/frontmatter-standard.md` Rule 1 and `rules/wikilink-rules.md` now say it: a value like `"[[Name]] (role)"` is not read as a link by Obsidian, so put the description in the alias, `"[[Name|Name (role)]]"`, and split several links into separate list items. `CLAUDE.md` 4.18, `AGENTS.md` 2.23 and `ANTIGRAVITY.md` 2.14 add the same line to the pre-flight checklist and the post-compact essentials.
 
 ## Previous Highlights
 
+- **v4.18.0** (2026-12-12) — A production vault (`CMDS_Production`) joins the vault family; Codex and shared-skill layers move into the synced settings folder with a setup script; a Codex hook shares the reindex queue
 - **v4.17.0** (2026-12-05) — The instruction layer says what each agent harness really loads (Codex 32 KiB, Antigravity 24,000 bytes); truncation self-check in `AGENTS.md`; shared field bundle 1.1.0
 - **v4.16.0 ~ v4.16.3** (2026-10-30 ~ 11-26) — Full audit of the instruction layer (one canonical sync script, command inventory of 13, counts corrected); site diagrams and guides; revised `%%...%%` comment rule; diagram rules follow Obsidian 1.15.1
 - **v4.15.1** (2026-10-29) — 🏛 CMDS Guide 2.12: body example tags backticked so Obsidian Linter stops lifting them into frontmatter
@@ -174,4 +171,4 @@ All intellectual property rights belong to CMDSPACE.
 
 ---
 
-Last Updated: 2026-12-12 · v4.18.0
+Last Updated: 2026-12-16 · v4.18.1

@@ -7,7 +7,7 @@ description: Central version history for the 6 publicly deployed CMDS system fil
 author:
   - "[[구요한]]"
 date created: 2026-04-01T11:30
-date modified: 2026-12-12
+date modified: 2026-12-16
 tags: [CMDS, system, changelog]
 CMDS: "[[📚 501 Obsidian]]"
 ---
@@ -26,6 +26,33 @@ CMDS: "[[📚 501 Obsidian]]"
 | 🔬 **마이크로 (파일별)** | 각 파일의 evolution | 각 파일 frontmatter `version:` | CLAUDE 3.8, CMDS 2.5, ... |
 
 각 매크로 entry 에는 **그 시점의 9 files version snapshot matrix** 를 포함해 마이크로 ↔ 매크로 매핑이 명시됩니다.
+
+---
+
+## v4.18.1 — 2026-12-16 (프론트매터 위키링크는 따옴표 안 전체가 링크 하나)
+
+### File Version Snapshot
+
+| File | Version | Δ from v4.18.0 |
+|------|:-------:|:------------------:|
+| CLAUDE.md | 4.18 | ⬆ 4.17 → 4.18 |
+| AGENTS.md | 2.23 | ⬆ 2.22 → 2.23 |
+| ANTIGRAVITY.md | 2.14 | ⬆ 2.13 → 2.14 |
+| CMDS.md | 2.19 | — |
+| 🏛 CMDS Guide.md | 2.16 | — |
+| 🏛 CMDS Head Quarter.md | 1.10 | — |
+| DESIGN.md | 1.6 | — |
+| BRAIN.md *(internal)* | 1.0.1 | — |
+| BRAIN_PROMPT.md *(internal)* | 1.0.1 | — |
+
+### Changes
+
+- **프론트매터 위키링크 값은 따옴표 안 전체가 링크 하나여야 한다** — `rules/frontmatter-standard.md` Rule 1 과 `rules/wikilink-rules.md` §1 에 추가했다. 기존 규칙은 「YAML 안 위키링크는 따옴표로 감싼다」까지만 있었다.
+	- `"[[구요한]] (역할)"` 처럼 `]]` 뒤에 글자가 붙으면 Obsidian 이 그 값을 링크로 읽지 않는다(Properties 패널, 백링크, 그래프에서 모두 빠짐). 설명은 별칭 안에 넣는다: `"[[구요한|구요한(역할)]]"`.
+	- 링크가 둘 이상이면 한 문자열에 넣지 않고 배열 항목을 나눈다.
+	- 점검 명령: `grep -nE '^  - "\[\[[^]]+\]\][^"]+"' <파일>` 결과 0건.
+	- 계기: 회의록 attendees 7개 10줄의 링크가 걸리지 않은 것을 사용자가 지적했다. 같은 날 모두 고쳤고 Obsidian `frontmatterLinks` 로 해석을 확인했다.
+- **Pre-Flight Checklist 와 Essential #2** — `CLAUDE.md` 4.18, `AGENTS.md` 2.23, `ANTIGRAVITY.md` 2.14 에 같은 규칙을 한 줄씩 넣었다.
 
 ---
 

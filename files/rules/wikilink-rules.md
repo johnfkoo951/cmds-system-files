@@ -34,8 +34,8 @@
 ### Rules
 
 1. **Always use wikilinks `[[]]`** for internal references, NOT markdown links
-2. **Wikilinks in YAML must be quoted**: `"[[link]]"` not bare `[[link]]`
-3. **Array fields** (`author:`, `attendees:`, `aliases:`): Use array format with quoted wikilinks
+2. **Wikilinks in YAML must be quoted, and the link must be the whole value**: `"[[link]]"` not bare `[[link]]`. 따옴표 안 문자열은 `[[` 로 시작해 `]]` 로 끝난다. `]]` 뒤에 글자가 붙으면 링크가 걸리지 않으니 설명은 별칭에 넣는다: ✅ `"[[구요한|구요한(총괄위원)]]"` ❌ `"[[구요한]] (총괄위원)"` (2026-12-16, 정본: [[90. Settings/94. Agent Settings/claude/rules/frontmatter-standard|frontmatter-standard]] Rule 1)
+3. **Array fields** (`author:`, `attendees:`, `aliases:`): Use array format with quoted wikilinks — 항목 하나에 링크 하나. `"[[A]], [[B]]"` 처럼 한 문자열에 여러 링크를 넣지 않는다
 4. **Emoji prefixes are PART of the filename — never strip them**. Files with 📜/📚/🏛/🏷/📎/📦/🔖/📈/🎹/📘 prefixes require the exact emoji in the wikilink. If you write `[[Schema는 Harness다]]` instead of `[[📜 Schema는 Harness다]]`, Obsidian treats it as a missing link and **auto-creates an empty placeholder file in `00. Inbox/`** when clicked. This pollutes the inbox with orphan files.
 5. **Verify before linking**: Before writing a wikilink to a file with an emoji prefix, use Glob/Bash to confirm the exact filename including the prefix. Never guess.
 6. **Use aliases for cleaner display**: If the visible text shouldn't show the emoji, use the aliased form: `[[📜 Long Title|Display Text]]` — the link still resolves correctly because the target before `|` is exact.
@@ -49,6 +49,11 @@
 - `[[📜 Schema는 Harness다 - Karpathy LLM Wiki와 CMDS의 구조적 동치에 관한 보고서|Schema는 Harness다 보고서]]` — Aliased link with emoji-prefixed target
 
 ### Anti-Pattern (DO NOT)
+
+```yaml
+❌ - "[[구요한]] (총괄위원)"                   # ]] 뒤에 글자 → frontmatter 링크로 인식 안 됨
+✅ - "[[구요한|구요한(총괄위원)]]"              # 설명은 별칭 안에
+```
 
 ```markdown
 ❌ [[Schema는 Harness다 보고서]]                    # Missing 📜 prefix → creates empty file in Inbox

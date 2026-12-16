@@ -1,6 +1,6 @@
 ---
 date created: 2026-04-23T21:04
-date modified: 2026-10-08
+date modified: 2026-12-16
 ---
 # Frontmatter Standard (Required Properties)
 
@@ -34,7 +34,12 @@ tags: []        # Relevant tags (array format)
 
 ## Rules
 
-1. **Wikilinks in YAML must be quoted**: `"[[link]]"` not `[[link]]`
+1. **Wikilinks in YAML must be quoted, and the link must be the whole value**: `"[[link]]"` not `[[link]]`
+	- **따옴표 안 문자열은 `[[` 로 시작해 `]]` 로 끝난다 (2026-12-16)**: `]]` 뒤에 글자가 붙으면 Obsidian 이 그 값을 링크로 읽지 않는다(Properties 패널·백링크·그래프 모두 빠짐). 역할·소속 같은 설명은 별칭(`|`) 안에 넣는다.
+	- ✅ `"[[구요한|구요한(총괄위원, AI 페르소나 연구)]]"`
+	- ❌ `"[[구요한]] (총괄위원, AI 페르소나 연구)"` — 회의록 attendees 7개 10줄에서 실제로 링크가 걸리지 않았다
+	- 링크가 둘 이상이면 한 문자열에 넣지 않고 배열 항목을 나눈다: ❌ `"[[A]], [[B]]"` → ✅ `- "[[A]]"` / `- "[[B]]"`
+	- 점검: `grep -nE '^  - "\[\[[^]]+\]\][^"]+"' <파일>` 결과가 0건이어야 한다.
 2. **Date format**: Always ISO 8601 — `YYYY-MM-DD` or `YYYY-MM-DDTHH:mm`
 	- **Linter 가 `date modified` 를 덮어쓴다 (2026-10-30 확인)**: `.obsidian/plugins/obsidian-linter/data.json` 의 `yaml-timestamp` 가 `date-modified-source-of-truth: "file system"` + `lintOnSave`/`lintOnFileChange` 로 켜져 있어, 저장·파일 전환 때 파일 mtime 을 `YYYY-MM-DDTHH:mm` 로 그대로 써 넣는다. changelog 없이 `date modified` 만 THH:mm 값으로 앞서 있으면 콘텐츠 변경이 아니라 Linter 범프다 — 배너·changelog 를 따라 올리지 말고 `date modified` 를 최신 changelog 날짜로 되돌린다. 시스템 파일 9개를 Linter `filesToIgnore` 에 넣으면 이 경로가 막힌다 (플러그인 설정 변경 — 사용자 결정).
 3. **Array format**: Use hyphen + space for arrays (author, tags, aliases)

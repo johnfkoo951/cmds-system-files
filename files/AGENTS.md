@@ -7,7 +7,7 @@ description: "Technical guide for non-Claude AI coding agents (Codex, Cursor, Wi
 author:
   - "[[구요한]]"
 date created: 2026-01-02T16:30
-date modified: 2026-12-12
+date modified: 2026-12-16
 tags:
   - CMDS
   - system
@@ -25,9 +25,10 @@ optional-for:
 token-estimate: 11300
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "2.22"
+version: "2.23"
 status: completed
 changelog:
+  - "2.23 (2026-12-16): 프론트매터 위키링크는 따옴표 안 전체가 링크 하나 (macro v4.18.1) — Essential #2 와 Pre-flight checklist 에 CLAUDE.md 4.18 과 같은 규칙 추가(설명은 별칭 `[[link|link(설명)]]`, `]]` 뒤 글자 금지, 링크가 여럿이면 배열 항목을 나눔). 정본은 `.claude/rules/frontmatter-standard.md` Rule 1."
   - "2.22 (2026-12-12): Codex·agents 층 정본화와 훅 (macro v4.18.0) — `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `90. Settings/94. Agent Settings/{codex,agents}/` 로 옮기고 링크로 이음(설정 스크립트 `setup-agent-links.sh`, 머신 로컬 파일 원본 `local-files/`). Codex 훅을 다시 씀: `.codex/hooks.json`(matcher `apply_patch|Edit|Write`, 볼트 루트 자동 탐지, timeout 15) → `.codex/hooks/post-write.sh` 가 Claude 훅과 같은 재색인 큐에 표 하나를 넣는다. 머신마다 `/hooks` 에서 신뢰해야 돈다. Gemini CLI 진입점 `.gemini/settings.json` 추가. Codex 의 사용자 정의 슬래시 커맨드가 없다는 단정을 이 볼트가 Codex 용 슬래시 커맨드를 두지 않는다는 서술로 고침(0.172 에 preset 기능이 있다)."
   - "2.21 (2026-12-11): 새 작품은 제작 볼트에서 시작 (macro 미배포) — Companion Vaults 문단에 사용자 결정과 video-project-workflow § 제작 볼트 연동 포인터 추가."
   - "2.20 (2026-12-10): 제작 위성 등록 (macro 미배포) — Companion Vaults 6 → 7, `CMDS_Production` 행 추가. 세 볼트 역할 분담(mothership = 왜, 위키 = 출처 있는 일반 지식, 제작 = 작품별 제작 기록)과 링크 방향은 CLAUDE.md § Companion Vaults 가 정본."
@@ -53,7 +54,7 @@ changelog:
   - "2.0 (2026-04-01): @include 기반 공통 규칙 분리, 중복 60% 제거"
   - "1.0 (2026-03-30): 초기 버전, frontmatter 표준 추가"
 ---
-> **🔄 Last Updated: 2026-12-12** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/AGENTS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`, deployed from `/Users/yohankoo/DEV/cmds-system-files/`)
+> **🔄 Last Updated: 2026-12-16** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/AGENTS_backup.md` | Public: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`, deployed from `/Users/yohankoo/DEV/cmds-system-files/`)
 
 # AGENTS.md
 
@@ -155,7 +156,7 @@ Vault-originated code outputs initially use `00. Inbox/03. AI Agent/`, separated
 
 > 컨텍스트 압축 후에도 반드시 기억해야 할 핵심 규칙:
 > 1. **YAML frontmatter: 2 SPACES** / **Markdown body: TAB**
-> 2. **Wikilinks in YAML: 반드시 큰따옴표** `"[[link]]"`
+> 2. **Wikilinks in YAML: 반드시 큰따옴표, 따옴표 안 전체가 링크 하나** `"[[link]]"` · 설명은 별칭 `"[[link|link(설명)]]"` (`]]` 뒤 글자 금지)
 > 3. **코드 초기 출력 경로**: `00. Inbox/03. AI Agent/{환경 하위폴더}/` — Codex MBP `03-5`, Studio `03-6`. 기존 DEV 프로젝트는 해당 위치 유지. 완료 JSON/PY는 외부 보관하고 기획·경로·재개는 메인 MD에 기록 (file-creation-rules의 Completed Artifact Closeout).
 > 4. **필수 프로퍼티 7개**: type, aliases, **description** (English, 1-2 sentences for LLMs), author, date created, date modified, tags
 > 5. **`description` 은 항상 double-quote `"..."`**: 안에 `: ` 또는 ` #` 들어가면 YAML plain scalar 파서 깨짐 → Obsidian Properties 렌더 실패
@@ -172,7 +173,7 @@ Every time the agent creates or edits a `.md` file, verify:
 - [ ] **YAML frontmatter uses 2 SPACES** (not tabs)
 - [ ] **Markdown body uses TAB** (not spaces)
 - [ ] **No unnecessary blank lines** between heading→sub-heading, heading→content, list end→next heading (Obsidian-tight)
-- [ ] **Wikilinks in YAML are quoted**: `"[[link]]"` not `[[link]]`
+- [ ] **Wikilinks in YAML are quoted, and the link is the whole value**: `"[[link]]"` not `[[link]]`. 설명은 별칭 안에 `"[[구요한|구요한(역할)]]"` — `"[[구요한]] (역할)"` 처럼 `]]` 뒤에 글자가 붙으면 링크가 안 걸린다 (frontmatter-standard Rule 1)
 - [ ] **File reference form is correct**: vault 내부 → `[[wikilink]]` (default, 이모지 prefix 정확히) · 에이전트 자동 로드 필요 → `@path/to/file.md` · vault 외부(`/DEV/`, `~/.claude/`) → 백틱. 인라인 코드로 vault 내부 .md 쓰지 말 것 (`.claude/rules/wikilink-rules.md` 참조)
 - [ ] **Mermaid node/edge labels are quoted**: `A["label"]`, no `[/` start
 - [ ] **Table has a blank line before it**: a sentence/list immediately followed by a `| ... |` row breaks rendering — insert one blank line between the lead-in line and the table header (see `.claude/rules/blank-line-rules.md`)
