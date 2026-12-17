@@ -10,9 +10,11 @@
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
 
-## What's New in v4.18.1 (2026-12-16)
+## What's New in v4.19.0 (2026-12-17)
 
-- **A frontmatter wikilink must be the whole quoted value** — `rules/frontmatter-standard.md` Rule 1 and `rules/wikilink-rules.md` now say it: a value like `"[[Name]] (role)"` is not read as a link by Obsidian, so put the description in the alias, `"[[Name|Name (role)]]"`, and split several links into separate list items. `CLAUDE.md` 4.18, `AGENTS.md` 2.23 and `ANTIGRAVITY.md` 2.14 add the same line to the pre-flight checklist and the post-compact essentials.
+- **A smaller session-start context** — measured with headless `claude -p "/context"`, the instruction files of a mothership session dropped from 106.8K to 59.2K tokens. `CLAUDE.md` no longer auto-imports `CMDS.md`; a short CMDS summary lives in § Project Overview, and the long reference sections keep only a summary and a pointer.
+- **Claude Code loads every `.md` under `.claude/rules/` in every session, imported or not.** Rarely needed procedures moved out of the rules: `file-move-rules.md` keeps its contract, while `directory-structure.md` and `file-creation-rules.md` keep short summaries of the symlink setup and the artifact closeout.
+- `video-project-workflow.md`: a new production starts with the `cmds-production` skill.
 
 ## Previous Highlights
 
@@ -171,4 +173,4 @@ All intellectual property rights belong to CMDSPACE.
 
 ---
 
-Last Updated: 2026-12-16 · v4.18.1
+Last Updated: 2026-12-17 · v4.19.0

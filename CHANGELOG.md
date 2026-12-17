@@ -7,7 +7,7 @@ description: Central version history for the 6 publicly deployed CMDS system fil
 author:
   - "[[구요한]]"
 date created: 2026-04-01T11:30
-date modified: 2026-12-16
+date modified: 2026-12-17
 tags: [CMDS, system, changelog]
 CMDS: "[[📚 501 Obsidian]]"
 ---
@@ -26,6 +26,37 @@ CMDS: "[[📚 501 Obsidian]]"
 | 🔬 **마이크로 (파일별)** | 각 파일의 evolution | 각 파일 frontmatter `version:` | CLAUDE 3.8, CMDS 2.5, ... |
 
 각 매크로 entry 에는 **그 시점의 9 files version snapshot matrix** 를 포함해 마이크로 ↔ 매크로 매핑이 명시됩니다.
+
+---
+
+## v4.19.0 — 2026-12-17 (지시 파일 다이어트 3차: CMDS.md 자동 로드 해제, 규칙의 상세 절차 분리)
+
+### File Version Snapshot
+
+| File | Version | Δ from v4.18.1 |
+|------|:-------:|:------------------:|
+| CLAUDE.md | 4.19 | ⬆ 4.18 → 4.19 |
+| AGENTS.md | 2.23 | — |
+| ANTIGRAVITY.md | 2.14 | — |
+| CMDS.md | 2.19 | — |
+| 🏛 CMDS Guide.md | 2.16 | — |
+| 🏛 CMDS Head Quarter.md | 1.10 | — |
+| DESIGN.md | 1.6 | — |
+| BRAIN.md *(internal)* | 1.0.1 | — |
+| BRAIN_PROMPT.md *(internal)* | 1.0.1 | — |
+
+### Changes
+
+- **세션 시작 컨텍스트를 실측하고 줄였다** — Claude Code 헤드리스 `claude -p "/context"` 로 잰 모선 볼트 세션의 지시 파일(memory files)이 106.8K → 59.2K 토큰, 시작 컨텍스트 전체가 177K → 128K 가 됐다.
+- **CLAUDE.md 4.19** — `@CMDS.md` 자동 로드를 끊고 § Project Overview 에 CMDS 핵심 요약(Process·9 카테고리·903↔909·9Yohan)을 두었다. CMDS.md 는 On-Demand 표에서 필요할 때 읽는다.
+	- § Companion Vaults · § CMDS Process Command Suite · § Claude Settings Sync 는 같은 제목의 요약과 포인터만 남기고, 본문은 볼트 내부 reference 문서(`90. Settings/94. Agent Settings/claude/reference/`)로 원문 그대로 옮겼다. 다른 문서의 `§` 참조는 그대로 유효하다. reference 문서는 개인 볼트 운영 문서라 배포 ZIP 에 넣지 않는다.
+	- § System Documentation Structure 표는 맨 위 인용 블록과 중복이라 지웠고, On-Demand 표에 트리거 7행을 더했다. 본문 40.6K → 20.8K 자.
+- **`.claude/rules/` 는 import 와 상관없이 전부 자동 로드된다** — 그래서 가끔만 필요한 상세 절차를 규칙 밖으로 옮겼다.
+	- `file-move-rules.md` — 계약(완료 기준)과 핵심 3줄만 남기고 §1~§5 상세 절차는 reference 로.
+	- `directory-structure.md` — Symbolic Link 절을 요약 6줄로. 트리에 `claude/reference/` 추가.
+	- `file-creation-rules.md` — Completed Artifact Closeout 을 요약 4줄로.
+	- `wikilink-rules.md` — §4 의 `@file-move-rules` import 줄 제거(규칙 폴더 자동 로드와 중복).
+- **`video-project-workflow.md`** — 제작 볼트 연동 6번: 새 작품은 `cmds-production` 스킬(`prod.py new-work`)로 연다.
 
 ---
 

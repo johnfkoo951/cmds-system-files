@@ -80,6 +80,7 @@ status: inProgress | completed
 3. **이식했지만 인계 전인 작품**은 모선 노트가 작업 정본이다(2026-12-11 기준: STEPI 「삼대의 하루」 STP-W01, 아이들을 위한 설교 풀이, CIF P1, 커맨디·스페이시 스티커, 지식의 지형학). 모선 노트를 고친 뒤에는 제작 볼트 스냅샷을 갱신한다: `python3 "/Users/yohankoo/Local Obsidian_MBP/CMDS_Production/90. Settings/93. Scripts/sync-snapshot.py" "<스냅샷 이름>"`(미리보기) → `--apply` → 제작 볼트에서 커밋·`git push`(NAS). 스크립트가 알려 주는 「영향받는 구조 노트」(씬·샷 등)는 보고에 적는다.
 4. 제작 볼트 git 원격은 사무실 NAS다. 대외유의 자료(STEPI)가 있어 GitHub에 push하지 않는다.
 5. 모선 → 제작 볼트 frontmatter 키는 아직 없다(`productionVaultRelated` 미정). 본문 advanced-uri 링크만 쓴다.
+6. **새 작품은 `cmds-production` 스킬로 연다** (2026-12-17). `prod.py new-work`가 제작 볼트 Work·ID, DEV ch 프로젝트, 이 볼트의 추적 노트와 🏷 Video Projects 행을 한 번에 만든다. 이후 판·콘티·테이크·게이트·검토 기록도 그 스킬의 명령으로 한다. 사람용 안내는 제작 볼트 `90. Settings/96. Guides/새 작품 제작 흐름.md`.
 
 ## Existing Projects
 

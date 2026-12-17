@@ -7,7 +7,7 @@ description: "Claude Code specific technical implementation guide. Defines file 
 author:
   - "[[구요한]]"
 date created: 2025-09-27T17:53
-date modified: 2026-12-16
+date modified: 2026-12-17
 tags:
   - CMDS
   - system
@@ -23,12 +23,13 @@ optional-for:
   - search
   - analysis
   - reading
-token-estimate: 15000
+token-estimate: 13000
 CMDS: "[[📚 501 Obsidian]]"
 index: "[[🏛 CMDS Head Quarter]]"
-version: "4.18"
+version: "4.19"
 status: completed
 changelog:
+  - "4.19 (2026-12-17): 지시 파일 다이어트 3차 (macro v4.19.0) — 세션 시작 컨텍스트 실측 192K 중 지시 파일이 106.8K 였다. (a) `@CMDS.md` 자동 로드를 끊고 § Project Overview 에 CMDS 핵심 요약을 둠(CMDS.md 는 On-Demand 표로). (b) § Companion Vaults·§ CMDS Process Command Suite·§ Claude Settings Sync 본문을 `90. Settings/94. Agent Settings/claude/reference/`(vault-ecosystem·cmds-process-commands·agent-settings-links)로 원문 그대로 옮기고 같은 제목의 요약·포인터를 남김. (c) § System Documentation Structure 표는 맨 위 인용 블록과 중복이라 제거하고 On-Demand 표에 새 행 7개. (d) `.claude/rules/` 는 import 와 무관하게 전부 자동 로드된다는 사실을 적고, 규칙 3개(file-move-rules 상세 절차·directory-structure symlink 절·file-creation-rules Artifact Closeout)도 reference/ 로 옮김. (e) Obsidian CLI 포인터를 전역 CLAUDE.md 대신 `obsidian-cli` 스킬로."
   - "4.18 (2026-12-16): 프론트매터 위키링크는 따옴표 안 전체가 링크 하나 (macro v4.18.1) — Pre-Flight Checklist 와 Essential #2 에 규칙 추가: `]]` 뒤에 글자가 붙은 값(`[[구요한]] (역할)`)은 Obsidian 이 링크로 읽지 않으므로 설명은 별칭 `[[구요한|구요한(역할)]]` 에 넣고, 링크가 여럿이면 배열 항목을 나눈다. 정본은 `.claude/rules/frontmatter-standard.md` Rule 1, `wikilink-rules.md` §1 에도 반영. 계기: 회의록 attendees 7개 10줄의 링크가 걸리지 않은 것을 사용자가 지적(같은 날 모두 고침)."
   - "4.17 (2026-12-12): Codex·agents 층 정본화 (macro v4.18.0) — § Claude Settings Sync 에 2026-12-12 결정 추가: `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `94. Agent Settings/{codex,agents}/` 로 옮기고 링크로 이음, 머신 로컬 파일(`.codex/config.toml`·`.codex/hooks.json`·`.gemini/settings.json`) 원본은 `local-files/`, 새 Mac 은 `setup-agent-links.sh` 한 번. Codex 훅은 Claude 훅과 같은 재색인 큐를 쓴다. On-Demand 표의 세 진입점 행과 Key Integration Points 를 같은 사실로 맞춤. 누락 방지 룰 #1 의 ⑧ 을 3-place 에서 버전 일치 점검으로 고침(2026-12-11 변경)."
   - "4.16 (2026-12-11): 새 작품은 제작 볼트에서 시작 (macro 미배포) — 사용자 결정으로 새 영상·이미지 작품은 CMDS_Production 에서 Work 로 시작하고 모선에는 추적 노트·인덱스 행만 둔다는 줄을 § Companion Vaults 세 볼트 역할 분담에 추가. 절차는 `.claude/rules/video-project-workflow.md` § 제작 볼트 연동(같은 날 신설: 작업 전 제작 볼트 확인, 인계 전 작품의 스냅샷 갱신 `sync-snapshot.py`, NAS 원격). 제작 볼트 git 원격이 NAS 로 바뀌어 Registered Satellites 의 '비공개 git' 을 'NAS git' 으로 정정."
@@ -61,13 +62,13 @@ changelog:
   - "2.1 (2026-03-30): frontmatter 표준 추가, 백업 경로 이동"
   - "2.0 (2026-03-15): 전면 리뷰, 통계 갱신, GitHub/Web 링크"
 ---
-> **🔄 Last Updated: 2026-12-16** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
+> **🔄 Last Updated: 2026-12-17** | Backup: `40. Docs/47. CMDS Docs/cmds-system-files/CLAUDE_backup.md` | GitHub: [cmds-system-files](https://github.com/johnfkoo951/cmds-system-files) (코드 히스토리, 자동 배포 아님) | Web: [system.cmdspace.work](https://system.cmdspace.work) (Vercel `cmds-system-files-v2`)
 
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> **📌 Related System Files (9 System Files)** — audience 별 그룹. **자동 로드는 CLAUDE.md 와 CMDS.md 뿐**이고, 나머지는 작업이 닿을 때 명시 Read 한다 (2026-10-06 컨텍스트 다이어트 — `@` import 를 빼서 세션 시작 컨텍스트 약 22K 절감, 실측 111K → 89K).
+> **📌 Related System Files (9 System Files)** — audience 별 그룹. **자동 로드는 CLAUDE.md 와 `.claude/rules/` 뿐**이고, 나머지는 작업이 닿을 때 명시 Read 한다 (2026-10-06 1차 · 10-30 2차 · 12-17 3차 컨텍스트 다이어트 — 3차에서 CMDS.md 자동 로드도 끊었다).
 >
 > **🤖 LLM Coding Agents**:
 > - [[CLAUDE.md]] — Claude Code specific (precedence: 1, 이 파일)
@@ -77,7 +78,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > - [[ANTIGRAVITY.md]] — Google Gemini / Antigravity IDE 전용 (precedence: 3)
 >
 > **📚 Context & Standards** (referenced by all agents):
-> - @CMDS.md → [[CMDS.md]] — System philosophy & user context (precedence: 4 · 유일하게 자동 로드)
+> - [[CMDS.md]] — System philosophy & user context (precedence: 4 · 2026-12-17 부터 자동 로드 안 함 — 핵심은 아래 § Project Overview)
 > - [[🏛 CMDS Guide]] — Standards & templates (precedence: 5 · 필요 시 명시 Read)
 > - [[🏛 CMDS Head Quarter]] — Navigation hub (precedence: 6 · 필요 시 명시 Read)
 >
@@ -148,348 +149,99 @@ The vault implements the CMDS framework — a comprehensive Personal Knowledge M
 
 **Active research-through-practice axes** (what the user is simultaneously researching and teaching): (1) Obsidian-based PKM, (2) System Files infrastructure, (3) LLM Wiki satellite vault, (4) 9Yohan multi-agent system. Detailed context in [[CMDS.md]].
 
+### CMDS 핵심 (CMDS.md 요약 — 전문은 필요할 때 Read)
+- **CMDS Process**: Connect(📖 100 Themes) → Merge(📖 200 Literature) → Develop(📖 300–600) → Share(📖 700–800). 📖 900 Divisions 는 운영 층이다.
+- **9 카테고리**: 100 Themes · 200 Literature · 300 Data · 400 Methodologies · 500 Products · 600 Specialties · 700 Creatives · 800 Outputs · 900 Divisions. 87개 📚 서브카테고리 이름은 [[🏛 CMDS Head Quarter]] 에서 확인하고 frontmatter `CMDS:` 에 정확히 쓴다.
+- **903 ↔ 909 경계**: 고객이 기관이면 909 Consulting & Advisory, 개인·불특정 수강생이면 903 Teaching & Curriculum.
+- **9Yohan**: 900 Divisions × 역사적 요한 × 성령의 열매 9개 에이전트(`kepler.map` … `calvin.advise`). 정본 `70. Outputs/74. Projects/9yohan Constellation/1. Identity/canonical.md`.
+- 강의·컨설팅·콘텐츠 기획처럼 사용자 맥락이 필요한 글은 [[CMDS.md]] § The User · § Understanding User Intent 를 먼저 읽는다.
+
 ## 💻 Working Environments
+- **MBP (Primary)**: `/Users/yohankoo/Local Obsidian_MBP/CMDSPACE_Local_MBP` · **Mac Studio (Secondary)**: `/Users/yohankoo/Obsidian_Local/CMDSPACE_Studio_Local_Org`. 두 볼트는 Obsidian Sync 로 구조가 같고, 이 문서의 상대경로는 볼트 루트 기준이다.
+- AI 코딩 산출물 레인 `00. Inbox/03. AI Agent/03-1`~`03-9`: 03-1/03-2 Claude Code, 03-3/03-4 OpenClaw, 03-5/03-6 Codex, 03-7/03-8 Antigravity, 03-9 Grok Bot (홀수 MBP, 짝수 Studio).
 
-This vault is accessed from two different Mac environments:
-
-### Primary Environment (MacBook Pro) ✅
-**Base Path**: `/Users/yohankoo/Local Obsidian_MBP/CMDSPACE_Local_MBP`
-
-**System**: MacBook Pro (14-inch)
-**Status**: Primary (Most Frequently Used)
-**Usage**: Main development and knowledge management workstation
-
-### Secondary Environment (Mac Studio)
-**Base Path**: `/Users/yohankoo/Obsidian_Local/CMDSPACE_Studio_Local_Org`
-
-**System**: Mac Studio
-**Status**: Secondary
-**Usage**: Desktop workstation for heavy processing tasks
-
-### Vault Sync
-- Two machines are synced via **Obsidian Sync** (official Obsidian cloud server)
-- The vault structure and all files/subfolders remain identical across both environments
-- Sync is automatic and continuous — changes on one machine propagate to the other
-
-### Claude Settings Sync (Symlink Strategy) — 결정 로그 (2026-04-14)
-
-Obsidian Sync 는 dotfile (`.claude/`) 을 동기화하지 않는다. **결정**: `90. Settings/94. Agent Settings/claude/` 를 **원본** 으로 두고, 각 Mac 의 `.claude/` 하위 5개 폴더 (`agents`/`commands`/`hooks`/`rules`/`skills`) 를 상대 경로 symlink 로 연결한다. `settings.json`·`settings.local.json`·`sessions/` 는 머신 로컬 전용 (symlink 안 함). 트리 구조·이유·새 Mac 수동 설정법은 `.claude/rules/directory-structure.md` 의 "Symbolic Link" 섹션이 정본.
-
-**user-scope 추가 (2026-09-21)**: `~/.claude/agents` 도 같은 볼트 폴더로 symlink 한다. project-scope(`<vault>/.claude/`)와 user-scope(`~/.claude/`)는 **별개 계층**이고 Claude Code 가 양쪽을 모두 읽는다 — 볼트 밖(`/DEV/` 등)에서도 써야 하는 9Yohan 에이전트가 user-scope 일반 폴더에 있어 Sync·git 어디에도 안 들어가던 문제를 이렇게 닫았다. 절차는 정본 참조.
-
-**`.codex`·`.agents` 추가 (2026-12-12)**: 같은 방식으로 `.codex/{commands,hooks,agents}`·`.codex/README.md`·`.agents/skills` 를 `90. Settings/94. Agent Settings/codex/`·`agents/` 로 옮기고 링크로 이었다. `.codex/config.toml`·`.codex/hooks.json`·`.gemini/settings.json` 은 머신에 실제 파일로 두고 원본을 `94. Agent Settings/local-files/` 에 둔다. Codex 훅(`.codex/hooks/post-write.sh`)은 Claude 훅과 같은 재색인 큐에 표를 넣으며, 머신마다 Codex `/hooks` 에서 신뢰해야 돌고, `hooks.json` 이 바뀌면 다시 신뢰해야 한다.
-
-**주의**: Obsidian Sync 가 symlink 자체를 실체 폴더로 복제해버리는 경우가 있다. 새 Mac 에서 처음 볼트를 받으면 `.claude/`·`.codex/`·`.agents/` 가 일반 폴더일 수 있으니, **각 Mac 마다** `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"` 로 링크를 다시 건다 (`--check` 는 점검만. 아무것도 지우지 않고 실제 폴더는 `*_backup-<시각>` 으로 옮긴다).
+### Claude Settings Sync (Symlink Strategy)
+`.claude/{agents,commands,hooks,rules,skills}`·`.codex/{commands,hooks,agents}`·`.agents/skills` 는 `90. Settings/94. Agent Settings/{claude,codex,agents}/` 정본으로 가는 symlink 다(Obsidian Sync 는 점폴더를 옮기지 않는다). `settings.json`·`settings.local.json`·`sessions/` 같은 머신 전용 파일은 잇지 않는다. 새 Mac 은 `bash "90. Settings/94. Agent Settings/setup-agent-links.sh"`(`--check` 는 점검만). 결정 이력과 절차는 [[90. Settings/94. Agent Settings/claude/reference/agent-settings-links|agent-settings-links]].
+**`.claude/rules/` 의 .md 는 import 와 상관없이 전부 매 세션 자동 로드된다.** 규칙 폴더에는 매번 필요한 규칙만 두고, 가끔 필요한 상세 절차는 `claude/reference/` 에 둔다 (2026-12-17).
 
 ### 📦 System Files Deployment (system.cmdspace.work)
-
-**9 system files 중 공개 가능한 6개(CLAUDE, AGENTS, CMDS, HQ, Guide, DESIGN)** 만 `system.cmdspace.work` 에 배포한다. 나머지 3개(ANTIGRAVITY = Gemini 전용, BRAIN/BRAIN_PROMPT = Gobi 페르소나 전용)는 vendor·product 특화라 외부 배포 대상에서 제외한다. 배포 소스는 `/Users/yohankoo/DEV/cmds-system-files/`(Vercel `cmds-system-files-v2`, GitHub `johnfkoo951/cmds-system-files`, 단독 관리)이고 매크로 버전은 그 `CHANGELOG.md` 최상단, 파일별 마이크로 버전은 각 frontmatter `version:` 이다(2-layer).
-
-> **⚠️ 누락 방지 룰 #1 (8 destinations)**: 시스템 파일 수정 후 ① 백업 ② 공유(sanitized) ③ DEV + ZIP ④ GitHub push(+ 매크로 버전업이면 태그·Release) ⑤ Vercel deploy 와 위성 ⑥ cmds-vault frontmatter ⑦ CMDS_LLM_Wiki 의존성 ⑧ cmds-llm-wiki 스타터킷 버전 일치(main·최신 태그·Latest Release) 를 모두 갱신하거나 no-op 를 확인한다. ② 를 빼먹으면 외부 공유본이 stale 해진다(2026-04-30 ~ 05-03 사고).
-> **⚠️ 누락 방지 룰 #2 (Sequencing)**: ⑤ `vercel deploy` 는 그 순간의 DEV 스냅샷을 배포한다. CHANGELOG·HTML·README 변경은 ⑤ 전에 끝내고, 뒤에 바꿨으면 재배포한다(2026-05-04 사고). GitHub 자동 배포는 없다.
-> **⚠️ 누락 방지 룰 #3 (웹·README 수치)**: `index.html`·`docs/index.html`·`README.md` 의 버전 라벨과 수치(rules·subcategories·commands)는 하드코딩이라 매크로 버전업마다 sweep 한다(2026-10-30 감사: README 가 v4.9.0·8 rules·91 subcategories 로 다섯 달 정체). <!-- version-audit: ignore -->
-
-**실행 정본은 스크립트 하나다** (2026-10-30, 세 곳에 갈라져 있던 bash 블록 통합):
+공개 6개(CLAUDE·AGENTS·CMDS·HQ·Guide·DESIGN)와 rules 를 배포한다. 시스템 파일을 고친 뒤에는 8곳(① 백업 ② 공유 ③ DEV+ZIP ④ GitHub(+태그·Release) ⑤ Vercel, ⑥~⑧ 위성 점검)을 갱신하거나 no-op 를 확인하고, DEV 변경은 ⑤ 배포 전에 끝낸다. 실행 정본은 스크립트 하나다.
 
 ```bash
-bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --check                 # 게이트 + 8-way 드리프트 보고만
-bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh"                         # ① ② ③
-bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --push --deploy --notes FILE   # + ④ ⑤ (Release notes 파일 필수)
+bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --check
+bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh"
+bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --push --deploy --notes FILE
 ```
 
-절차·배포 스택·위성 ⑥~⑧·새 Mac 권한은 [[CMDS 시스템 파일 배포 절차]] (2026-10-30 에 이 절에서 이관), 8-way fan-out 자동화는 `system-docs-updater` 스킬, 정례 점검은 `bash "90. Settings/94. Agent Settings/claude/scripts/instruction-layer-check.sh"`.
-
-### Important Notes:
-- All relative paths in this document (e.g., `00. Inbox/03. AI Agent/`) are relative to the base path above
-- When switching between environments, Claude Code will automatically use the appropriate base path
-- AI coding outputs are separated by environment subfolder (`03-1` ~ `03-9`) to track which machine/agent created each file. Lanes: 03-1/03-2 = Claude Code, 03-3/03-4 = OpenClaw, 03-5/03-6 = Codex, 03-7/03-8 = Antigravity (Google), 03-9 = Grok Bot (MBP only) — odd = MBP, even = Studio.
+절차·누락 방지 룰·사고 기록은 [[CMDS 시스템 파일 배포 절차]].
 
 ## 🛰 Companion Vaults — 7 Other Vaults Beyond Mothership
+모선 밖에 볼트가 7개 있다. 모두 `/Users/yohankoo/Local Obsidian_MBP/<볼트>` 에 있고 Obsidian Sync 대상이 아니며 각자 git 을 쓴다. 합의 모델·결정 트리·이론 배치 2층 규칙·제작 위성 규칙·가이드 목록은 [[90. Settings/94. Agent Settings/claude/reference/vault-ecosystem|vault-ecosystem]] — **다른 볼트를 읽거나 쓸 때, 새 볼트나 노트 배치를 정할 때 먼저 Read** 한다.
 
-This mothership vault has **7 companion vaults** — separate Obsidian vaults with specialized purposes, classified by *governance* (who has authoring authority) and *purpose*. Not part of Obsidian Sync; each has its own git repo (or external sync).
+| Vault | 유형 | 멤버 | 용도 |
+|---|---|---|---|
+| `CMDSPACE_Local_MBP` | 🌍 Mothership | 구요한 | 모든 작업의 바탕 (이 볼트) |
+| `CMDS_LLM_Wiki` | 🛰 Compiled Satellite | 구요한 + LLM | 출처 있는 외부 지식의 컴파일 |
+| `CMDS_Production` | 🎬 Production Satellite | 구요한 + LLM | 영상·이미지 작품의 제작 기록 |
+| `CMDS_Gobi` | 🤖 Personal Product | 구요한 | 고비 개인 사용 |
+| `CMDS_JoonLab` | 🤝 Pair | 구요한 + 박준 | 교육·강의·컨설팅·코칭 |
+| `CMDSPACE_Admin` | 🤝 Pair | 구요한 + 이태극 | 커맨드스페이스 운영 총괄 |
+| `GOBI` | 👥 Team | 5인 | 커맨드스페이스 × 고비 팀 |
+| `cmds-vault` | 📤 Public | 구요한 → 외부 | CMDS 스타터킷 |
 
-> **Canonical reference**: `CMDS_LLM_Wiki` 의 [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) 가이드가 모든 vault 의 멤버·합의 모델·workflow 의 single source of truth. 이 섹션은 mothership 측 요약.
-
-### Vault Inventory by Governance (2026-04-30)
-
-| Type                       | Vault                | Path                                                | 멤버                             | Purpose                             |
-| -------------------------- | -------------------- | --------------------------------------------------- | ------------------------------ | ----------------------------------- |
-| 🌍 **Mothership**          | `CMDSPACE_Local_MBP` | (this vault)                                        | 구요한 (Solo)                     | 마더십 — 모든 작업의 substrate              |
-| 🛰 **Compiled Satellite**  | `CMDS_LLM_Wiki`      | `/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki`  | 구요한 + LLM                      | 학습·연구·정리된 지식 (Karpathy LLM Wiki 패턴) |
-| 🎬 **Production Satellite** | `CMDS_Production`   | `/Users/yohankoo/Local Obsidian_MBP/CMDS_Production` | 구요한 + LLM                     | 영상·이미지 작품의 제작 기록 (2026-12-10 생성) |
-| 🤖 **Personal Product**    | `CMDS_Gobi`          | `/Users/yohankoo/Local Obsidian_MBP/CMDS_Gobi`      | 구요한 (Solo)                     | 고비 스페이스 / 고비 데스크탑 개인 사용             |
-| 🤝 **Pair Collaboration**  | `CMDS_JoonLab`       | `/Users/yohankoo/Local Obsidian_MBP/CMDS_JoonLab`   | 구요한 + 박준                       | 교육·강의·컨설팅·코칭                        |
-| 🤝 **Pair Collaboration**  | `CMDSPACE_Admin`     | `/Users/yohankoo/Local Obsidian_MBP/CMDSPACE_Admin` | 구요한 + 이태극                      | 커맨드스페이스 운영 총괄                       |
-| 👥 **Team Collaboration**  | `GOBI`               | `/Users/yohankoo/Local Obsidian_MBP/GOBI`           | 5인 (구요한·이태극·김진영·강민석·Greg Moon) | 커맨드스페이스 × 고비 팀                      |
-| 📤 **Public Distribution** | `cmds-vault`         | `/Users/yohankoo/Local Obsidian_MBP/cmds-vault`     | 구요한 → 외부                       | CMDS 스타터킷 (외부 사용자 배포)               |
-
-→ 멤버 매핑은 위 표의 멤버 열이 정본: 구요한 = 8 vault 모두 · 박준 = *JoonLab 만* · 이태극 = *Admin + GOBI 2 vault* · 김진영/강민석/Greg = GOBI · 외부 사용자 = cmds-vault. 다른 사람의 콘텐츠가 *섞이지 않도록* governance 분리.
-
-### Registered Satellites (Karpathy 의미의 satellite — LLM 협업)
-
-| Satellite | Purpose | Entry Point |
-|-----------|---------|-------------|
-| `CMDS_LLM_Wiki` | Karpathy LLM Wiki pattern (3-Layer: Raw Sources / Wiki / Schema). LLM ingests external sources and compiles persistent wiki. | [[🛰 CMDS_LLM_Wiki Satellite Vault]] |
-| `CMDS_Production` | 영상·이미지 제작 위성 (2026-12-10). 작품·시리즈·시나리오 판·씬·샷·캐릭터와 시점별 상태·등장 기록·연출 어휘·레퍼런스와 오마주·권리·납품을 관리. 미디어 원본은 볼트 밖(DEV·NAS·Eagle·Higgsfield). git 원격은 사무실 NAS(대외유의 자료 때문에 GitHub 미사용). | [🎬 CMDS Production Home](obsidian://advanced-uri?vault=CMDS_Production&filepath=%F0%9F%8E%AC%20CMDS%20Production%20Home.md) |
-
-**세 볼트의 역할 분담** (복사본이 아니라 분업): 🌍 mothership = **왜**(기획·결정·에세이·내재화한 이론), 🛰 `CMDS_LLM_Wiki` = **무엇이 알려져 있는가**(출처 있는 외부 지식의 컴파일), 🎬 `CMDS_Production` = **무엇을 어떻게 만들었는가**(작품별 제작 기록).
-- **새 영상·이미지 작품은 제작 볼트에서 Work 로 시작한다** (2026-12-11 사용자 결정). 모선에는 DEV 추적 노트와 영상 인덱스 행만 두고 추적 노트 상단에 Work 링크를 적는다. 이식했지만 인계 전인 작품(STEPI 등)은 모선이 작업 정본이고, 고친 뒤 제작 볼트 스냅샷을 갱신한다. 절차: `.claude/rules/video-project-workflow.md` § 제작 볼트 연동. 터미널 `prod`.
-- 제작 위성의 설계 정본은 mothership `70. Outputs/74. Projects/CMDS Creative Harness/07 CMDS_Production 스키마/` 다. 스키마를 바꾸려면 이 기획서를 먼저 고치고 제작 볼트에 반영한다. 운영 규칙은 제작 볼트의 CLAUDE.md = AGENTS.md.
-- 링크 방향: 제작 → mothership 은 `mainVaultRelated:`·`mainVaultCmds:`, 제작 → 위키는 `wikiVaultRelated:`. mothership → 제작 frontmatter 키(`productionVaultRelated`)는 wikilink-rules 개정 전까지 쓰지 않고 본문 advanced-uri 링크(`vault=CMDS_Production`)만 쓴다. 위키 → 제작 키는 두지 않는다.
-- 제작 교훈은 일반화한 형태로만 위키 `00. Inbox/04. Clippings/` 에 인계 후보로 넘어가 위키 `/ingest` 를 거친다. 미공개 작품의 대본·캐릭터 설정·실존 인물 정보는 위키나 공동 작성자가 있는 companion 볼트로 옮기지 않는다.
-
-### Cross-Vault Reference Convention
-
-Obsidian does not support direct wikilinks between vaults. Use the following:
-
-**Frontmatter 상호참조 (2026-08-27 표준 — 정본: `.claude/rules/wikilink-rules.md` §6)**: 볼트 간 링크는 **advanced-uri 마크다운 링크**가 표준. 방향별 필드 — mothership 노트 → 위키 페이지는 `wikiVaultRelated:`, 위키 페이지 → mothership 노트는 `mainVaultRelated:`.
-
-```yaml
-# Mothership 노트에서 위키 페이지 참조
-wikiVaultRelated:
-  - "[LLM Wiki: Epistemic Infrastructure](obsidian://advanced-uri?vault=CMDS_LLM_Wiki&filepath=20.%20Wiki%2F21.%20Concepts%2FEpistemic%20Infrastructure.md)"
-# 그 외 companion vault 는 기존 관례 유지
-source-vault: CMDS_LLM_Wiki   # 또는 CMDS_Production, CMDS_JoonLab, CMDS_Gobi, GOBI, CMDSPACE_Admin, cmds-vault
-related:
-  - "[[🛰 CMDS_LLM_Wiki Satellite Vault]]"  # always link the entry point
-```
-
-> **폴백**: advanced-uri 는 *대상 볼트에* `obsidian-advanced-uri` 플러그인이 있어야 동작. 플러그인이 없는 볼트를 가리킬 때는 기본형 `obsidian://open?vault=...&file={path}` 사용 (액션 `open` · 파라미터 `file=` · `.md` 는 선택). 액션 이름은 `adv-uri`·`advanced-uri` 둘 다 정상, filepath 는 URL 인코딩 필수 — 상세는 wikilink-rules.md §6.
->
-> **기기별 볼트 이름**: `vault=` 는 링크를 여는 기기의 볼트 이름 — 맥 `CMDSPACE_Local_MBP`, 폰(iOS) `CMDSPACE_iOS(Sync%20updated)`. 폰에서도 `open`·`adv-uri`·`advanced-uri` 모두 열림 (2026-10-25 확인).
-
-```markdown
-# Body text (companion vault pages — advanced-uri 권장, 가벼운 언급은 텍스트 참조 허용)
-[Multi-Vault Architecture](obsidian://advanced-uri?vault=CMDS_LLM_Wiki&filepath=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture.md)
-
-# 또는 텍스트 참조
-→ LLM Wiki: Multi-Vault Architecture
-→ JoonLab: 강의 자료 / 2026-04-15 LG 임원 교육
-→ GOBI: 제품 PRD / 2026-04 마케팅
-```
-
-**To reference this vault from any companion:**
-
-Companion 노트는 `source-vault: CMDSPACE_Local_MBP` + `mainVaultRelated:` (advanced-uri, `vault=CMDSPACE_Local_MBP`) 사용. 플러그인 없는 환경은 `obsidian://open?vault=CMDSPACE_Local_MBP&file=...` 폴백.
-
-### When to Work in Which Vault — Governance 우선 결정 트리
-
-```
-새 자료가 생겼다 → 누가 합의 권한 가짐?
-├─ 나 혼자 → 무엇을 위함?
-│   ├─ 일상 PKM → 🌍 mothership (here)
-│   ├─ 학습·연구·정리 (LLM compile) → 🛰 CMDS_LLM_Wiki
-│   ├─ 영상·이미지 제작 기록 (작품·시리즈·캐릭터·연출) → 🎬 CMDS_Production
-│   ├─ 고비 제품 개인 사용 → 🤖 CMDS_Gobi
-│   └─ 임시·미분류 → mothership/00. Inbox
-├─ 나 + 박준 → 🤝 CMDS_JoonLab
-├─ 나 + 이태극 (운영) → 🤝 CMDSPACE_Admin
-├─ 5인 팀 (Gobi) → 👥 GOBI
-└─ 외부 배포 → 📤 cmds-vault
-```
-
-**핵심 원칙** ([Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) § 1 — 5 Forces):
-1. **주저자 분리** — 사람 vs LLM, 개인 vs 협업 (Contamination Mitigation)
-2. **합의 모델 분리** — Solo / Pair / Team / Public 의 git/sync 충돌 방식이 다름
-3. **수명 분리** — Permanent vs Project-bound vs Time-boxed
-4. **도구 분리** — vault 별 plugin / hook / `.claude/` 다를 수 있음
-5. **검색 인덱스 분리** — qmd collection 단위로 분리 가능
-
-**Anti-pattern**: 다음은 새 vault 만들지 말 것:
-- 단순 카테고리 분리 (mothership 의 9 categories 로 충분)
-- 임시 프로젝트 (00. Inbox 또는 mothership 의 project 폴더)
-- 혼자 쓰는 새 도메인 (mothership 의 새 subcategory 로 처리)
-
-### 이론·프레임워크(학술 지식) 배치 — 2층 규칙 (2026-08-25 확정)
-
-트리의 "학습·연구·정리 (LLM compile) → 🛰 CMDS_LLM_Wiki" 는 *LLM 이 컴파일하는 레퍼런스* 에 한정된다. 학자들의 theory / framework / model 을 다룰 때의 판단 기준은 **주제가 아니라 주저자와 이해의 깊이** (Force 1 주저자 분리의 적용):
-
-| 층 | 볼트 | 성격 | 홈 |
-|----|------|------|-----|
-| **내재화 층** | 🌍 mothership | 직접 공부하며 자기 언어로 쓰는 이론 노트 — 본인 해석, 강의·컨설팅 연결, 비판 | 📖 200 Literature (📚 201 Concepts / 202 Frameworks / 203 Models / 204 Theories · 해석은 📚 220 Personal Insights). 물리 폴더 `30. Permanent Notes/`, 분류는 `CMDS:` frontmatter |
-| **레퍼런스 층** | 🛰 CMDS_LLM_Wiki | LLM 이 컴파일한 넓은 커버리지 — 논문 원문 ingest (Raw Sources), 이론 간 cross-reference, "찾아보는" 지식 | 10. Raw Sources → 20. Wiki |
-
-- 워크플로: 내재화 층은 `/connect`(용어·관심 stub) → `/merge`(N 소스 → 1 Literature 노트). 레퍼런스 층은 satellite 의 `/ingest`.
-- 두 층은 복사본이 아니라 역할 분담 — mothership 노트는 `wikiVaultRelated:` (advanced-uri 링크, wikilink-rules.md §6)로 위키를 가리키고, 위키 페이지는 `mainVaultRelated:` 로 역참조. 본문 산문의 가벼운 언급은 `→ LLM Wiki: {page}` 텍스트 참조 허용.
-- 예시 패턴: "학습 이론 30개 훑어 정리" = 위키 컴파일 → 그중 강의 척추가 되는 이론만 mothership 에서 본인 노트로 재작성.
-
-→ 위키 측 정본: [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) § 3 Type B "이론·프레임워크 배치" · [Wiki Vault as Learning Outpost](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F21.%20Concepts%2FWiki%20Vault%20as%20Learning%20Outpost)
-
-### Canonical Guide References (LLM Wiki 측 가이드)
-
-새 vault 결정·운영·검색 인프라·인덱싱·임베딩 관리는 모두 satellite `CMDS_LLM_Wiki` 의 가이드를 *single source of truth* 로 참조한다. mothership 에서는 이 가이드들로 링크하고, 자세한 내용은 satellite 측에서 유지·갱신.
-
-| 주제 | Canonical Guide | 위치 |
-|------|----------------|------|
-| Vault 운영·결정·governance | [Multi-Vault Architecture](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FMulti-Vault%20Architecture) | LLM Wiki |
-| 검색 방법 5 종 종합 비교 (master) | [Wiki Search Methods Comparison](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FWiki%20Search%20Methods%20Comparison) | LLM Wiki |
-| BM25 (어휘 검색) | [BM25 Search (qmd lex)](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FBM25%20Search%20%28qmd%20lex%29) | LLM Wiki/23. Guides |
-| Vector (의미 검색) | [Vector Search (qmd vec)](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FVector%20Search%20%28qmd%20vec%29) | LLM Wiki/23. Guides |
-| HyDE (가설 답변 검색) | [HyDE Search (qmd hyde)](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FHyDE%20Search%20%28qmd%20hyde%29) | LLM Wiki/23. Guides |
-| Grep (정규식·분포) | [Grep Search](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FGrep%20Search) | LLM Wiki/23. Guides |
-| Graphify (구조·커뮤니티) | [Graphify Knowledge Graph](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FGraphify%20Knowledge%20Graph) | LLM Wiki/23. Guides |
-| 인덱싱·로컬 임베딩 운영 (qmd, GGUF, hook) | [Wiki Indexing and Embedding Maintenance](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FWiki%20Indexing%20and%20Embedding%20Maintenance) | LLM Wiki |
-| RAG / VectorDB / GraphDB 산업 매크로 | [Search Technology Landscape](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FSearch%20Technology%20Landscape) | LLM Wiki |
-| LLM Wiki 토큰 절감 전략 | [LLM Wiki Token Optimization Strategies](obsidian://open?vault=CMDS_LLM_Wiki&file=20.%20Wiki%2F23.%20Guides%2FLLM%20Wiki%20Token%20Optimization%20Strategies) | LLM Wiki |
-
-→ Mothership 의 system files 는 *철학·전체 정책*, satellite 의 가이드는 *실행 디테일*. 갱신 권한은 satellite 측에 있음. 이 mothership 섹션은 *주기적으로 satellite 가이드 와 정합성 확인* 필요.
+- **역할 분담**: 모선 = 왜(기획·결정·에세이·내재화한 이론), 위키 = 무엇이 알려져 있는가, 제작 볼트 = 무엇을 어떻게 만들었는가. 다른 사람의 콘텐츠가 섞이지 않게 governance 로 나눈다.
+- **새 영상·이미지 작품은 제작 볼트에서 Work 로 시작**한다. 모선에는 DEV 추적 노트와 인덱스 행만 둔다(`.claude/rules/video-project-workflow.md` § 제작 볼트 연동).
+- **교차 볼트 링크**: wikilink 는 볼트 경계를 넘지 못한다. frontmatter 는 `wikiVaultRelated:`(모선→위키)·`mainVaultRelated:`(위키→모선)에 advanced-uri 마크다운 링크, 본문의 가벼운 언급은 `→ LLM Wiki: {page}`. 형식 정본은 wikilink-rules §6.
+- **이론·프레임워크**: 직접 공부해 자기 언어로 쓰는 노트는 모선 📖 200 Literature, LLM 이 컴파일하는 레퍼런스는 위키.
 
 ### Cross-Vault Query from Mothership
-
-메인 볼트 세션에서도 **`CMDS_LLM_Wiki` 볼트의 컴파일된 지식을 바로 검색/인용 가능**하다. Obsidian wikilink는 볼트 경계를 넘지 못하지만, qmd MCP는 user-scope로 등록되어 cwd 무관하게 satellite vault를 인덱싱한다.
-
-**가능한 것**:
-
-```
-✅ qmd로 LLM Wiki 검색 (자동 — cwd 무관)
-   mcp__qmd__query(searches=[{type:"vec", query:"..."}])
-
-✅ Grep/Read에 명시 path
-   Grep(pattern="...", path="/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki")
-   Read(file_path="/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki/20. Wiki/...")
-```
-
-**불가능한 것**:
-
-```
-❌ LLM Wiki 측 /query 커맨드 — index.md를 cwd 기준으로 읽으므로 satellite 세션 전용
-   (mothership 세션의 /query 는 qmd 기반 cross-vault 커맨드라 여기서도 동작 — § CMDS Process Command Suite)
-❌ cwd만 믿는 기본 Grep — path 명시 안 하면 메인 볼트만 스캔
-❌ [[LLM Wiki 페이지]] 직접 wikilink — 볼트 경계 넘지 못함
-```
-
-**메커니즘**:
-- qmd config: `~/.config/qmd/index.yml` — absolute path로 `CMDS_LLM_Wiki/20. Wiki` 등 하드코딩
-- qmd MCP: `~/.claude.json` user-scope 등록 (모든 Claude Code 세션에서 사용 가능)
-- qmd 인덱스 DB: `~/.cache/qmd/index.sqlite` (cwd 독립)
-
-**기본 동작 (Default Trigger)**: 사용자 질문/작성 주제가 아래 카테고리에 닿으면 **답변 전에 `mcp__qmd__query` 를 먼저 한 번 돌린다** — 사용자가 명시적으로 "wiki 검색해줘"라고 안 해도 default behavior. LLM Wiki는 컴파일된 cross-reference 와 관련 개념 묶음을 이미 보유하고 있어서, Grep 만으로는 구조적 연결을 놓친다.
-
-**qmd 트리거 카테고리**:
-- LLM/AI 아키텍처 개념 (RAG, Compiled Wiki, Context Engineering, Persistent Knowledge Base 등)
-- 멀티에이전트 패턴 (Orchestrator-Subagent, Agent Teams, Shared State, Message Bus, Generator-Verifier)
-- Karpathy / kepano / Anthropic 등 wiki 에 등록된 entity 가 등장하는 토픽
-- Knowledge Management 이론 (Memex, Zettelkasten 의 LLM 시대 변용, Ingest-Query-Lint Cycle 등)
-- "내가 LLM Wiki 에 정리해뒀던 X" 같은 사용자의 self-reference
-
-**도구 선택 규칙**:
-
-| 상황 | 도구 | 이유 |
-|------|------|------|
-| 정확한 파일명/제목 안다 | `Grep` + path 명시 | 빠르고 결정적 |
-| 추상 쿼리 / 의미 검색 / 관련 개념 묶음 | `mcp__qmd__query` (vec/hyde) | cross-reference 자동 surfacing |
-| 키워드는 명확하지만 어디 있는지 모름 | qmd `lex` 먼저, fallback 으로 Grep | 키워드 매칭 + 의미 보강 |
-| 답변 풍부하게 / 관점 다층화 | qmd `vec` 또는 `hyde` (intent 명시) | "사용자가 묻지 않았지만 관련 있는 것" 발굴 |
-
-**Anti-pattern (이번 세션의 실수)**: 정확한 제목(`RAG vs Compiled Wiki`)을 알아서 Grep + Read 로 직행했더니, 같은 주제에 묶여있던 `Shared State Pattern`, `Choosing Multi-Agent Patterns` 페이지를 놓침 → 팀 멀티 저자 시나리오에서 결정적인 통찰 누락. 정확한 페이지를 안다고 해서 qmd 를 건너뛰면 안 됨 — **확장 검색 (관련 개념 1-hop) 의 비용이 매우 낮다**.
-
-**인용 표기**: 클릭 가능해야 하는 크로스-볼트 참조는 advanced-uri 마크다운 링크 (frontmatter 는 `wikiVaultRelated:`), 본문 산문의 가벼운 언급은 `→ LLM Wiki: {page name}` 텍스트 참조 (Obsidian wikilink 는 볼트 경계 못 넘음 — 형식 정본: wikilink-rules.md §6).
+qmd MCP 는 user-scope 라 이 세션에서도 위키를 검색한다. **LLM·AI 아키텍처, 멀티에이전트 패턴, Karpathy·kepano·Anthropic 이 등장하는 토픽, 지식관리 이론, "위키에 정리해둔 X" 같은 질문이면 답하기 전에 `mcp__qmd__query` 를 먼저 한 번 돌린다** (사용자가 말하지 않아도 기본). 정확한 제목을 알아도 관련 개념 1-hop 을 찾으려고 qmd 를 건너뛰지 않는다. Grep·Read 는 path 를 `/Users/yohankoo/Local Obsidian_MBP/CMDS_LLM_Wiki` 로 명시해야 위키에 닿는다. 위키 쪽 `/query` 커맨드는 위키 세션 전용이다.
 
 ---
 
 ## CMDS Process Command Suite (2026-04-14+)
+마더십 슬래시 커맨드는 13개다(CMDS Process 10 + `/daily`·`/weekly` + `/insight`). 정본은 `90. Settings/94. Agent Settings/claude/commands/`(`.claude/commands` 는 symlink), 개수 정본은 [[CMDS 에이전트 시스템 원장]] § 마더십 슬래시 커맨드 13. 설계 결정·대화 밀도·세션 패턴·주기 노트 상세는 [[90. Settings/94. Agent Settings/claude/reference/cmds-process-commands|cmds-process-commands]].
 
-The mothership has 13 slash commands: 10 aligned with the **CMDS Process** (Connect → Merge → Develop → Share; table below) plus the periodic agent-note commands `/daily`·`/weekly` and the daily analysis command `/insight` (§ Periodic Agent Notes below). 개수와 층 구분의 정본은 [[CMDS 에이전트 시스템 원장]] § 마더십 슬래시 커맨드 13 (실측 표 — 숫자를 여기 하드코딩하지 않는다). They live in `90. Settings/94. Agent Settings/claude/commands/` (symlinked from `.claude/commands/`).
-
-### Command Map
-
-| Command | Type | Role | Key dialogs |
-|---------|------|------|-------------|
-| `/inbox` | Router | Scan 00. Inbox/ subfolders, AskUserQuestion to route to a stage command | scope + stage |
-| `/connect` | Stage | Triage inbox → 100 Themes (interest/topic/variable/term). **Auto-classifies, auto-dedupes, auto-stubs.** | only at ambiguity |
-| `/merge` | Stage | N inbox/Theme notes → 1 synthesized 200 Literature note. **Heaviest command, most dialogs.** | purpose, candidates, angle, draft review |
-| `/develop` | Stage | Apply method/build artifact → 300-600 (code, prompts, specialty, curriculum). | artifact type, review |
-| `/share` | Stage / Orchestrator | Auto-delegate to existing skills (`thebetter-writer`, `markdown-slides`, `tone-writer`, etc.) → 700-800 | format, tone (when needed) |
-| `/lint` | Cross-cutting | Health check by stage scope (inbox/connect/merge/develop/share/files/storage/all — `files`=`storage` 파일 위생 인벤토리). **Read-only**, surfaces issues. | only if user asks for fix |
-| `/query` | Cross-cutting | Search vault + LLM Wiki, synthesize answer, optionally file back into appropriate CMDS category (NOT a separate /queries folder). | wiki-worthy + classify |
-| `/status` | Cross-cutting | One-screen vault stage snapshot + recommended next action. **Zero dialogs**, fast. | none |
-| `/seeds` | Cross-cutting | 제목만 걸어둔 씨앗 노트를 씨앗/잔해/How-to 로 가르고 클러스터링 → 글감 제안 + 📚 101/102 허브 생성. **마더십 전용**. | 3분류 확인, 클러스터 승인 |
-| `/harvest` | Cross-cutting | 7볼트 생태계를 가로질러 끊긴 쌍·이미 컴파일된 씨앗·위키 고아·개념 drift 수확. companion 볼트는 **읽기만**. | 적용 승인 |
-| `/insight` | Cross-cutting | 최근 24h 생성·수정 노트를 해석 → 주제·패턴·공백·다음 글감 제안. 리포트 1개를 `03-1 … /insight/` 레인에 저장 (매일, `obs-ck` 스케줄). /daily 는 기록, /insight 는 해석. | none (quiet/7d 인자) |
-
-### Decision Tree (When to Use Which)
-
-```
-세션 시작 / 뭐 할지 모름             → /status
-방대한 inbox에서 시작                → /inbox → 라우팅
-inbox 항목 빠르게 분류·등록          → /connect
-여러 노트 합성해서 한 노트로         → /merge  (핵심 워크플로)
-방법론 적용 / 코드·프롬프트 생성     → /develop
-기존 합성 → 외부용 산출물            → /share
-볼트에 질문 (자신의 글 + LLM Wiki)   → /query
-제목만 걸어둔 씨앗 → 글감·허브        → /seeds   (월 1회)
-볼트 생태계 전체 교차 수확           → /harvest (분기 1회)
-어제 기록을 해석해 오늘 쓸 글감        → /insight  (매일)
-위생 점검 (모순/orphan/stale)        → /lint {scope}
-```
-
-### Settled Design Decisions (record of intent)
-
-- **Vocabulary**: stage commands use the user's own framework (CMDS Process) instead of LLM Wiki's `ingest/query/lint` triad. The LLM Wiki vocabulary stays satellite-side; mothership uses Connect/Merge/Develop/Share.
-- **Inbox is router-only**: `/inbox` never writes; it only scans, summarizes, and uses `AskUserQuestion` to route. This matches the user's mental model of inbox as triage zone.
-- **`/share` as orchestrator, not writer**: auto-delegates to existing skills (`thebetter-writer`, `markdown-slides`, `tone-writer`, `pptx-cmds`, `series-writer`, `cmds-sns-promo`, `course-designer`, `markdown-video`, `business-docs`, etc.). Never produces content directly. Routing map maintained in `share.md`.
-- **`/query` results are NOT folder-isolated**: per user policy "내 모든 노트가 쿼리의 소재이고 결과이기 때문에 구분하지 않고 — CMDS 지식분류 체계에 따라 분류". Query results that survive the wiki-worthiness gate get classified into the appropriate CMDS category (220 Personal Insights, 210 Literature Reviews, 5XX Product, etc.) and saved to the correct physical folder (mostly `30. Permanent Notes/`).
-- **Automation density per command**: `/connect` auto-pilots with minimal user input; `/merge` deliberately preserves multi-dialog because synthesis involves information loss; `/develop` and `/share` ask only at the type/format decision; `/lint` and `/status` are zero-dialog.
-- **`AskUserQuestion` everywhere it's used**: stage commands use the MCP tool with multiSelect where applicable, max 4 options per question. Always include a "(Recommended)" first option based on context.
-- **CMDS categorization is metadata, not folders**: there is no `100/`, `200/`, etc. physical folder. Notes live in the existing folder structure (`30. Permanent Notes/`, `60. Collections/`, etc.) and are categorized via `CMDS:` and `index:` frontmatter.
-- **All commands honor pre-flight rules**: `frontmatter-standard.md`, `wikilink-rules.md`, `indentation-rules.md`, `file-creation-rules.md`. New v2 fields introduced: `mergePurpose`, `sourceNotes`, `wikiVaultRelated` (mothership→wiki, advanced-uri — 2026-08-27 `mainVaultRelated` 텍스트형 대체; `mainVaultRelated` 는 위키→mothership 역방향 전용으로 존치), `developSources`, `shareSourceNotes`, `shareFormat`, `sharePurpose`, `queryOrigin`, `querySources`.
-
-### Typical Session Patterns
-
-**Daily**: `/status` → `/inbox` → (`/connect` 또는 `/merge`) → 종료
-**Weekly**: `/lint inbox` → 정리 후 `/merge {topic}` → `/share` (필요 시)
-**프로젝트 작업**: `/query {topic}` → `/merge {topic}` → `/develop` 또는 `/share`
-**시스템 점검 (월 1회)**: `/lint all` → `/refresh-context` (TBD)
+| Command | 역할 |
+|---|---|
+| `/status` | 볼트 단계 스냅샷 + 다음 행동 추천 (대화 없음) |
+| `/inbox` | 00. Inbox 를 훑어 단계 커맨드로 라우팅만 한다 (쓰지 않음) |
+| `/connect` | inbox → 📖 100 Themes 자동 분류·중복 제거·stub |
+| `/merge` | 여러 노트 → 📖 200 Literature 합성 노트 하나 (대화가 가장 많음) |
+| `/develop` | 방법 적용·산출물 → 300–600 |
+| `/share` | 기존 스킬에 위임해 700–800 산출물 (직접 쓰지 않음) |
+| `/lint {scope}` | 단계별 건강 점검, 읽기 전용 (고치기는 확인 뒤) |
+| `/query` | 볼트 + 위키 검색·합성. 남길 가치가 있으면 CMDS 분류대로 저장 (별도 queries 폴더 없음) |
+| `/seeds` · `/harvest` | 씨앗 노트 → 글감·허브 (월간) · 7볼트 교차 수확 (분기, 다른 볼트는 읽기만) |
+| `/daily` · `/weekly` · `/insight` | 데일리·위클리 에이전트 노트, 최근 24시간 해석 리포트 |
 
 ### Periodic Agent Notes — /daily · /weekly (2026-08-17+)
-
-CMDS Process 10종과 별개로, 시간 축 기록(데일리·위클리)은 에이전트가 작성한다. 사람 입력 영역은 데일리의 "사람 한 줄"·To Do·Log, 위클리의 "사람 결정 1줄" 뿐.
-
-| Command | 주기 (OmniControl 잡) | 산출 |
-|---------|----------------------|------|
-| `/daily` | 매일 draft 21:23 (`daily-note`) + 어제 확정 04:53 (`daily-note-final`) | `10. CMDS Process/15. Periodic/Daily/YYYY-MM-DD.md` |
-| `/weekly` | 매주 일 21:41 (`weekly-review`) | `10. CMDS Process/15. Periodic/Weekly/YYYY-Www.md` |
-| `/insight` | 매일 1회 — Claude Code scheduled task `obs-ck` 가 호출 (OmniControl 잡 아님 · 수동 `/insight` 가능 · 정본 `.claude/commands/insight.md` § 자동화) | `00. Inbox/03. AI Agent/03-1. Claude Code (MBP)/insight/YYYY-MM-DD-insight.md` (Studio 는 `03-2.` 레인 · 소비형 triage 리포트 — 데일리 노트는 건드리지 않음) |
-
-핵심 규칙:
-- **하루의 경계는 04:00 (KST)** — 데일리 노트 D 는 D 04:00 → D+1 04:00 창을 다룬다. 자정 이후 새벽 작업은 전날 노트에 편입(finalize 모드가 처리). 파일명은 달력 날짜 유지.
-- **하루 3단계**: skeleton(04:53, finalize 잡이 어제 확정 직후 오늘 뼈대 생성) → draft(21:23, 에이전트 섹션 채움) → final(다음날 04:53). 노트가 하루 시작부터 존재해야 사용자가 데일리 노트 본문의 `## Note-taking (Live)` 절(인라인 `base` 코드블록 2개 — 정본 `Template_01. Daily Note`; 67. Bases 에 별도 파일 없음)을 실시간으로 보고 사람 영역을 낮 동안 쓸 수 있다.
-- **멱등성**: frontmatter `dailyStatus: pending → filled → final` 로 상태 관리. 노트가 이미 있으면 섹션 단위 패치만 — **템플릿 재삽입 절대 금지** (과거 이중 삽입 사고 7회). 사람 영역은 불변.
-- **Bases 작성자 구분**: 데일리 노트의 `## Note-taking (Live)` 인라인 base(및 `60. Collections/67. Bases/데일리 보드(Daily Board) Base.base`)의 `authorKind` formula 가 `model:` frontmatter 로 노트를 👤 사람 / 🤖 Claude / 🤖 Codex / 🤖 Antigravity 로 나눠 보여준다. 에이전트가 노트를 만들 때 `model:` 을 빠뜨리면 사람 작성으로 오분류된다.
-- **데일리 "스냅샷" 표** (md 카운트 4종, 오늘 생성 사람/기계 분리, 백업 상태, 타임존) 는 /weekly 가 diff 하는 원천 데이터.
-- **에이전트 작성 노트는 `model:` + `effort:` frontmatter** 로 작성 모델을 기록 (`.claude/rules/frontmatter-standard.md` Optional Properties 참조).
-- 정본: 수집 파이프라인·합성 규칙은 `.claude/commands/daily.md`, 노트 구조는 `90. Settings/91. Templates/Template_01. Daily Note.md` (본문의 `%%agent: ...%%` 지시 주석이 계약 — wikilink-rules §5).
+- 하루의 경계는 **04:00 KST** 다. 데일리 노트 D 는 D 04:00 → D+1 04:00 을 다루고, 상태는 frontmatter `dailyStatus: pending → filled → final`.
+- 노트가 이미 있으면 섹션 단위로만 패치한다. **템플릿 재삽입 금지**, 사람 영역(사람 한 줄·To Do·Log)은 건드리지 않는다.
+- 에이전트가 만드는 노트에는 `model:`·`effort:` 를 넣는다 (빠지면 데일리 보드가 사람 작성으로 분류한다).
+- 수집·합성 규칙 정본은 `.claude/commands/daily.md`, 노트 구조는 `90. Settings/91. Templates/Template_01. Daily Note.md`.
 
 ---
 
 ## System Documentation Structure
-
-This vault has **9 system files** that work together to provide complete guidance, organized by audience. (Detailed per-file blurbs live in the top "📌 Related System Files" blockquote; this is the compact reference matrix.)
-
-| File | Audience | Focus | Precedence |
-| ---- | -------- | ----- | :--------: |
-| **CLAUDE.md** (this file) | Claude Code | **HOW** - Claude Code 기술 규칙, file ops, commands | 1 |
-| **AGENTS.md** | Codex, Cursor, Windsurf | **HOW** - 타 AI coding agent 용 기술 규칙 | 2 |
-| **ANTIGRAVITY.md** | Google Gemini / Antigravity IDE | **HOW (Gemini)** - Gemini 전용 행동 규칙·도구 매핑 | 3 |
-| **CMDS.md** | All LLM assistants | **WHY & WHAT** - 시스템 철학·사용자 프로필·9 카테고리 | 4 |
-| **🏛 CMDS Guide.md** | User + AI | **STANDARDS** - Properties v2, 템플릿, naming | 5 |
-| **🏛 CMDS Head Quarter.md** | User + AI | **WHERE** - 87 서브카테고리 네비게이션 허브 | 6 |
-| **BRAIN.md** | Gobi agent + 사람 | **WHO** - 구요한 brain profile (사람을 기술하는 grounding source) | 7 |
-| **BRAIN_PROMPT.md** | Gobi agent | **HOW (Gobi)** - Rules of Engagement (BRAIN.md 사용 메타 지침) | 8 |
-| **DESIGN.md** | All LLM agents producing visual artifacts | **HOW (Visual)** - v4.3 standards · Anti-Slop · Skill↔Surface mapping | 9 |
-
-> BRAIN.md / BRAIN_PROMPT.md 는 *Claude Code · Gemini CLI 등 일반 LLM coding agent 의 컨텍스트로 들어가지 않음*. Gobi 앱이 외부에서 구요한 페르소나로 답할 때만 사용. 다른 system files 와 audience 가 다르다는 점이 핵심.
+9개 시스템 파일의 audience·precedence 는 맨 위 📌 인용 블록과 [[CMDS.md]] § System Documentation Overview 가 정본이다. BRAIN.md·BRAIN_PROMPT.md 는 Gobi 앱 전용이라 코딩 에이전트 컨텍스트에 넣지 않는다.
 
 ### On-Demand System Files (자동 로드 안 됨 — 트리거가 오면 Read)
-2026-10-06 부터 CLAUDE.md 는 CMDS.md 만 `@` import 한다. 나머지는 아래 트리거에서 직접 읽는다. AGENTS.md 에만 있던 규칙 중 Claude 가 쓰는 3개는 여기로 옮겼다.
+2026-12-17 부터 CLAUDE.md 는 `.claude/rules/` 밖의 파일을 `@` import 하지 않는다(CMDS.md 포함). 아래 트리거가 오면 해당 문서를 직접 Read 한다.
 
 | 트리거 | 할 일 |
 |--------|-------|
+| **사용자 맥락·CMDS 철학**이 필요한 글(강의·컨설팅·콘텐츠 기획, 연구 프레이밍), 📚 서브카테고리 고르기 | [[CMDS.md]] 를 Read. 카테고리 이름은 [[🏛 CMDS Head Quarter]] |
+| **다른 볼트**를 읽거나 쓸 때, 새 볼트·노트 배치 결정, 교차 볼트 링크 | [[90. Settings/94. Agent Settings/claude/reference/vault-ecosystem|vault-ecosystem]] |
+| CMDS Process 커맨드의 설계 의도·세션 패턴·주기 노트 상세 | [[90. Settings/94. Agent Settings/claude/reference/cmds-process-commands|cmds-process-commands]] |
+| 점폴더 링크·새 Mac 설정 | [[90. Settings/94. Agent Settings/claude/reference/agent-settings-links|agent-settings-links]] |
+| 완료 JSON/PY 외부 보관·재개·복원 | [[90. Settings/94. Agent Settings/claude/reference/artifact-closeout|artifact-closeout]] |
+| 파일·폴더 **이동·개명** | [[90. Settings/94. Agent Settings/claude/reference/file-move-procedure|file-move-procedure]] (계약은 자동 로드되는 file-move-rules) |
 | 웹·PDF·슬라이드·이미지·영상·다이어그램 등 **시각 산출물** | 생성 전에 [[DESIGN.md]] 를 Read 하고 CI 토큰(`#134538`/`#E985A2`), SF Pro + Pretendard, Anti-AI-Slop 목록을 따른다 |
 | **CMDS Process 커맨드 8종**(connect·merge·develop·share·inbox·lint·query·status) 추가·수정 | 세 진입점을 함께 고친다 — `90. Settings/94. Agent Settings/claude/commands/{op}.md`(정본, `.claude/commands` 는 symlink) · `.codex/commands/{op}.md` · `.agents/skills/{op}/SKILL.md`(이 둘도 2026-12-12 부터 `94. Agent Settings/codex/commands`·`agents/skills` 로 가는 symlink). 시작 시 `GIT_OPTIONAL_LOCKS=0 git rev-parse --show-toplevel` 로 저장소를 확인하고, 영향 경로만 `git status --short -- <paths>` / `git diff -- <paths>` 로 본다. symlink 경로 diff 만으로는 정본 변경을 놓치므로 실제 파일을 본다. 미추적 파일도 확인한다. 상세는 [[AGENTS.md]] § Cross-Agent Operation Map |
 | **버전 이력이 있는 시스템 파일** 수정 후 | `date modified`·`Last Updated` 배너 날짜가 최신 changelog 항목 날짜보다 이르면 안 된다. 볼트 루트에서 `ruby "90. Settings/94. Agent Settings/claude/scripts/check-system-dates.rb" --require-history -- <파일들>` (exit 0 = 이상 없음, 1 = 검토 필요, 2 = 입력 오류) |
 | **시스템 파일 수정·배포** (매크로 릴리스, 8-way 동기화) | [[CMDS 시스템 파일 배포 절차]] 를 Read 하고 `bash "90. Settings/94. Agent Settings/claude/scripts/sync-system-files.sh" --check` 로 게이트·드리프트를 먼저 본다 |
-| **Obsidian CLI 명령 상세**(검색·eval·plugin:reload 등) | 전역 `~/.claude/CLAUDE.md` § Obsidian CLI · [[Obsidian CLI 사용 가이드 (CMDS)]] |
+| **Obsidian CLI 명령 상세**(검색·eval·plugin:reload 등) | `obsidian-cli` 스킬 · [[Obsidian CLI 사용 가이드 (CMDS)]] |
 | **지시 계층 정례 점검**(릴리스 때 또는 90일) | `bash "90. Settings/94. Agent Settings/claude/scripts/instruction-layer-check.sh"` → 결과 표를 `40. Docs/47. CMDS Docs/system-file-reviews/` 노트에 남긴다 |
 | 공통 필드·볼트 프로필 검증 | [[AGENTS.md]] § Shared field and vault profile entrypoint (I01) |
 | Codex·Gemini 와 함께 쓰는 작업, 또는 이 두 파일 자체 수정 | [[AGENTS.md]] · [[ANTIGRAVITY.md]] 를 Read |
@@ -588,7 +340,7 @@ Key templates include:
 
 > **📖 Full Reference**: [[Obsidian CLI]] | **📘 실전 가이드**: [[Obsidian CLI 사용 가이드 (CMDS)]]
 
-Obsidian CLI는 터미널에서 Obsidian을 직접 제어하는 명령줄 인터페이스다. **Claude Code에서 `obsidian` 명령을 Bash 도구로 호출**해 Obsidian 네이티브 기능(검색·백링크·eval·플러그인 리로드)을 쓴다. Quick Reference 표와 CLI vs 직접 조작 가이드는 전역 `~/.claude/CLAUDE.md` § Obsidian CLI 와 [[Obsidian CLI 사용 가이드 (CMDS)]] 에 있다(2026-10-30 컨텍스트 다이어트 2차로 여기서 이관).
+Obsidian CLI는 터미널에서 Obsidian을 직접 제어하는 명령줄 인터페이스다. **Claude Code에서 `obsidian` 명령을 Bash 도구로 호출**해 Obsidian 네이티브 기능(검색·백링크·eval·플러그인 리로드)을 쓴다. 명령 목록과 CLI vs 직접 조작 가이드는 `obsidian-cli` 스킬과 [[Obsidian CLI 사용 가이드 (CMDS)]] 에 있다.
 
 ### 요구사항
 - Obsidian 1.12+ (Early Access, Catalyst 필요)

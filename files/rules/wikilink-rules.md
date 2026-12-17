@@ -151,9 +151,7 @@ Vault 외부 파일은 Obsidian 이 resolve 하지 못함. wikilink 로 쓰면 �
 
 ## 4. 파일 이동·개명·삭제 → 의존 파일 갱신 (Dependency Update) ⚠️
 
-**정본은 [[90. Settings/94. Agent Settings/claude/rules/file-move-rules|file-move-rules]]이다.** 이동·개명 전에 아래 경로를 명시적으로 읽고 그 분류·적용·검증 절차를 따른다. 삭제는 의존성 검사를 함께 적용하되 별도의 삭제 권한이 필요하다.
-
-@.claude/rules/file-move-rules.md
+**정본은 [[90. Settings/94. Agent Settings/claude/rules/file-move-rules|file-move-rules]](계약, 자동 로드)와 [[90. Settings/94. Agent Settings/claude/reference/file-move-procedure|file-move-procedure]](상세 절차)이다.** 이동·개명 전에 상세 절차를 명시적으로 Read 하고 그 분류·적용·검증 절차를 따른다. 삭제는 의존성 검사를 함께 적용하되 별도의 삭제 권한이 필요하다.
 
 - **basename이 같다는 이유만으로 모든 wikilink가 안전한 것은 아니다.** basename-only 링크도 의도한 동일 대상을 유지하는지 확인한다. 경로형 wikilink·임베드·@import·활성 백틱/설정 경로·교차 볼트 URI는 정확 경로와 기준 볼트를 검증한다.
 - 이동되는 문서 자체의 상대경로 의존성도 새 위치에서 확인한다. 동명 파일·다른 볼트의 같은 경로·표시 alias를 대상 정체성과 혼동하지 않는다.
