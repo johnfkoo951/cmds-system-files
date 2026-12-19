@@ -7,7 +7,7 @@ description: Central version history for the 6 publicly deployed CMDS system fil
 author:
   - "[[구요한]]"
 date created: 2026-04-01T11:30
-date modified: 2026-12-17
+date modified: 2026-12-20
 tags: [CMDS, system, changelog]
 CMDS: "[[📚 501 Obsidian]]"
 ---
@@ -26,6 +26,30 @@ CMDS: "[[📚 501 Obsidian]]"
 | 🔬 **마이크로 (파일별)** | 각 파일의 evolution | 각 파일 frontmatter `version:` | CLAUDE 3.8, CMDS 2.5, ... |
 
 각 매크로 entry 에는 **그 시점의 9 files version snapshot matrix** 를 포함해 마이크로 ↔ 매크로 매핑이 명시됩니다.
+
+---
+
+## v4.19.1 — 2026-12-20 (제작 볼트 작업에서 모선과 위키를 함께 본다)
+
+### File Version Snapshot
+
+| File | Version | Δ from v4.19.0 |
+|------|:-------:|:------------------:|
+| CLAUDE.md | 4.19 | — |
+| AGENTS.md | 2.23 | — |
+| ANTIGRAVITY.md | 2.14 | — |
+| CMDS.md | 2.19 | — |
+| 🏛 CMDS Guide.md | 2.16 | — |
+| 🏛 CMDS Head Quarter.md | 1.10 | — |
+| DESIGN.md | 1.6 | — |
+| BRAIN.md *(internal)* | 1.0.1 | — |
+| BRAIN_PROMPT.md *(internal)* | 1.0.1 | — |
+
+### Changes
+
+- **`rules/video-project-workflow.md`** — 제작 볼트 연동에 7번을 더했다. 제작 볼트에서 기획하고 만들 때도 모선(브랜드, 인물·목소리, 지난 작품과 결정, 작품 소재)과 위키(연출 개념, 모델 비교, 생성물 표시 규정)를 단계마다 qmd 로 찾아 쓰고, 근거로 쓴 노트는 `prod.py ref` 로 Work·판·샷에 단다. 제작 볼트는 qmd 에 색인하지 않는다(위키 세션 검색에 미공개 작품이 섞이지 않게).
+	- 12-17 v4.19.0 릴리스 뒤에 다른 세션이 넣은 항목이라 그 릴리스에 빠졌다. 시스템 파일 6개의 버전은 그대로다.
+- **점검만 함: 공통 스키마 묶음 1.1.0 은 바뀌지 않았다.** v4.19.0 에서 새로 생긴 `claude/reference/` 문서 5개를 resolver 가 규칙과 같은 `runtime-config` 로 분류하고 진단이 0건인 것을 확인했다. 위키 사본(`90. Settings/Schema/`)도 byte 동일하다.
 
 ---
 

@@ -10,14 +10,14 @@
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
 
-## What's New in v4.19.0 (2026-12-17)
+## What's New in v4.19.1 (2026-12-20)
 
-- **A smaller session-start context** — measured with headless `claude -p "/context"`, the instruction files of a mothership session dropped from 106.8K to 59.2K tokens. `CLAUDE.md` no longer auto-imports `CMDS.md`; a short CMDS summary lives in § Project Overview, and the long reference sections keep only a summary and a pointer.
-- **Claude Code loads every `.md` under `.claude/rules/` in every session, imported or not.** Rarely needed procedures moved out of the rules: `file-move-rules.md` keeps its contract, while `directory-structure.md` and `file-creation-rules.md` keep short summaries of the symlink setup and the artifact closeout.
-- `video-project-workflow.md`: a new production starts with the `cmds-production` skill.
+- **Production work consults the mothership and the wiki** — `rules/video-project-workflow.md` adds item 7. While planning and making a work in the production vault, search the mothership (brand, people and voices, past works and decisions, source material) and the LLM Wiki (directing concepts, model comparisons, labelling rules for generated media) with qmd at each stage, and attach the notes used as evidence to the work, draft or shot with `prod.py ref`. The production vault stays out of the qmd index, so unreleased works never show up in wiki searches.
+- The shared field bundle stays at 1.1.0: its resolver already classifies the reference notes added in v4.19.0 as runtime configuration, like the rules.
 
 ## Previous Highlights
 
+- **v4.19.0** (2026-12-17) — A smaller session-start context (instruction files 106.8K → 59.2K tokens): `CLAUDE.md` stops auto-importing `CMDS.md`, and rarely needed procedures move out of `.claude/rules/`, which Claude Code loads in full every session
 - **v4.18.0** (2026-12-12) — A production vault (`CMDS_Production`) joins the vault family; Codex and shared-skill layers move into the synced settings folder with a setup script; a Codex hook shares the reindex queue
 - **v4.17.0** (2026-12-05) — The instruction layer says what each agent harness really loads (Codex 32 KiB, Antigravity 24,000 bytes); truncation self-check in `AGENTS.md`; shared field bundle 1.1.0
 - **v4.16.0 ~ v4.16.3** (2026-10-30 ~ 11-26) — Full audit of the instruction layer (one canonical sync script, command inventory of 13, counts corrected); site diagrams and guides; revised `%%...%%` comment rule; diagram rules follow Obsidian 1.15.1
@@ -173,4 +173,4 @@ All intellectual property rights belong to CMDSPACE.
 
 ---
 
-Last Updated: 2026-12-17 · v4.19.0
+Last Updated: 2026-12-20 · v4.19.1
