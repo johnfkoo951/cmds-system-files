@@ -1,0 +1,33 @@
+# CMDS System Files
+
+> CMDS System Files is an open specification by Yohan Koo (구요한) · CMDSPACE for organizing a large Obsidian vault so that both the person and AI agents (Claude Code, Codex, Gemini, Cursor) follow the same rules. It defines system files loaded as agent context, shared rules, and CMDS Process commands. Released under the MIT License.
+
+Each page is bilingual: English and Korean are in the same HTML, switched by a language toggle. The current version and update date are shown at the top of the home page and in the changelog.
+
+## Site
+
+- [Home](https://system.cmdspace.work/): the idea, the system files in precedence order, the CMDS Process lifecycle, required note properties, FAQ
+- [Documentation](https://system.cmdspace.work/docs/): full architecture documentation
+- [Download ZIP](https://system.cmdspace.work/files/CMDS-System-Files.zip): all system files and shared rules in one archive
+
+## System files (Markdown)
+
+- [CLAUDE.md](https://system.cmdspace.work/files/CLAUDE.md): Claude Code technical guide
+- [AGENTS.md](https://system.cmdspace.work/files/AGENTS.md): portable rules for other AI coding agents (Codex, Gemini, Cursor)
+- [CMDS.md](https://system.cmdspace.work/files/CMDS.md): system philosophy and user context for all LLMs
+- [CMDS Guide](https://system.cmdspace.work/files/CMDS-Guide.md): operational standards
+- [CMDS Head Quarter](https://system.cmdspace.work/files/CMDS-Head-Quarter.md): navigation hub
+- [DESIGN.md](https://system.cmdspace.work/files/DESIGN.md): visual language spec
+- [Shared rules](https://github.com/johnfkoo951/cmds-system-files/tree/main/rules): the shared rules the system files include
+- [Changelog](https://system.cmdspace.work/CHANGELOG.md): version history
+
+## Repository
+
+- [johnfkoo951/cmds-system-files](https://github.com/johnfkoo951/cmds-system-files): source of the system files and this site
+- [License](https://github.com/johnfkoo951/cmds-system-files/blob/main/LICENSE): MIT
+
+## Related
+
+- [CMDS LLM Wiki](https://llm-wiki.cmdspace.work/): the satellite wiki vault that pairs with the main vault these system files govern
+- [AKM Index](https://akm.cmdspace.work/): a rubric for measuring how well a knowledge system works with AI agents
+- [Author: Yohan Koo (구요한) · CMDSPACE](https://bio.cmdspace.work/)

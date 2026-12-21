@@ -30,6 +30,114 @@
     <meta name="twitter:image" content="https://system.cmdspace.work/assets/og/og-docs.png">
     <meta name="twitter:image:alt" content="CMDS System Files v4.19.1 — Technical documentation">
 
+    <!-- Canonical URL; English and Korean share this URL (language toggle) -->
+    <link rel="canonical" href="https://system.cmdspace.work/docs/">
+    <link rel="alternate" hreflang="en" href="https://system.cmdspace.work/docs/">
+    <link rel="alternate" hreflang="ko" href="https://system.cmdspace.work/docs/">
+    <link rel="alternate" hreflang="x-default" href="https://system.cmdspace.work/docs/">
+
+    <!-- Structured data (schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://system.cmdspace.work/docs/#article",
+          "url": "https://system.cmdspace.work/docs/",
+          "headline": "CMDS System Files — Technical Documentation",
+          "description": "Technical documentation for CMDS System Files: the system files in precedence order, the shared rules, the CMDS Process commands, and how the files and this site are kept in sync.",
+          "image": "https://system.cmdspace.work/assets/og/og-docs.png",
+          "inLanguage": [
+            "en",
+            "ko"
+          ],
+          "isPartOf": {
+            "@id": "https://system.cmdspace.work/#website"
+          },
+          "about": {
+            "@id": "https://system.cmdspace.work/#software"
+          },
+          "author": {
+            "@id": "https://bio.cmdspace.work/#person"
+          },
+          "publisher": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "license": "https://opensource.org/licenses/MIT"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://system.cmdspace.work/#website",
+          "url": "https://system.cmdspace.work/",
+          "name": "CMDS System Files",
+          "inLanguage": [
+            "en",
+            "ko"
+          ],
+          "publisher": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "author": {
+            "@id": "https://bio.cmdspace.work/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://system.cmdspace.work/#software",
+          "name": "CMDS System Files",
+          "url": "https://system.cmdspace.work/",
+          "codeRepository": "https://github.com/johnfkoo951/cmds-system-files",
+          "license": "https://opensource.org/licenses/MIT"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://bio.cmdspace.work/#person",
+          "name": "Yohan Koo",
+          "alternateName": [
+            "구요한",
+            "具耀翰"
+          ],
+          "url": "https://bio.cmdspace.work/",
+          "jobTitle": "Founder & Principal Context Architect, CMDSPACE",
+          "worksFor": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "sameAs": [
+            "https://cmdspace.work/",
+            "https://www.linkedin.com/in/yohan-koo-a1baa3138/",
+            "https://x.com/YohanKoo",
+            "https://www.threads.com/@cmds_pace",
+            "https://www.instagram.com/cmds_pace/",
+            "https://www.youtube.com/@cmdspace",
+            "https://github.com/johnfkoo951",
+            "https://github.com/CMDSPACE-DEV",
+            "https://jisan.cmdspace.work/",
+            "https://llm-wiki.cmdspace.work/",
+            "https://system.cmdspace.work/",
+            "https://akm.cmdspace.work/"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://cmdspace.work/#org",
+          "name": "CMDSPACE",
+          "alternateName": "커맨드스페이스",
+          "url": "https://cmdspace.work/",
+          "founder": {
+            "@id": "https://bio.cmdspace.work/#person"
+          },
+          "foundingDate": "2021",
+          "sameAs": [
+            "https://github.com/CMDSPACE-DEV",
+            "https://www.youtube.com/@cmdspace",
+            "https://www.threads.com/@cmds_pace"
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="/assets/pele/cmds-pele.css">
 
@@ -1287,11 +1395,16 @@
 
             <!-- FOOTER -->
             <footer class="footer">
-                <div>© 2026 CMDSPACE · Yohan Koo</div>
+                <div>© 2026 CMDSPACE · Yohan Koo · <a href="https://github.com/johnfkoo951/cmds-system-files/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
                 <div>
                     <a href="https://github.com/johnfkoo951/cmds-system-files" target="_blank" rel="noopener">GitHub</a>
                     · <a href="https://class.cmdspace.kr/" target="_blank" rel="noopener">Education</a>
                     · <a href="https://jisan.cmdspace.work" target="_blank" rel="noopener">JISAN (author blog)</a>
+                </div>
+                <div>
+                    <a href="https://bio.cmdspace.work/" target="_blank" rel="noopener">Yohan Koo (구요한) · CMDSPACE</a>
+                    · <a href="https://llm-wiki.cmdspace.work/" target="_blank" rel="noopener">CMDS LLM Wiki</a>
+                    · <a href="https://akm.cmdspace.work/" target="_blank" rel="noopener">AKM Index</a>
                 </div>
             </footer>
         </div>
