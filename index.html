@@ -30,6 +30,148 @@
     <meta name="twitter:image" content="https://system.cmdspace.work/assets/og/og-landing.png">
     <meta name="twitter:image:alt" content="CMDS System Files — Knowledge architecture for humans and AI">
 
+    <!-- Canonical URL; English and Korean share this URL (language toggle) -->
+    <link rel="canonical" href="https://system.cmdspace.work/">
+    <link rel="alternate" hreflang="en" href="https://system.cmdspace.work/">
+    <link rel="alternate" hreflang="ko" href="https://system.cmdspace.work/">
+    <link rel="alternate" hreflang="x-default" href="https://system.cmdspace.work/">
+
+    <!-- Structured data (schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://system.cmdspace.work/#website",
+          "url": "https://system.cmdspace.work/",
+          "name": "CMDS System Files",
+          "inLanguage": [
+            "en",
+            "ko"
+          ],
+          "publisher": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "author": {
+            "@id": "https://bio.cmdspace.work/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://system.cmdspace.work/#software",
+          "name": "CMDS System Files",
+          "description": "An open specification for organizing a large Obsidian vault so that the person and AI agents (Claude Code, Codex, Gemini, Cursor) follow the same rules: system files loaded as agent context, shared rules and CMDS Process commands.",
+          "url": "https://system.cmdspace.work/",
+          "codeRepository": "https://github.com/johnfkoo951/cmds-system-files",
+          "license": "https://opensource.org/licenses/MIT",
+          "programmingLanguage": "Markdown",
+          "isAccessibleForFree": true,
+          "author": {
+            "@id": "https://bio.cmdspace.work/#person"
+          },
+          "publisher": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "keywords": [
+            "Obsidian",
+            "PKM",
+            "CLAUDE.md",
+            "AGENTS.md",
+            "knowledge management",
+            "AI agents"
+          ],
+          "inLanguage": [
+            "en",
+            "ko"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://bio.cmdspace.work/#person",
+          "name": "Yohan Koo",
+          "alternateName": [
+            "구요한",
+            "具耀翰"
+          ],
+          "url": "https://bio.cmdspace.work/",
+          "jobTitle": "Founder & Principal Context Architect, CMDSPACE",
+          "worksFor": {
+            "@id": "https://cmdspace.work/#org"
+          },
+          "sameAs": [
+            "https://cmdspace.work/",
+            "https://www.linkedin.com/in/yohan-koo-a1baa3138/",
+            "https://x.com/YohanKoo",
+            "https://www.threads.com/@cmds_pace",
+            "https://www.instagram.com/cmds_pace/",
+            "https://www.youtube.com/@cmdspace",
+            "https://github.com/johnfkoo951",
+            "https://github.com/CMDSPACE-DEV",
+            "https://jisan.cmdspace.work/",
+            "https://llm-wiki.cmdspace.work/",
+            "https://system.cmdspace.work/",
+            "https://akm.cmdspace.work/"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://cmdspace.work/#org",
+          "name": "CMDSPACE",
+          "alternateName": "커맨드스페이스",
+          "url": "https://cmdspace.work/",
+          "founder": {
+            "@id": "https://bio.cmdspace.work/#person"
+          },
+          "foundingDate": "2021",
+          "sameAs": [
+            "https://github.com/CMDSPACE-DEV",
+            "https://www.youtube.com/@cmdspace",
+            "https://www.threads.com/@cmds_pace"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://system.cmdspace.work/#faq",
+          "url": "https://system.cmdspace.work/",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://system.cmdspace.work/#website"
+          },
+          "about": {
+            "@id": "https://system.cmdspace.work/#software"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What are CMDS System Files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "CMDS System Files is an open specification by Yohan Koo (구요한) · CMDSPACE that documents the rules of a large Obsidian vault: where files go, how they are named, which properties notes carry, and which conventions AI agents must follow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why would an Obsidian vault need system files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At a large scale the system itself needs rules. Loading those rules as context lets AI agents such as Claude Code, Codex, Gemini and Cursor work in the vault consistently with the person who maintains it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use CMDS System Files in my own vault?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The files are shared so others can adapt the architecture to their own vault. They are released under the MIT License, so you can use, modify and redistribute them as long as you keep the copyright and license notice."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="/assets/pele/cmds-pele.css">
 
