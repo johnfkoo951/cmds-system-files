@@ -1,14 +1,22 @@
-# CMDS System Files
+# CMDS System Files — knowledge architecture for humans and AI agents in Obsidian
+
+**CMDS System Files** is an open specification for organizing a large Obsidian vault so that the person and AI agents (Claude Code, Codex, Gemini, Cursor) follow the same rules: system files loaded as agent context, nine shared rules, and CMDS Process commands. By Yohan Koo (구요한) · CMDSPACE.
+
+Live site: **https://system.cmdspace.work** · License: [MIT](LICENSE)
 
 > 6 Core System Files + 9 Shared Rules + 9 Architecture Patterns that power the CMDSPACE Personal Knowledge Management ecosystem.
-
-## Live Demo
-
-**https://system.cmdspace.work**
 
 ## Overview
 
 CMDS (CMDSPACE) is a comprehensive Personal Knowledge Management (PKM) system built on Obsidian with 14,000+ notes (measured 2026-10-30). This repository contains the core system files that provide complete guidance for AI agents and human users working with the vault.
+
+## Getting Started
+
+1. **Download** all files from [system.cmdspace.work](https://system.cmdspace.work)
+2. **Place** system files in the root of your Obsidian vault
+3. **Place** rules in `.claude/rules/` directory
+4. **Customize** placeholders (`{your-name}`, `{vault-path}`, etc.)
+5. **Reference** CMDS.md in your AI conversations for context
 
 ## What's New in v4.19.1 (2026-12-20)
 
@@ -65,6 +73,11 @@ rules/                     # 9 shared rules (mirror of .claude/rules/)
 └── video-project-workflow.md   # Remotion / video project placement rules
 
 CHANGELOG.md               # Version history
+LICENSE                    # MIT
+
+robots.txt                 # crawler rules for the site (search and AI answer engines allowed)
+sitemap.xml                # public pages: / and /docs/
+llms.txt                   # plain-text site summary for LLMs
 
 diagrams/src/              # Pele (Mermaid) sources for the site diagrams, <slug>-en.md / <slug>-ko.md
 scripts/build-diagrams.py  # renders them (pele-render, screen profile, 680/340 px) and inlines the SVG between <!-- diagram:<slug> --> markers
@@ -131,14 +144,6 @@ Connect → Merge → Develop → Share
 | **Develop** | 300-600 | Collect data, apply methods, use tools |
 | **Share** | 700-800 | Create content, publish, teach, consult |
 
-## Getting Started
-
-1. **Download** all files from [system.cmdspace.work](https://system.cmdspace.work)
-2. **Place** system files in the root of your Obsidian vault
-3. **Place** rules in `.claude/rules/` directory
-4. **Customize** placeholders (`{your-name}`, `{vault-path}`, etc.)
-5. **Reference** CMDS.md in your AI conversations for context
-
 ## Stats
 
 | Metric | Value |
@@ -158,6 +163,12 @@ Connect → Merge → Develop → Share
 - [Download All (ZIP)](https://system.cmdspace.work/files/CMDS-System-Files.zip)
 - [Browse Files](https://system.cmdspace.work/#download)
 
+## Related
+
+- [CMDS LLM Wiki](https://llm-wiki.cmdspace.work/) — the satellite wiki vault that pairs with the main vault these system files govern
+- [AKM Index](https://akm.cmdspace.work/) — a rubric for measuring how well a knowledge system works with AI agents
+- Author: [Yohan Koo (구요한) · CMDSPACE](https://bio.cmdspace.work/)
+
 ## Links
 
 - [Profile](https://litt.ly/cmds)
@@ -169,7 +180,9 @@ Connect → Merge → Develop → Share
 
 ## License
 
-All intellectual property rights belong to CMDSPACE.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Yohan Koo (CMDSPACE).
+
+Third-party notices for the diagram renderer (Pele, MIT; one Lucide icon, ISC) are in [`assets/pele/LICENSE-pele.txt`](assets/pele/LICENSE-pele.txt).
 
 ---
 
