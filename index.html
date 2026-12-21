@@ -408,6 +408,18 @@
             font-weight: 400;
         }
 
+        .hero-definition {
+            font-size: 16px;
+            line-height: 1.65;
+            letter-spacing: -0.011em;
+            color: var(--fg-muted);
+            max-width: 720px;
+            margin: -16px 0 48px;
+            padding-left: 16px;
+            border-left: 2px solid color-mix(in srgb, var(--cmds-green) 25%, transparent);
+        }
+        [data-theme="dark"] .hero-definition { border-left-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+
         .hero-cta {
             display: flex; flex-wrap: wrap;
             gap: 12px;
@@ -871,6 +883,39 @@
         .teaser-code .yaml-com { color: #626a66; font-style: italic; }
         .teaser-code .yaml-sep { color: #626a66; }
 
+        /* ═══════════════ FAQ ═══════════════ */
+        .faq-list {
+            margin-top: 56px;
+            display: grid;
+            gap: 16px;
+            max-width: 880px;
+        }
+        .faq-item {
+            padding: 28px 32px;
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+        .faq-q {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--fg);
+            margin-bottom: 10px;
+        }
+        .faq-a {
+            font-size: 16px;
+            line-height: 1.65;
+            letter-spacing: -0.011em;
+            color: var(--fg-muted);
+        }
+        @media (max-width: 720px) {
+            .faq-item { padding: 20px; }
+            .faq-q { font-size: 18px; }
+        }
+
         /* ═══════════════ CTA ═══════════════ */
         .cta-block {
             background: linear-gradient(135deg, var(--cmds-green) 0%, var(--cmds-green-hover) 60%, var(--cmds-green-bright) 100%);
@@ -995,6 +1040,12 @@
         .footer-inner a { color: var(--fg-muted); }
         .footer-inner a:hover { color: var(--fg); opacity: 1; }
         .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .footer-inner + .footer-inner {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .footer-author a { color: var(--fg); font-weight: 500; }
 
         /* ═══════════════ REVEAL ANIM ═══════════════ */
         /* ═══════════════ PELE DIAGRAMS — pre-rendered SVG, themed by /assets/pele/cmds-pele.css ═══════════════ */
@@ -1126,6 +1177,10 @@
         <p class="hero-lede">
             <span class="en-only">The open specification behind a 10,000-note Obsidian vault. Six system files, nine shared rules, ten CMDS Process commands — shared openly so you can adapt them to your own second brain.</span>
             <span class="ko-only">10,000개 노트 규모 Obsidian 볼트를 떠받치는 공개 규격. 여섯 개의 시스템 파일, 아홉 개의 공유 규칙, 열 개의 CMDS 프로세스 커맨드 — 당신의 세컨드 브레인에도 맞춰 쓸 수 있도록 공개합니다.</span>
+        </p>
+        <p class="hero-definition">
+            <span class="en-only" lang="en">CMDS System Files is an open specification by <a href="https://bio.cmdspace.work/" target="_blank" rel="noopener">Yohan Koo (구요한) · CMDSPACE</a> that documents how a large Obsidian vault is organized, so that both the person who maintains it and the AI agents that read it (Claude Code, Codex, Gemini, Cursor) follow the same rules. It covers where files go, how they are named, which properties every note carries, the shared rules agents load as context, and the CMDS Process commands they run. It is the "mothership" system that the <a href="https://llm-wiki.cmdspace.work/" target="_blank" rel="noopener">CMDS LLM Wiki</a> satellite pairs with.</span>
+            <span class="ko-only" lang="ko">CMDS System Files는 <a href="https://bio.cmdspace.work/" target="_blank" rel="noopener">구요한 (Yohan Koo) · CMDSPACE</a>가 공개한 규격으로, 큰 Obsidian 볼트가 어떻게 짜여 있는지 문서화해 볼트를 관리하는 사람과 볼트를 읽는 AI 에이전트(Claude Code, Codex, Gemini, Cursor)가 같은 규칙을 따르게 합니다. 파일을 어디에 두고 이름을 어떻게 짓는지, 모든 노트가 어떤 프로퍼티를 갖는지, 에이전트가 컨텍스트로 불러오는 공유 규칙과 실행하는 CMDS 프로세스 커맨드를 다룹니다. <a href="https://llm-wiki.cmdspace.work/" target="_blank" rel="noopener">CMDS LLM Wiki</a> 위성 볼트와 짝을 이루는 '모선' 시스템입니다.</span>
         </p>
         <div class="hero-cta">
             <a class="btn btn-primary" href="/docs/">
@@ -1516,6 +1571,48 @@
     </div>
 </section>
 
+<!-- FAQ (English text must match the FAQPage JSON-LD in <head> word for word) -->
+<section class="block" id="faq" style="padding-top: 0;">
+    <div class="block-inner">
+        <div class="block-eyebrow">
+            <span class="en-only">FAQ</span>
+            <span class="ko-only">자주 묻는 질문</span>
+        </div>
+        <h2 class="block-title">
+            <span class="en-only">Before you <span class="accent-word">fork</span>.</span>
+            <span class="ko-only"><span class="accent-word">포크</span>하기 전에.</span>
+        </h2>
+        <div class="faq-list en-only" lang="en">
+            <div class="faq-item">
+                <h3 class="faq-q">What are CMDS System Files?</h3>
+                <p class="faq-a">CMDS System Files is an open specification by Yohan Koo (구요한) · CMDSPACE that documents the rules of a large Obsidian vault: where files go, how they are named, which properties notes carry, and which conventions AI agents must follow.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-q">Why would an Obsidian vault need system files?</h3>
+                <p class="faq-a">At a large scale the system itself needs rules. Loading those rules as context lets AI agents such as Claude Code, Codex, Gemini and Cursor work in the vault consistently with the person who maintains it.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-q">Can I use CMDS System Files in my own vault?</h3>
+                <p class="faq-a">Yes. The files are shared so others can adapt the architecture to their own vault. They are released under the <a href="https://github.com/johnfkoo951/cmds-system-files/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>, so you can use, modify and redistribute them as long as you keep the copyright and license notice.</p>
+            </div>
+        </div>
+        <div class="faq-list ko-only" lang="ko">
+            <div class="faq-item">
+                <h3 class="faq-q">CMDS System Files는 무엇인가요?</h3>
+                <p class="faq-a">CMDS System Files는 구요한 (Yohan Koo) · CMDSPACE가 공개한 규격으로, 큰 Obsidian 볼트의 규칙을 문서화합니다. 파일이 어디 가는지, 이름은 어떻게 짓는지, 노트가 어떤 프로퍼티를 갖는지, AI 에이전트가 어떤 관행을 따라야 하는지를 담습니다.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-q">Obsidian 볼트에 왜 시스템 파일이 필요한가요?</h3>
+                <p class="faq-a">규모가 커지면 시스템 자체에 규칙이 필요합니다. 그 규칙을 컨텍스트로 불러오면 Claude Code, Codex, Gemini, Cursor 같은 AI 에이전트가 볼트를 관리하는 사람과 같은 방식으로 볼트에서 일할 수 있습니다.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-q">내 볼트에서 CMDS System Files를 써도 되나요?</h3>
+                <p class="faq-a">네. 누구나 자기 볼트에 맞춰 이 아키텍처를 고쳐 쓸 수 있도록 공개한 파일입니다. <a href="https://github.com/johnfkoo951/cmds-system-files/blob/main/LICENSE" target="_blank" rel="noopener">MIT 라이선스</a>로 배포되므로 저작권 및 라이선스 고지만 유지하면 자유롭게 사용·수정·재배포할 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-block">
     <div class="cta-inner">
@@ -1556,7 +1653,18 @@
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-inner">
-        <div>© 2026 CMDSPACE · Yohan Koo</div>
+        <div class="footer-author">
+            <span class="en-only">Built by</span><span class="ko-only">만든 사람</span>
+            <a href="https://bio.cmdspace.work/" target="_blank" rel="noopener">Yohan Koo (구요한) · CMDSPACE</a>
+        </div>
+        <div class="footer-links">
+            <a href="https://llm-wiki.cmdspace.work/" target="_blank" rel="noopener">CMDS LLM Wiki</a>
+            <a href="https://akm.cmdspace.work/" target="_blank" rel="noopener">AKM Index</a>
+            <a href="https://bio.cmdspace.work/" target="_blank" rel="noopener"><span class="en-only">Author bio</span><span class="ko-only">저자 소개</span></a>
+        </div>
+    </div>
+    <div class="footer-inner">
+        <div>© 2026 CMDSPACE · Yohan Koo · <a href="https://github.com/johnfkoo951/cmds-system-files/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
         <div class="footer-links">
             <a href="/docs/">Docs</a>
             <a href="https://github.com/johnfkoo951/cmds-system-files" target="_blank" rel="noopener">GitHub</a>
